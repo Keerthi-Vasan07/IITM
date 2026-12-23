@@ -1,0 +1,50 @@
+[
+    {
+        "id": "PERSON001RAC001",
+        "name": "EE IITM",
+        "department": "ESB",
+        "mobile_no": "9384672100",
+        "email": "eehead, anandmi5@iitm.ac.in, dcf@ee.iitm.ac.in",
+        "alternate_contact": ""
+    },
+    {
+        "id": "PERSON002RAC001",
+        "name": "Prof. Prashanth L.A",
+        "department": "CSE",
+        "mobile_no": "4377, 7358639645",
+        "email": "prashla@iitm.ac.in",
+        "alternate_contact": "ee20d426@smail.iitm.ac.in"
+    },
+    {
+        "id": "PERSON003RAC001",
+        "name": "Prof. Michael Gromiha M",
+        "department": "BIOTECH.",
+        "mobile_no": "",
+        "email": "gromiha@iitm.ac.in",
+        "alternate_contact": ""
+    },
+    {
+        "id": "PERSON004RAC001",
+        "name": "hod chemistry",
+        "department": "CHEMISTRY",
+        "mobile_no": "",
+        "email": "cyhead",
+        "alternate_contact": ""
+    },
+    {
+        "id": "PERSON005RAC001",
+        "name": "CCE head",
+        "department": "CCE",
+        "mobile_no": "",
+        "email": "chaircce",
+        "alternate_contact": ""
+    },
+    {
+        "id": "PERSON006RAC001",
+        "name": "Prof.Sameen",
+        "department": "AE",
+        "mobile_no": "",
+        "email": "",
+        "alternate_contact": ""
+    }
+]

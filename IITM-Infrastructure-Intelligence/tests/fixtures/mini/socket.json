@@ -1,0 +1,17 @@
+[
+ {
+  "id": "SOCKET0001",
+  "socket_name": "S1",
+  "source_sheet": "RAC-A"
+ },
+ {
+  "id": "SOCKET0002",
+  "socket_name": "S2",
+  "source_sheet": "RAC-A"
+ },
+ {
+  "id": "SOCKET0003",
+  "socket_name": "S3",
+  "source_sheet": "RAC-A"
+ }
+]

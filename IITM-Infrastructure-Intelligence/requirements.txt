@@ -1,0 +1,3 @@
+Flask>=3.0
+pytest>=8.0
+openpyxl>=3.1   # only needed to regenerate data/ from the workbook (generate_json_v2.py)

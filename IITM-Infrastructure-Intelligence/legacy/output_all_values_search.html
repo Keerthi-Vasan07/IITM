@@ -1,0 +1,2704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IITM Infrastructure Explorer</title>
+
+<style>
+:root {
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+    --shadow: 0 8px 25px rgba(15,23,42,.05);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 1350px;
+    margin: auto;
+    padding: 28px 22px 50px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: -.7px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.sub {
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.status {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    padding: 8px 13px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 19px;
+    margin-bottom: 17px;
+    box-shadow: var(--shadow);
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 13px;
+    align-items: end;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    font: inherit;
+}
+
+input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    padding: 13px 20px;
+}
+
+.primary:hover {
+    background: #1d4ed8;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.chip {
+    background: #f1f5f9;
+    border: 0;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+
+.autocomplete-field {position:relative;min-width:0}
+.tag-input {
+    min-height:47px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+    padding:6px 9px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;
+}
+.tag-input:focus-within {border-color:var(--blue);box-shadow:0 0 0 3px #dbeafe}
+.tag-input input {flex:1 1 130px;width:auto;min-width:110px;border:0!important;outline:0!important;
+    box-shadow:none!important;padding:6px 3px!important;background:transparent}
+.tag-list {display:contents}
+.search-tag {display:inline-flex;align-items:center;gap:6px;background:#dbeafe;color:#1e40af;
+    border:1px solid #bfdbfe;border-radius:18px;padding:4px 8px;font-size:12px;font-weight:650;max-width:100%}
+.search-tag span {overflow-wrap:anywhere}
+.search-tag button {border:0;background:transparent;color:inherit;padding:0 1px;font-size:15px;line-height:1}
+.suggestions {display:none;position:absolute;z-index:30;top:100%;left:0;right:0;margin-top:5px;
+    max-height:240px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:11px;
+    box-shadow:0 12px 28px rgba(15,23,42,.13);padding:5px}
+.suggestions.open {display:block}
+.suggestion {display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;
+    text-align:left;background:#fff;border:0;border-radius:7px;padding:9px 10px;font-size:13px}
+.suggestion:hover,.suggestion.active {background:var(--blue-light);color:#1d4ed8}
+.suggestion small {color:var(--muted);font-size:10px}
+.suggestion-empty {padding:10px;color:var(--muted);font-size:12px}
+
+.columns {
+    display: grid;
+    grid-template-columns: minmax(235px,.82fr) minmax(290px,1fr) minmax(310px,1.08fr);
+    gap: 17px;
+    align-items: start;
+}
+
+.location-card {
+    background: linear-gradient(145deg,#ffffff 0%,#f8fbff 100%);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+}
+.location-hero {
+    display:flex; align-items:center; gap:12px;
+    background:var(--blue-light); border:1px solid #dbeafe;
+    border-radius:12px; padding:14px; margin-bottom:10px;
+}
+.location-machine {font-size:24px;font-weight:800;color:var(--blue);line-height:1.15}
+.location-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.location-item {background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.location-item small {display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.location-item strong {display:block;margin-top:4px;font-size:13px;overflow-wrap:anywhere}
+.location-zone {display:inline-block;background:#dbeafe;color:#1d4ed8;border-radius:20px;padding:2px 8px;font-size:11px}
+.location-note {font-size:11px;color:var(--muted);margin-top:9px}
+@media(max-width:1100px) {
+    .columns {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .location-panel {grid-column:1 / -1}
+}
+@media(max-width:850px) {
+    .columns {grid-template-columns:1fr}
+    .location-panel {grid-column:auto}
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.pill {
+    background: var(--blue-light);
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.empty {
+    border: 1px dashed #cbd5e1;
+    border-radius: 11px;
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.result-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.result {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.result:hover,
+.result.active {
+    background: var(--blue-light);
+    border-color: #93c5fd;
+}
+
+.entity-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    margin-bottom: 10px;
+}
+
+.entity-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.entity-title {
+    font-weight: 750;
+    font-size: 15px;
+}
+
+.entity-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.relation-label {
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 750;
+    margin-bottom: 7px;
+    letter-spacing: .03em;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.field {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 10px;
+    min-width: 0;
+}
+
+.field small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.field strong {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.explore-btn {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 13px;
+    margin-top: 10px;
+}
+
+.explore-btn:hover {
+    background: var(--blue-light);
+    border-color: #93c5fd;
+}
+
+/* ELECTRICAL TOPOLOGY */
+
+.route-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.route-stage {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 15px;
+    margin-bottom: 4px;
+}
+
+.route-stage-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.route-count {
+    margin-left: auto;
+    background: #e2e8f0;
+    border-radius: 20px;
+    padding: 3px 9px;
+    font-size: 11px;
+}
+
+.route-nodes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 10px;
+}
+
+.route-node {
+    background: white;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    padding: 12px;
+    min-width: 0;
+}
+
+.route-node strong {
+    display: block;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.route-node small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.route-links {
+    border-top: 1px solid #edf0f4;
+    margin-top: 9px;
+    padding-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.route-connector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 750;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.route-connector::before,
+.route-connector::after {
+    content: "";
+    height: 1px;
+    background: #cbd5e1;
+    flex: 1;
+    max-width: 100px;
+}
+
+.route-stop {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+#files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.file {
+    background: #f1f5f9;
+    color: #475569;
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+.file.ok {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.file.bad {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.tree-wrap {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+}
+
+.tree-node {
+    margin: 4px 0;
+}
+
+.tree-children {
+    margin-left: 22px;
+    padding-left: 14px;
+    border-left: 2px solid #cbd5e1;
+}
+
+.tree-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+}
+
+.tree-badge:hover {
+    background: var(--blue-light);
+    border-color: #93c5fd;
+}
+
+.tree-badge.current {
+    background: #dbeafe;
+    border-color: var(--blue);
+    font-weight: 700;
+}
+
+.tree-rel {
+    color: var(--muted);
+    font-size: 11px;
+    margin-right: 6px;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.val-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.val-pill {
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.val-ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.val-warn {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.val-err {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.val-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    font-size: 12px;
+    color: #475569;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+/* ==========================================
+   RELATIONSHIP MAP CARDS
+========================================== */
+
+.relationship-map {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 620px;
+    overflow-y: auto;
+    padding: 3px 5px 3px 0;
+}
+
+.relationship-card {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(75px, 1fr) minmax(90px, 1.4fr) minmax(75px, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: .2s ease;
+    text-align: center;
+}
+
+.relationship-card:hover {
+    background: #eff6ff;
+    border-color: #60a5fa;
+    box-shadow: 0 4px 14px rgba(37,99,235,.10);
+    transform: translateY(-1px);
+}
+
+.relationship-card.active {
+    background: #eff6ff;
+    border-color: #2563eb;
+}
+
+.relationship-node {
+    width: 82px;
+    height: 82px;
+    max-width: 100%;
+    margin: auto;
+    border-radius: 50%;
+    background: #e5e7eb;
+    border: 2px solid #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    color: #172033;
+    font-size: 11px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.relationship-card.active .relationship-node {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.relationship-node small {
+    display: block;
+    font-size: 9px;
+    font-weight: 500;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+.relationship-arrow {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.relationship-name {
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+.relationship-line {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    color: #172033;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.relationship-line::before {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: #64748b;
+}
+
+.relationship-line::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 8px solid #2563eb;
+}
+
+.relationship-empty {
+    padding: 25px;
+    text-align: center;
+    color: #64748b;
+    border: 1px dashed #cbd5e1;
+    border-radius: 11px;
+}
+.relationship-map {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 3px;
+}
+
+.relationship-card {
+    min-height: 92px;
+    padding: 8px 12px;
+    gap: 8px;
+    border-radius: 10px;
+}
+
+.relationship-node {
+    width: 64px;
+    height: 64px;
+    font-size: 10px;
+    padding: 5px;
+}
+
+.relationship-name {
+    font-size: 9px;
+}
+
+.relationship-arrow {
+    gap: 3px;
+}
+
+.relationship-line {
+    font-size: 16px;
+}
+@media(max-width:550px) {
+    .relationship-card {
+        grid-template-columns: 65px minmax(65px, 1fr) 65px;
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .relationship-node {
+        width: 62px;
+        height: 62px;
+        font-size: 10px;
+    }
+
+    .relationship-name {
+        font-size: 9px;
+    }
+}
+@media(max-width:850px) {
+    .search-grid,
+    .columns {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+    }
+}
+
+@media(max-width:550px) {
+    main {
+        padding: 16px 11px 35px;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .route-nodes {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+    <div>
+        <h1>IITM Infrastructure Explorer</h1>
+        <p class="sub">
+            Search any infrastructure record and explore its relationships.
+        </p>
+    </div>
+    <div class="status" id="status">Loading JSON data...</div>
+</header>
+
+<section class="card">
+
+    <div class="search-grid">
+
+        <div class="autocomplete-field">
+            <label for="sourceInput">1. WHAT DO YOU KNOW? <span class="muted">(entities only)</span></label>
+            <div class="tag-input" id="sourceTagBox">
+                <div class="tag-list" id="sourceTags"></div>
+                <input id="sourceInput" autocomplete="off" placeholder="Type an ID or entity value...">
+            </div>
+            <div class="suggestions" id="sourceSuggestions" role="listbox"></div>
+        </div>
+
+        <div class="autocomplete-field">
+            <label for="targetInput">2. WHAT DO YOU WANT TO FIND? <span class="muted">(attributes only)</span></label>
+            <div class="tag-input" id="targetTagBox">
+                <div class="tag-list" id="targetTags"></div>
+                <input id="targetInput" autocomplete="off" placeholder="Type an attribute name...">
+            </div>
+            <div class="suggestions" id="targetSuggestions" role="listbox"></div>
+        </div>
+
+        <button class="primary" id="go">
+            Find relationship
+        </button>
+
+    </div>
+
+    <p class="hint">
+        First box: select one or more entity values or IDs. Second box: select one or more stored attribute names.
+        Suggestions are generated dynamically from the loaded JSON records. Press Enter or click a suggestion to add a tag.
+    </p>
+
+</section>
+
+<div class="columns">
+
+    <section class="card location-panel">
+        <div class="section-head">
+            <h2>Machine Location</h2>
+            <span class="muted" id="locationStatus">Waiting</span>
+        </div>
+        <div id="machineLocation" class="empty">
+            Search for a machine or a related infrastructure item to view its rack location.
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-head">
+            <h2>Matching starting records</h2>
+            <span class="muted" id="matchCount">0</span>
+        </div>
+
+        <div id="matches" class="empty">
+            Enter a starting name or ID.
+        </div>
+    </section>
+
+    <section class="card">
+        <div class="section-head">
+            <h2>Relationship results</h2>
+            <span class="muted" id="relationCount">0</span>
+        </div>
+
+        <div id="related" class="empty">
+            Choose a starting record to see its relationships.
+        </div>
+    </section>
+
+</div>
+
+<section class="card">
+    <div class="section-head">
+        <h2>Electrical topology</h2>
+        <span class="muted">
+            Machine → PDU → Socket → UPS → MCB → DB
+        </span>
+    </div>
+
+    <div id="route" class="empty">
+        Select a machine or electrical component to inspect its topology.
+    </div>
+</section>
+
+<section class="card">
+    <div class="section-head">
+        <h2>JSON source status</h2>
+    </div>
+
+    <div id="files"></div>
+</section>
+
+<section class="card">
+    <div class="section-head">
+        <h2>Data validation status</h2>
+        <span class="muted" id="valSummary">Checking...</span>
+    </div>
+
+    <div id="validation"></div>
+</section>
+
+</main>
+
+<script>
+/* ==========================================
+   JSON FILE CONFIGURATION
+========================================== */
+
+const FILES = {
+    person: "person.json",
+    machine: "machine.json",
+    rac: "rac.json",
+    pdu: "pdu.json",
+    mcb: "mcb.json",
+    ups: "ups.json",
+    power: "power.json",
+    socket: "socket.json",
+    db: "db.json",
+    edges: "edges.json"
+};
+
+const LABEL = {
+    person: "Person",
+    machine: "Machine",
+    rac: "RAC",
+    pdu: "PDU",
+    mcb: "MCB",
+    ups: "UPS",
+    power: "Power",
+    socket: "Socket",
+    db: "DB"
+};
+
+const ALIASES = {
+    person: ["person","people","user","professor","owner","staff"],
+    machine: ["machine","server","computer"],
+    rac: ["rac","rack"],
+    pdu: ["pdu"],
+    mcb: ["mcb"],
+    ups: ["ups"],
+    power: ["power"],
+    socket: ["socket"],
+    db: ["db","distribution board"]
+};
+
+const $ = id => document.getElementById(id);
+
+const norm = value =>
+    String(value ?? "").toLowerCase().trim();
+
+const esc = value =>
+    String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+
+let nodes = [];
+let edges = [];
+let selected = null;
+
+
+/* ==========================================
+   NODE HELPERS
+========================================== */
+
+function title(node) {
+    const d = node.data;
+    if (node.type === "machine") {
+        return d.machine_number || d.id;
+    }
+
+    return (
+        d.name ||
+        d.machine_number ||
+        d.rac_name ||
+        d.pdu_name ||
+        d.mcb_name ||
+        d.ups_name ||
+        d.socket_name ||
+        d.db_name ||
+        d.power_source ||
+        d.id
+    );
+}
+
+function getNode(id) {
+    return nodes.find(node =>
+        String(node.data.id) === String(id)
+    );
+}
+
+function typeFromQuery(query) {
+    const value = norm(query);
+
+    return Object.keys(ALIASES).find(type =>
+        ALIASES[type].includes(value) ||
+        LABEL[type].toLowerCase() === value
+    ) || null;
+}
+
+function formatValue(value) {
+    if (value === null || value === undefined || value === "") {
+        return "Not provided";
+    }
+
+    if (Array.isArray(value)) {
+        return value.join(", ");
+    }
+
+    if (typeof value === "object") {
+        return JSON.stringify(value);
+    }
+
+    return String(value);
+}
+
+
+/* ==========================================
+   ENTITY-SPECIFIC ATTRIBUTE DISPLAY
+
+   Every node displays only its own JSON fields.
+========================================== */
+
+function renderEntityAttributes(node) {
+
+    // Hide person-related metadata when displaying a Machine.
+    const PERSON_METADATA_FIELDS = new Set([
+        "name",
+        "department",
+        "mobile_no",
+        "email",
+        "alternate_contact"
+    ]);
+
+    const entries = Object.entries(node.data).filter(([key]) => {
+        return !(
+            node.type === "machine" &&
+            PERSON_METADATA_FIELDS.has(key)
+        );
+    });
+
+    return entries
+        .map(([key, value]) => `
+            <div class="field">
+                <small>${esc(key.replaceAll("_", " "))}</small>
+                <strong>${esc(formatValue(value))}</strong>
+            </div>
+        `)
+        .join("");
+}
+
+function renderEntityCard(node, showAttributes = true) {
+
+    return `
+        <div class="entity-top">
+            <div>
+                <div class="entity-title">
+                    ${esc(title(node))}
+                </div>
+
+                <div class="entity-meta">
+                    ${esc(LABEL[node.type])}
+                    · ${esc(node.data.id)}
+                </div>
+            </div>
+
+            <span class="pill">
+                ${esc(LABEL[node.type])}
+            </span>
+        </div>
+
+        ${
+            showAttributes
+            ? `<div class="fields">
+                    ${renderEntityAttributes(node)}
+               </div>`
+            : ""
+        }
+    `;
+}
+
+
+
+/* ==========================================
+   DATA-DRIVEN TAG AUTOCOMPLETE
+========================================== */
+
+const selectedEntities = [];
+const selectedAttributes = [];
+let activeSuggestionIndex = -1;
+
+function entitySuggestionValues() {
+    // Build suggestions from EVERY scalar value in EVERY loaded JSON record.
+    // This intentionally includes all attributes, not just a hard-coded shortlist.
+    const values = new Map();
+
+    function collect(value, path, node) {
+        if (value === null || value === undefined) return;
+
+        if (Array.isArray(value)) {
+            value.forEach((item, index) => collect(item, `${path}[${index}]`, node));
+            return;
+        }
+
+        if (typeof value === "object") {
+            Object.entries(value).forEach(([key, item]) =>
+                collect(item, path ? `${path}.${key}` : key, node)
+            );
+            return;
+        }
+
+        const label = String(value).trim();
+        if (!label) return;
+
+        const key = norm(label);
+        if (!key) return;
+
+        const field = String(path || "value")
+            .replace(/\[\d+\]/g, "")
+            .split(".")
+            .map(part => part.replaceAll("_", " "))
+            .join(" · ");
+
+        if (!values.has(key)) {
+            values.set(key, {
+                label,
+                types: new Set(),
+                fields: new Set(),
+                records: new Set()
+            });
+        }
+
+        const item = values.get(key);
+        item.types.add(LABEL[node.type] || node.type);
+        item.fields.add(field);
+        item.records.add(`${node.type}:${node.data?.id ?? ""}`);
+    }
+
+    for (const node of nodes) collect(node.data || {}, "", node);
+
+    return [...values.values()].map(item => ({
+        label: item.label,
+        type: [...item.types].join(", "),
+        field: [...item.fields].slice(0, 3).join(", "),
+        count: item.records.size
+    }));
+}
+
+function attributeSuggestionValues() {
+    const values = new Map();
+
+    function collectKeys(value) {
+        if (!value || typeof value !== "object") return;
+        if (Array.isArray(value)) {
+            value.forEach(collectKeys);
+            return;
+        }
+
+        for (const [key, child] of Object.entries(value)) {
+            const normalized = normKey(key);
+            if (normalized && normalized !== "id" && !values.has(normalized)) {
+                values.set(
+                    normalized,
+                    key.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase())
+                );
+            }
+            if (child && typeof child === "object") collectKeys(child);
+        }
+    }
+
+    for (const node of nodes) collectKeys(node.data || {});
+
+    // Friendly names are added only when the corresponding stored field exists.
+    const aliases = {
+        "ip address": ["ip_address"],
+        "mail id": ["email", "mail_id"],
+        "email address": ["email", "mail_id"],
+        "mobile number": ["mobile_no"],
+        "phone number": ["mobile_no", "alternate_contact"],
+        "cpu frequency": ["cpu_freq_mhz"],
+        "ram": ["memory_in_gb"],
+        "total rack u": ["total_u"],
+        "machine used u": ["u_size", "used_u"]
+    };
+
+    for (const [label, keys] of Object.entries(aliases)) {
+        if (nodes.some(node => keys.some(key =>
+            Object.prototype.hasOwnProperty.call(node.data || {}, key)
+        ))) {
+            values.set(label, label.replace(/\b\w/g, c => c.toUpperCase()));
+        }
+    }
+
+    return [...values.values()];
+}
+
+function renderTags(kind) {
+    const list = $(kind === "entity" ? "sourceTags" : "targetTags");
+    const values = kind === "entity" ? selectedEntities : selectedAttributes;
+    list.innerHTML = values.map((value, index) => `
+        <span class="search-tag"><span>${esc(value)}</span>
+            <button type="button" data-remove-tag="${kind}" data-index="${index}" aria-label="Remove ${esc(value)}">×</button>
+        </span>
+    `).join("");
+    list.querySelectorAll("[data-remove-tag]").forEach(button => {
+        button.addEventListener("click", () => {
+            const target = button.dataset.removeTag === "entity" ? selectedEntities : selectedAttributes;
+            target.splice(Number(button.dataset.index), 1);
+            renderTags(kind);
+            search();
+        });
+    });
+}
+
+function addTag(kind, rawValue) {
+    const value = String(rawValue || "").trim();
+    if (!value) return;
+    const target = kind === "entity" ? selectedEntities : selectedAttributes;
+    if (target.some(item => norm(item) === norm(value))) return;
+    target.push(value);
+    renderTags(kind);
+    const input = $(kind === "entity" ? "sourceInput" : "targetInput");
+    input.value = "";
+    closeSuggestions(kind);
+    search();
+}
+
+function closeSuggestions(kind) {
+    const box = $(kind === "entity" ? "sourceSuggestions" : "targetSuggestions");
+    box.classList.remove("open");
+    box.innerHTML = "";
+    activeSuggestionIndex = -1;
+}
+
+function showSuggestions(kind) {
+    const input = $(kind === "entity" ? "sourceInput" : "targetInput");
+    const box = $(kind === "entity" ? "sourceSuggestions" : "targetSuggestions");
+    const query = norm(input.value);
+    if (!query) { closeSuggestions(kind); return; }
+
+    const selected = kind === "entity" ? selectedEntities : selectedAttributes;
+    const source = kind === "entity" ? entitySuggestionValues() : attributeSuggestionValues();
+    const matches = source
+        .filter(item => {
+            const label = typeof item === "string" ? item : item.label;
+            return norm(label).includes(query) && !selected.some(v => norm(v) === norm(label));
+        })
+        .sort((a, b) => {
+            const av = typeof a === "string" ? a : a.label;
+            const bv = typeof b === "string" ? b : b.label;
+            const ap = norm(av).startsWith(query) ? 0 : 1;
+            const bp = norm(bv).startsWith(query) ? 0 : 1;
+            return ap - bp || av.localeCompare(bv);
+        }).slice(0, 12);
+
+    if (!matches.length) {
+        box.innerHTML = '<div class="suggestion-empty">No matching stored ' +
+            (kind === "entity" ? "entities" : "attributes") + ' found.</div>';
+    } else {
+        box.innerHTML = matches.map((item, index) => {
+            const label = typeof item === "string" ? item : item.label;
+            const meta = typeof item === "string"
+                ? ""
+                : [item.type, item.field, item.count > 1 ? `${item.count} records` : ""]
+                    .filter(Boolean).join(" · ");
+            return `<button type="button" class="suggestion" data-suggestion-index="${index}">
+                <span>${esc(label)}</span><small>${esc(meta)}</small>
+            </button>`;
+        }).join("");
+        box.querySelectorAll("[data-suggestion-index]").forEach(button => {
+            button.addEventListener("mousedown", event => event.preventDefault());
+            button.addEventListener("click", () => {
+                const item = matches[Number(button.dataset.suggestionIndex)];
+                addTag(kind, typeof item === "string" ? item : item.label);
+            });
+        });
+    }
+    box.classList.add("open");
+    activeSuggestionIndex = -1;
+}
+
+function setupAutocomplete(kind) {
+    const input = $(kind === "entity" ? "sourceInput" : "targetInput");
+    input.addEventListener("input", () => showSuggestions(kind));
+    input.addEventListener("focus", () => showSuggestions(kind));
+    input.addEventListener("keydown", event => {
+        const box = $(kind === "entity" ? "sourceSuggestions" : "targetSuggestions");
+        const options = [...box.querySelectorAll(".suggestion")];
+        if (event.key === "ArrowDown" && options.length) {
+            event.preventDefault();
+            activeSuggestionIndex = (activeSuggestionIndex + 1) % options.length;
+            options.forEach((el, i) => el.classList.toggle("active", i === activeSuggestionIndex));
+        } else if (event.key === "ArrowUp" && options.length) {
+            event.preventDefault();
+            activeSuggestionIndex = (activeSuggestionIndex - 1 + options.length) % options.length;
+            options.forEach((el, i) => el.classList.toggle("active", i === activeSuggestionIndex));
+        } else if (event.key === "Enter") {
+            const active = options[activeSuggestionIndex];
+            if (active) {
+                event.preventDefault();
+                active.click();
+            } else if (input.value.trim()) {
+                event.preventDefault();
+                const pool = kind === "entity" ? entitySuggestionValues() : attributeSuggestionValues();
+                const exact = pool.find(item => norm(typeof item === "string" ? item : item.label) === norm(input.value));
+                if (exact) addTag(kind, typeof exact === "string" ? exact : exact.label);
+            } else {
+                event.preventDefault();
+                search();
+            }
+        } else if (event.key === "Escape") closeSuggestions(kind);
+        else if (event.key === "Backspace" && !input.value) {
+            const target = kind === "entity" ? selectedEntities : selectedAttributes;
+            if (target.length) {
+                target.pop();
+                renderTags(kind);
+                search();
+            }
+        }
+    });
+}
+
+document.addEventListener("click", event => {
+    if (!event.target.closest("#sourceTagBox") && !event.target.closest("#sourceSuggestions")) closeSuggestions("entity");
+    if (!event.target.closest("#targetTagBox") && !event.target.closest("#targetSuggestions")) closeSuggestions("attribute");
+});
+
+/* ==========================================
+   SEARCH STARTING RECORDS
+========================================== */
+
+const ATTR_ALIASES = {
+    hostname: ["hostname"],
+    host: ["hostname"],
+    ip: ["ip_address"],
+    "ip address": ["ip_address"],
+    email: ["email"],
+    mail: ["email"],
+    "mail id": ["email"],
+    mobile: ["mobile_no", "alternate_contact"],
+    "mobile no": ["mobile_no"],
+    "mobile number": ["mobile_no"],
+    phone: ["mobile_no", "alternate_contact"],
+    department: ["department"],
+    dept: ["department"],
+    cpu: ["cpu_model", "cpu_freq_mhz"],
+    processor: ["cpu_model", "cpu_freq_mhz"],
+    gpu: ["gpu_model", "gpu_details"],
+    ram: ["memory_in_gb"],
+    memory: ["memory_in_gb"],
+    storage: ["storage_in_tb"],
+    disk: ["storage_in_tb"],
+    os: ["os"],
+    "u size": ["u_size", "u_model"],
+    "u model": ["u_model", "u_size"],
+    "power watts": ["power_watts"],
+    "power source": ["power_source"],
+    "used u": ["used_u"],
+    "remaining u": ["remaining_u"],
+    "total u": ["total_u"]
+};
+
+function normKey(value) {
+    return norm(value).replace(/[_-]+/g, " ").replace(/\s+/g, " ");
+}
+
+function resolveAttributeKeys(node, query) {
+    const q = normKey(query);
+    if (!q || q === "everything" || q === "all") return [];
+    const keys = Object.keys(node.data);
+    const aliased = ATTR_ALIASES[q] || [];
+    const matched = new Set();
+
+    for (const k of keys) {
+        if (aliased.includes(k) || normKey(k) === q) {
+            matched.add(k);
+        }
+    }
+    if (!matched.size && q.length >= 2) {
+        for (const k of keys) {
+            if (normKey(k).includes(q)) {
+                matched.add(k);
+            }
+        }
+    }
+    return [...matched];
+}
+
+function sourceMatches(query) {
+    const search = norm(query);
+    if (!search) return [];
+
+    const exact = [];
+    const partial = [];
+
+    function flattenValues(value, output) {
+        if (value === null || value === undefined) return;
+
+        if (Array.isArray(value)) {
+            value.forEach(item => flattenValues(item, output));
+        } else if (typeof value === "object") {
+            Object.entries(value).forEach(([key, item]) => {
+                // Include field names as searchable text too.
+                output.push({ key, value: key });
+                flattenValues(item, output);
+            });
+        } else {
+            const text = String(value).trim();
+            if (text) output.push({ key: "", value: text });
+        }
+    }
+
+    for (const node of nodes) {
+        const entries = [];
+        flattenValues(node.data || {}, entries);
+
+        if (entries.some(entry => norm(entry.value) === search)) {
+            exact.push(node);
+            continue;
+        }
+
+        if (entries.some(entry =>
+            norm(`${entry.key} ${entry.value}`).includes(search)
+        )) {
+            partial.push(node);
+        }
+    }
+
+    return [...exact, ...partial];
+}
+
+function prioritizeSourceMatches(found, targetQuery) {
+
+    if (!found.length) return found;
+
+    const requestedType = typeFromQuery(targetQuery);
+
+    // If the user requests an entity type,
+    // prioritize starting records connected to that type.
+    if (requestedType) {
+
+        const relatedCandidates = found.filter(node =>
+            node.type !== requestedType &&
+            findRelatedByType(node, requestedType).length > 0
+        );
+
+        if (relatedCandidates.length) {
+            return relatedCandidates;
+        }
+
+        const sameType = found.filter(node =>
+            node.type === requestedType
+        );
+
+        if (sameType.length) {
+            return sameType;
+        }
+
+        return found;
+    }
+
+    // For attribute searches, prioritize records
+    // that actually contain the requested attribute.
+    const attributeCandidates = found.filter(node =>
+        resolveAttributeKeys(node, targetQuery).length > 0
+    );
+
+    return attributeCandidates.length
+        ? attributeCandidates
+        : found;
+}
+
+/* ==========================================
+   RELATIONSHIP HELPERS
+========================================== */
+
+function directEdges(node) {
+
+    return edges.filter(edge =>
+        String(edge.source) === String(node.data.id) ||
+        String(edge.target) === String(node.data.id)
+    );
+}
+
+function otherNodeId(edge, id) {
+
+    return String(edge.source) === String(id)
+        ? edge.target
+        : edge.source;
+}
+
+const ELECTRICAL_RELATIONS = new Set([
+    "CONNECTED_TO_PDU",
+    "CONNECTED_TO_SOCKET",
+    "CONNECTED_TO_UPS",
+    "CONNECTED_TO_MCB",
+    "CONNECTED_TO_DB"
+]);
+const ELECTRICAL_TYPES = new Set(["pdu", "socket", "ups", "mcb", "db"]);
+
+const ELECTRICAL_ORDER = { machine: 0, pdu: 1, socket: 2, ups: 3, mcb: 4, db: 5 };
+
+function findRelatedByType(startNode, targetType) {
+    const queue = [{ node: startNode, path: [], edges: [] }];
+    const visited = new Set([String(startNode.data.id)]);
+    const found = [];
+    const sOrd = ELECTRICAL_ORDER[startNode.type];
+    const tOrd = ELECTRICAL_ORDER[targetType];
+    const electricalDir = (sOrd !== undefined && tOrd !== undefined)
+        ? (tOrd > sOrd ? "OUTGOING" : tOrd < sOrd ? "INCOMING" : null)
+        : null;
+
+    while (queue.length) {
+        const current = queue.shift();
+        for (const edge of directEdges(current.node)) {
+            const dir = String(edge.source) === String(current.node.data.id)
+                ? "OUTGOING"
+                : "INCOMING";
+            if (electricalDir) {
+                if (!ELECTRICAL_RELATIONS.has(edge.relation) || dir !== electricalDir) continue;
+            }
+            const nextId = otherNodeId(edge, current.node.data.id);
+            const nextNode = getNode(nextId);
+            if (!nextNode) continue;
+
+            const nextPath = [...current.path, title(nextNode)];
+            const nextEdges = [...current.edges, { edge, dir }];
+
+            if (nextNode.type === targetType && !found.some(f => String(f.node.data.id) === String(nextId))) {
+                found.push({
+                    edge,
+                    dir,
+                    node: nextNode,
+                    path: [title(startNode), ...nextPath],
+                    hopCount: nextEdges.length,
+                    matchingFields: []
+                });
+            }
+
+            if (!visited.has(String(nextId))) {
+                visited.add(String(nextId));
+                queue.push({ node: nextNode, path: nextPath, edges: nextEdges });
+            }
+        }
+    }
+    return found;
+}
+
+function relatedResults(node, query) {
+    const rawQuery = String(query ?? "").trim();
+    const search = norm(rawQuery);
+    const isEverything = !search || search === "everything" || search === "all";
+
+    // Support chained queries like "Person -> Email"
+    if (rawQuery.includes("->") || rawQuery.includes("→")) {
+        const parts = rawQuery.split(/->|→/).map(p => p.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+            const hopType = typeFromQuery(parts[0]);
+            const attrQuery = parts.slice(1).join(" ");
+            if (hopType) {
+                const targets = findRelatedByType(node, hopType);
+                return {
+                    mode: "chained",
+                    directAttrs: [],
+                    attrQuery,
+                    items: targets.map(item => ({
+                        ...item,
+                        matchingFields: resolveAttributeKeys(item.node, attrQuery)
+                    }))
+                };
+            }
+        }
+    }
+
+    // Check if Input 2 asks for an attribute of the starting entity itself
+    if (!isEverything && !typeFromQuery(rawQuery)) {
+        const selfAttrs = resolveAttributeKeys(node, rawQuery);
+        if (selfAttrs.length) {
+            return {
+                mode: "self_attribute",
+                directAttrs: selfAttrs,
+                items: []
+            };
+        }
+    }
+
+    const requestedType = typeFromQuery(rawQuery);
+
+    if (requestedType) {
+        if (requestedType === node.type) {
+            return { mode: "self_entity", directAttrs: [], items: [] };
+        }
+        const directMatches = [];
+        for (const edge of directEdges(node)) {
+            const relatedNode = getNode(otherNodeId(edge, node.data.id));
+            if (!relatedNode || relatedNode.type !== requestedType) continue;
+            directMatches.push({
+                edge,
+                dir: String(edge.source) === String(node.data.id) ? "OUTGOING" : "INCOMING",
+                node: relatedNode,
+                path: null,
+                hopCount: 1,
+                matchingFields: []
+            });
+        }
+        if (directMatches.length) {
+            return { mode: "relations", directAttrs: [], items: directMatches };
+        }
+        // Multi-hop traversal (e.g. M85 -> Socket, M461 -> UPS)
+        const multiHop = findRelatedByType(node, requestedType);
+        return { mode: "relations", directAttrs: [], items: multiHop };
+    }
+
+    const relations = directEdges(node);
+    const results = [];
+
+    for (const edge of relations) {
+        const relatedNode = getNode(otherNodeId(edge, node.data.id));
+        if (!relatedNode) continue;
+
+        const matchingFields = isEverything ? [] : resolveAttributeKeys(relatedNode, rawQuery);
+        const relationMatches = !isEverything && norm(edge.relation).includes(search);
+
+        const include = isEverything ||
+            matchingFields.length > 0 ||
+            relationMatches ||
+            norm(LABEL[relatedNode.type]).includes(search) ||
+            norm(relatedNode.type).includes(search);
+
+        if (include) {
+            results.push({
+                edge,
+                dir: String(edge.source) === String(node.data.id) ? "OUTGOING" : "INCOMING",
+                node: relatedNode,
+                path: null,
+                hopCount: 1,
+                matchingFields
+            });
+        }
+    }
+
+    return {
+        mode: isEverything ? "everything" : "relations",
+        directAttrs: [],
+        items: results
+    };
+}
+
+
+/* ==========================================
+   RENDER RELATIONSHIP RESULTS
+
+   Prevent exact duplicate connections.
+========================================== */
+
+function renderRelated(node, query) {
+    const multiQueries = String(query ?? "").split("|||").map(value => value.trim()).filter(Boolean);
+    if (multiQueries.length > 1) {
+        const sections = [];
+        let total = 0;
+        for (const attributeQuery of multiQueries) {
+            renderRelated(node, attributeQuery);
+            const content = $("related").innerHTML;
+            const countText = $("relationCount").textContent;
+            const count = Number((countText.match(/\\d+/) || ["0"])[0]);
+            total += count;
+            sections.push(`<section class="entity-card">
+                <div class="relation-label">ATTRIBUTE · ${esc(attributeQuery)}</div>
+                ${content}
+            </section>`);
+        }
+        $("relationCount").textContent = total + " result(s)";
+        $("related").className = "";
+        $("related").innerHTML = sections.join("");
+        $("related").querySelectorAll("[data-open]").forEach(button => {
+            button.addEventListener("click", () => {
+                const nextNode = getNode(button.dataset.open);
+                if (nextNode) choose(nextNode, multiQueries.join("|||"));
+            });
+        });
+        return;
+    }
+    const resolved = relatedResults(node, query);
+
+    if (resolved.mode === "self_attribute") {
+        $("relationCount").textContent = resolved.directAttrs.length + " attribute(s)";
+        $("related").className = "";
+        $("related").innerHTML = `
+            <article class="entity-card">
+                <div class="relation-label">
+                    DIRECT ATTRIBUTE · ${esc(LABEL[node.type])} (${esc(node.data.id)})
+                </div>
+                <div class="fields">
+                    ${resolved.directAttrs.map(k => `
+                        <div class="field">
+                            <small>${esc(k.replaceAll("_", " "))}</small>
+                            <strong>${esc(formatValue(node.data[k]))}</strong>
+                        </div>
+                    `).join("")}
+                </div>
+            </article>
+        `;
+        return;
+    }
+
+    if (resolved.mode === "self_entity") {
+        $("relationCount").textContent = "1 record";
+        $("related").className = "";
+        $("related").innerHTML = `
+            <article class="entity-card">
+                <div class="relation-label">STARTING ENTITY</div>
+                ${renderEntityCard(node, true)}
+            </article>
+        `;
+        return;
+    }
+
+    let results = resolved.items;
+    const seen = new Set();
+
+    results = results.filter(item => {
+        const key = [
+            item.node.data.id,
+            item.edge.source,
+            item.edge.target,
+            item.edge.relation,
+            JSON.stringify(item.edge.attributes || {})
+        ].join("|");
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+
+    const selfHtml = resolved.mode === "everything" ? `
+        <article class="entity-card">
+            <div class="relation-label">ENTITY ATTRIBUTES · ${esc(LABEL[node.type])}</div>
+            ${renderEntityCard(node, true)}
+        </article>
+    ` : "";
+
+    $("relationCount").textContent = results.length + " result(s)";
+
+    if (!results.length && !selfHtml) {
+        $("related").className = "empty";
+        $("related").textContent = query
+            ? `No matching attribute or relationship found for "${query}" on ${title(node)}.`
+            : "No direct relationships are stored for this record.";
+        return;
+    }
+
+    $("related").className = "";
+
+    const relHtml = results.length ? results.map(item => {
+        const edge = item.edge;
+        const relatedNode = item.node;
+        const direction = item.dir || (String(edge.source) === String(node.data.id) ? "OUTGOING" : "INCOMING");
+        const pathNote = item.path && item.hopCount > 1
+            ? `<div class="entity-meta">Path (${item.hopCount} hops): ${esc(item.path.join(" → "))}</div>`
+            : "";
+
+        const highlightedAttrs = item.matchingFields && item.matchingFields.length ? `
+            <div class="fields" style="margin-bottom:10px">
+                ${item.matchingFields.map(k => `
+                    <div class="field" style="border-color:#93c5fd;background:#eff6ff">
+                        <small>${esc(k.replaceAll("_", " "))} (requested)</small>
+                        <strong>${esc(formatValue(relatedNode.data[k]))}</strong>
+                    </div>
+                `).join("")}
+            </div>
+        ` : "";
+
+        return `
+            <article class="entity-card">
+                <div class="relation-label">
+                    ${esc(edge.relation)} · ${direction}
+                </div>
+                ${pathNote}
+                ${highlightedAttrs}
+                ${renderEntityCard(relatedNode, true)}
+                <button
+                    class="explore-btn"
+                    data-open="${esc(relatedNode.data.id)}"
+                >
+                    Explore this related item
+                </button>
+            </article>
+        `;
+    }).join("") : `<div class="empty">No direct relationships are stored for this record.</div>`;
+
+    $("related").innerHTML = selfHtml + relHtml;
+
+    $("related")
+        .querySelectorAll("[data-open]")
+        .forEach(button => {
+            button.addEventListener("click", () => {
+                const nextNode = getNode(button.dataset.open);
+                if (!nextNode) return;
+                choose(nextNode, "");
+            });
+        });
+}
+
+
+/* ==========================================
+   ELECTRICAL TOPOLOGY CONFIGURATION
+========================================== */
+
+const CHAIN = [
+    ["machine", "CONNECTED_TO_PDU", "pdu"],
+    ["pdu", "CONNECTED_TO_SOCKET", "socket"],
+    ["socket", "CONNECTED_TO_UPS", "ups"],
+    ["ups", "CONNECTED_TO_MCB", "mcb"],
+    ["mcb", "CONNECTED_TO_DB", "db"]
+];
+
+const STAGE_NAMES = {
+    machine: "Machines",
+    pdu: "Power Distribution Units",
+    socket: "PDU Sockets",
+    ups: "UPS Systems",
+    mcb: "Miniature Circuit Breakers",
+    db: "Distribution Boards"
+};
+
+
+/* ==========================================
+   GET NEXT LEVEL CONNECTIONS
+========================================== */
+
+function getConnections(sourceNodes, relation, targetType) {
+
+    const results = [];
+
+    for (const sourceNode of sourceNodes) {
+
+        for (const edge of edges) {
+
+            if (
+                String(edge.source) !== String(sourceNode.data.id) ||
+                edge.relation !== relation
+            ) {
+                continue;
+            }
+
+            const target = getNode(edge.target);
+
+            if (!target || target.type !== targetType) {
+                continue;
+            }
+
+            results.push({
+                source: sourceNode,
+                target,
+                edge
+            });
+        }
+    }
+
+    return results;
+}
+
+
+/* ==========================================
+   BUILD GROUPED ELECTRICAL TOPOLOGY
+========================================== */
+
+function getIncomingConnections(targetNodes, relation, sourceType) {
+    const results = [];
+    for (const targetNode of targetNodes) {
+        for (const edge of edges) {
+            if (
+                String(edge.target) !== String(targetNode.data.id) ||
+                edge.relation !== relation
+            ) {
+                continue;
+            }
+            const source = getNode(edge.source);
+            if (!source || source.type !== sourceType) continue;
+            results.push({ source, target: targetNode, edge });
+        }
+    }
+    return results;
+}
+
+function buildDownstreamTreeHtml(node, stepIdx, currentId, visited = new Set()) {
+    const id = String(node.data.id);
+    const isCurrent = id === String(currentId);
+    const badge = `<button class="tree-badge${isCurrent ? " current" : ""}" data-topo-id="${esc(id)}">
+        <span>${esc(LABEL[node.type])}:</span> <strong>${esc(title(node))}</strong>
+    </button>`;
+
+    if (stepIdx >= CHAIN.length || visited.has(id)) {
+        return `<div class="tree-node">${badge}</div>`;
+    }
+    const nextVisited = new Set(visited);
+    nextVisited.add(id);
+
+    const [, relation, targetType] = CHAIN[stepIdx];
+    const conns = getConnections([node], relation, targetType);
+    const uniqueTargets = [];
+    const seenT = new Set();
+    for (const c of conns) {
+        const tid = String(c.target.data.id);
+        if (!seenT.has(tid)) {
+            seenT.add(tid);
+            uniqueTargets.push(c.target);
+        }
+    }
+
+    if (!uniqueTargets.length) {
+        return `<div class="tree-node">${badge} <span class="muted" style="margin-left:8px">(no ${esc(LABEL[targetType])} connected)</span></div>`;
+    }
+
+    const childrenHtml = uniqueTargets
+        .map(t => buildDownstreamTreeHtml(t, stepIdx + 1, currentId, nextVisited))
+        .join("");
+
+    return `<div class="tree-node">${badge}<div class="tree-children"><div class="tree-rel">↓ ${esc(relation)}</div>${childrenHtml}</div></div>`;
+}
+
+function renderRoute(startNode) {
+    const supported = ["machine", "pdu", "socket", "ups", "mcb", "db"];
+    const container = $("route");
+
+    if (!supported.includes(startNode.type)) {
+        container.className = "empty";
+        container.textContent =
+            "Electrical topology is available for Machine, PDU, Socket, UPS, MCB and DB records.";
+        return;
+    }
+
+    const startIndex = CHAIN.findIndex(step => step[0] === startNode.type);
+    const idx = startIndex === -1 ? CHAIN.length : startIndex;
+
+    // Build upstream stages (when starting from PDU, Socket, UPS, MCB, or DB)
+    const upstreamStages = [];
+    let upNodes = [startNode];
+    for (let i = idx - 1; i >= 0; i--) {
+        const [sourceType, relation] = CHAIN[i];
+        const conns = getIncomingConnections(upNodes, relation, sourceType);
+        if (!conns.length) break;
+        const unique = new Map();
+        conns.forEach(c => unique.set(String(c.source.data.id), c.source));
+        upNodes = [...unique.values()];
+        upstreamStages.unshift({
+            type: sourceType,
+            nodes: upNodes,
+            connections: conns,
+            relation,
+            isUpstream: true
+        });
+    }
+
+    // Build downstream stages
+    const downstreamStages = [];
+    let downNodes = [startNode];
+    for (let i = idx; i < CHAIN.length; i++) {
+        const [, relation, targetType] = CHAIN[i];
+        const conns = getConnections(downNodes, relation, targetType);
+        if (!conns.length) break;
+        const unique = new Map();
+        conns.forEach(c => unique.set(String(c.target.data.id), c.target));
+        downNodes = [...unique.values()];
+        downstreamStages.push({
+            type: targetType,
+            nodes: downNodes,
+            connections: conns,
+            relation,
+            isUpstream: false
+        });
+    }
+
+    const allStages = [
+        ...upstreamStages,
+        {
+            type: startNode.type,
+            nodes: [startNode],
+            connections: [],
+            relation: upstreamStages.length ? upstreamStages[upstreamStages.length - 1].relation : null,
+            isAnchor: true
+        },
+        ...downstreamStages
+    ];
+
+    // Hierarchical tree for downstream from startNode
+    const treeHtml = `<div class="tree-wrap">
+        <div class="muted" style="margin-bottom:8px;font-family:Inter,sans-serif;font-weight:600">
+            Hierarchical Topology Tree (click any node to explore)
+        </div>
+        ${buildDownstreamTreeHtml(startNode, idx, startNode.data.id)}
+    </div>`;
+
+    let flowHtml = `<div class="route-flow">`;
+    allStages.forEach((stage, index) => {
+        if (index > 0) {
+            const relLabel = stage.isAnchor
+                ? (upstreamStages[upstreamStages.length - 1]?.relation || "")
+                : stage.relation;
+            flowHtml += `<div class="route-connector">↓ ${esc(relLabel)}</div>`;
+        }
+
+        flowHtml += `
+            <section class="route-stage">
+                <div class="route-stage-header">
+                    ${esc(STAGE_NAMES[stage.type])} ${stage.isAnchor ? "(Selected)" : stage.isUpstream ? "(Upstream)" : "(Downstream)"}
+                    <span class="route-count">${stage.nodes.length}</span>
+                </div>
+                <div class="route-nodes">
+        `;
+
+        stage.nodes.forEach(node => {
+            const linked = stage.isUpstream
+                ? stage.connections.filter(c => String(c.source.data.id) === String(node.data.id)).map(c => title(c.target))
+                : stage.connections.filter(c => String(c.target.data.id) === String(node.data.id)).map(c => title(c.source));
+            const uniqueLinked = [...new Set(linked)];
+
+            flowHtml += `
+                <div class="route-node" style="cursor:pointer${stage.isAnchor ? ";border-color:#2563eb;background:#eff6ff" : ""}" data-topo-id="${esc(node.data.id)}">
+                    <strong>${esc(title(node))}</strong>
+                    <small>${esc(LABEL[node.type])} · ${esc(node.data.id)}</small>
+                    ${uniqueLinked.length ? `<div class="route-links">${stage.isUpstream ? "Feeds" : "Connected from"}: ${uniqueLinked.map(esc).join(", ")}</div>` : ""}
+                </div>
+            `;
+        });
+
+        flowHtml += `</div></section>`;
+    });
+
+    if (!downstreamStages.length && idx < CHAIN.length) {
+        const [, , nextType] = CHAIN[idx];
+        flowHtml += `<div class="route-stop">No ${esc(LABEL[nextType])} or further downstream electrical connections found in source data.</div>`;
+    }
+    flowHtml += `</div>`;
+
+    container.className = "";
+    container.innerHTML = treeHtml + flowHtml;
+
+    container.querySelectorAll("[data-topo-id]").forEach(el => {
+        el.addEventListener("click", () => {
+            const nextNode = getNode(el.dataset.topoId);
+            if (nextNode) choose(nextNode, "");
+        });
+    });
+}
+
+
+
+/* ==========================================
+   MACHINE LOCATION SUMMARY
+   Resolve the machine and its RAC through stored graph edges.
+========================================== */
+
+function machineNodesRelatedTo(startNode) {
+    if (!startNode) return [];
+    if (startNode.type === "machine") return [startNode];
+
+    const queue = [{ node: startNode, depth: 0 }];
+    const visited = new Set([String(startNode.data.id)]);
+    const found = [];
+    const maxDepth = 8;
+
+    while (queue.length) {
+        const current = queue.shift();
+        if (current.depth >= maxDepth) continue;
+
+        for (const edge of directEdges(current.node)) {
+            const nextId = otherNodeId(edge, current.node.data.id);
+            const next = getNode(nextId);
+            if (!next) continue;
+
+            const id = String(next.data.id);
+            if (visited.has(id)) continue;
+            visited.add(id);
+
+            if (next.type === "machine") {
+                found.push(next);
+                continue;
+            }
+            queue.push({ node: next, depth: current.depth + 1 });
+        }
+    }
+    return found;
+}
+
+function getMachineRack(machine) {
+    const links = edges.filter(edge =>
+        String(edge.source) === String(machine.data.id) &&
+        String(edge.relation || "").toUpperCase() === "INSTALLED_IN"
+    );
+    for (const edge of links) {
+        const rack = getNode(edge.target);
+        if (rack && rack.type === "rac") return rack;
+    }
+    return null;
+}
+
+function firstValue(data, keys) {
+    for (const key of keys) {
+        const value = data?.[key];
+        if (value !== undefined && value !== null && String(value).trim() !== "") return value;
+    }
+    return null;
+}
+
+function renderMachineLocation(startNode) {
+    const container = $("machineLocation");
+    const status = $("locationStatus");
+    const machines = machineNodesRelatedTo(startNode);
+
+    if (!machines.length) {
+        status.textContent = "Unavailable";
+        container.className = "empty";
+        container.textContent = "No associated machine was found through the stored relationships.";
+        return;
+    }
+
+    const machine = machines[0];
+    const rack = getMachineRack(machine);
+    const md = machine.data || {};
+    const rd = rack?.data || {};
+
+    const rackName = rack ? title(rack) : firstValue(md, ["rac_name", "rac_id", "rack_name"]);
+    const zone = firstValue(md, ["zone", "zone_name", "rack_zone"]) ||
+                 firstValue(rd, ["zone", "zone_name", "rack_zone"]);
+    const totalU = firstValue(rd, ["total_u", "total_rack_u", "rack_capacity_u"]) ??
+                  firstValue(md, ["total_u", "total_rack_u"]);
+    const machineU = firstValue(md, ["u_size", "used_u", "machine_u"]);
+    const remainingU = firstValue(rd, ["remaining_u", "available_u"]) ??
+                       firstValue(md, ["remaining_u"]);
+    const positions = firstValue(md, ["positions", "position"]);
+    const positionText = Array.isArray(positions) ? positions.join(", ") : positions;
+
+    const item = (label, value, extraClass = "") => `
+        <div class="location-item">
+            <small>${esc(label)}</small>
+            <strong>${extraClass === "zone" && value ? `<span class="location-zone">${esc(value)}</span>` : esc(formatValue(value))}</strong>
+        </div>`;
+
+    container.className = "location-card";
+    container.innerHTML = `
+        <div class="location-hero">
+            <div style="font-size:25px;color:var(--blue)">▤</div>
+            <div>
+                <div class="location-machine">${esc(title(machine))}</div>
+                <div class="muted">Machine</div>
+            </div>
+        </div>
+        <div class="location-grid">
+            ${item("RAC / Rack", rackName)}
+            ${item("Zone", zone, "zone")}
+            ${item("Total Rack U", totalU)}
+            ${item("Machine Used U", machineU)}
+            ${item("Remaining Rack U", remainingU)}
+            ${item("Position", positionText)}
+        </div>
+        ${machines.length > 1 ? `<div class="location-note">${machines.length} associated machines found. Showing the first matching machine.</div>` : ""}
+    `;
+    status.textContent = rack ? "Location found" : "Partial data";
+}
+
+/* ==========================================
+   SELECT / EXPLORE NODE
+========================================== */
+
+function choose(node, query) {
+
+    if (!node) return;
+
+    selected = node;
+
+    renderMachineLocation(node);
+    renderRelated(node, query || "");
+    renderRoute(node);
+
+    document.querySelectorAll(".result").forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.id === String(node.data.id)
+        );
+
+    });
+}
+
+/* ==========================================
+   RELATIONSHIP MAP GENERATOR
+========================================== */
+
+// Find actual relationship paths using edges.json.
+// Every displayed connection must exist in the stored graph.
+
+function collectRelationshipSegments(startNode, targetType = null) {
+
+    const segments = [];
+
+    // No destination type: show only direct relationships.
+    if (!targetType) {
+        for (const edge of directEdges(startNode)) {
+            const sourceNode = getNode(edge.source);
+            const targetNode = getNode(edge.target);
+
+            if (!sourceNode || !targetNode) continue;
+
+            const nextNode =
+                String(edge.source) === String(startNode.data.id)
+                    ? targetNode
+                    : sourceNode;
+
+            segments.push({
+                edge,
+                sourceNode,
+                targetNode,
+                focusNode: nextNode
+            });
+        }
+
+        return segments;
+    }
+
+    // Find only the shortest path to each matching destination.
+    const destinations = nodes.filter(
+        node =>
+            node.type === targetType &&
+            String(node.data.id) !== String(startNode.data.id)
+    );
+
+    for (const destination of destinations) {
+
+        const queue = [{
+            node: startNode,
+            path: [],
+            visited: new Set([String(startNode.data.id)])
+        }];
+
+        let shortestPath = null;
+
+        while (queue.length) {
+
+            const current = queue.shift();
+
+            if (shortestPath &&
+                current.path.length >= shortestPath.length) {
+                continue;
+            }
+
+            for (const edge of directEdges(current.node)) {
+
+                const nextId = otherNodeId(
+                    edge,
+                    current.node.data.id
+                );
+
+                const nextNode = getNode(nextId);
+
+                if (!nextNode) continue;
+
+                const id = String(nextNode.data.id);
+
+                if (current.visited.has(id)) continue;
+
+                const sourceNode = getNode(edge.source);
+                const targetNode = getNode(edge.target);
+
+                if (!sourceNode || !targetNode) continue;
+
+                const nextPath = [
+                    ...current.path,
+                    {
+                        edge,
+                        sourceNode,
+                        targetNode,
+                        focusNode: nextNode
+                    }
+                ];
+
+                if (id === String(destination.data.id)) {
+                    shortestPath = nextPath;
+                    continue;
+                }
+
+                const visited = new Set(current.visited);
+                visited.add(id);
+
+                queue.push({
+                    node: nextNode,
+                    path: nextPath,
+                    visited
+                });
+            }
+        }
+
+        if (shortestPath) {
+            segments.push(...shortestPath);
+        }
+    }
+
+    // Remove duplicate edges shared by multiple paths.
+    const unique = new Map();
+
+    for (const item of segments) {
+        const key = [
+            item.edge.source,
+            item.edge.target,
+            item.edge.relation
+        ].join("|");
+
+        if (!unique.has(key)) {
+            unique.set(key, item);
+        }
+    }
+
+    return [...unique.values()];
+}
+
+
+
+/* ==========================================
+   RENDER RELATIONSHIP CARDS
+========================================== */
+
+function renderRelationshipMap(startingNodes, targetQuery) {
+
+    const container = $("matches");
+
+    const targetType = typeFromQuery(targetQuery);
+
+    const allSegments = [];
+    const seen = new Set();
+
+    for (const startNode of startingNodes) {
+
+        const segments = collectRelationshipSegments(
+            startNode,
+            targetType
+        );
+
+        for (const segment of segments) {
+
+            const key = [
+                segment.edge.source,
+                segment.edge.target,
+                segment.edge.relation,
+                segment.focusNode.data.id
+            ].join("|");
+
+            if (seen.has(key)) continue;
+
+            seen.add(key);
+            allSegments.push(segment);
+        }
+    }
+
+    $("matchCount").textContent =
+        allSegments.length + " connection(s)";
+
+    if (!allSegments.length) {
+
+        container.className = "relationship-empty";
+
+        container.innerHTML = `
+            No stored relationships found for this search.
+            <br><br>
+            Check the requested entity type and edges.json.
+        `;
+
+        return;
+    }
+
+    container.className = "relationship-map";
+
+    container.innerHTML = allSegments.map((item, index) => {
+
+        const source = item.sourceNode;
+        const target = item.targetNode;
+
+        return `
+            <button
+                type="button"
+                class="relationship-card"
+                data-relationship-index="${index}"
+                data-focus-id="${esc(item.focusNode.data.id)}"
+                title="Click to inspect ${esc(title(item.focusNode))}"
+            >
+
+                <div class="relationship-node">
+                    <div>
+                        ${esc(title(source))}
+                        <small>${esc(LABEL[source.type])}</small>
+                    </div>
+                </div>
+
+                <div class="relationship-arrow">
+
+                    <div class="relationship-name">
+                        ${esc(item.edge.relation)}
+                    </div>
+
+                    <div class="relationship-line"></div>
+
+                </div>
+
+                <div class="relationship-node">
+                    <div>
+                        ${esc(title(target))}
+                        <small>${esc(LABEL[target.type])}</small>
+                    </div>
+                </div>
+
+            </button>
+        `;
+
+    }).join("");
+
+
+    // Clicking a relationship selects the connected node
+    // and updates the existing right-side results panel.
+
+    container.querySelectorAll("[data-focus-id]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const node = getNode(button.dataset.focusId);
+
+            if (!node) return;
+
+            container.querySelectorAll(".relationship-card")
+                .forEach(card => card.classList.remove("active"));
+
+            button.classList.add("active");
+
+            choose(node, targetQuery);
+
+        });
+
+    });
+
+}
+/* ==========================================
+   MAIN SEARCH
+   RELATIONSHIP MAP VERSION
+========================================== */
+
+function search() {
+    const pendingEntity = $("sourceInput").value.trim();
+    const pendingAttribute = $("targetInput").value.trim();
+    const entityQueries = [...selectedEntities];
+    const attributeQueries = [...selectedAttributes];
+    if (!entityQueries.length && pendingEntity) entityQueries.push(pendingEntity);
+    if (!attributeQueries.length && pendingAttribute) attributeQueries.push(pendingAttribute);
+    const query = entityQueries.join(" ");
+    const target = attributeQueries.join("|||");
+
+    if (!query) {
+        $("matches").className = "empty";
+        $("matches").textContent = "Enter a name, ID or attribute to search.";
+        $("matchCount").textContent = "0 connections";
+        $("related").className = "empty";
+        $("related").textContent = "Enter a search value to see results.";
+        $("relationCount").textContent = "0 result(s)";
+        $("route").className = "empty";
+        $("route").textContent = "Select a machine or electrical component to inspect its topology.";
+        $("machineLocation").className = "empty";
+        $("machineLocation").textContent = "Search for a machine or a related infrastructure item to view its rack location.";
+        $("locationStatus").textContent = "Waiting";
+        return;
+    }
+
+    const rawFound = [...new Map(entityQueries.flatMap(value => sourceMatches(value))
+        .map(node => [node.type + "|" + String(node.data.id), node])).values()];
+    const found = prioritizeSourceMatches(rawFound, attributeQueries[0] || "");
+
+    if (!found.length) {
+        $("matchCount").textContent = "0 connections";
+        $("matches").className = "relationship-empty";
+        $("matches").textContent = "No matching starting records found in the loaded JSON data.";
+        $("related").className = "empty";
+        $("related").textContent = "No relationship results available.";
+        $("relationCount").textContent = "0 result(s)";
+        $("route").className = "empty";
+        $("route").textContent = "No starting record selected.";
+        $("machineLocation").className = "empty";
+        $("machineLocation").textContent = "No matching record found.";
+        $("locationStatus").textContent = "Unavailable";
+        selected = null;
+        return;
+    }
+
+    // Prefer exact matches against entity identifiers and identifying values.
+    const normalizedQuery = norm(query);
+    const primaryMatches = found.filter(node => {
+        const values = [
+            node.data.id,
+            node.data.machine_number,
+            node.data.name,
+            node.data.rac_name,
+            node.data.pdu_name,
+            node.data.socket_name,
+            node.data.ups_name,
+            node.data.mcb_name,
+            node.data.db_name,
+            node.data.hostname,
+            node.data.ip_address
+        ];
+
+        return values.filter(Boolean).some(value => norm(value) === normalizedQuery);
+    });
+
+    const roots = primaryMatches.length ? primaryMatches : found;
+
+    // The left panel shows stored graph relationships as source → relation → target cards.
+    renderRelationshipMap(roots, target);
+
+    // A single unambiguous starting record can be inspected immediately.
+    if (roots.length === 1) {
+        selected = roots[0];
+        renderMachineLocation(roots[0]);
+        renderRelated(roots[0], target);
+        renderRoute(roots[0]);
+    } else {
+        selected = null;
+        $("related").className = "empty";
+        $("related").textContent = "Select a relationship card to inspect its connected record.";
+        $("relationCount").textContent = "0 result(s)";
+        $("route").className = "empty";
+        $("route").textContent = "Select a relationship to inspect its electrical topology.";
+        $("machineLocation").className = "empty";
+        $("machineLocation").textContent = "Select a matching relationship to view its machine location.";
+        $("locationStatus").textContent = "Waiting";
+    }
+}
+
+/* ==========================================
+   LOAD ALL JSON FILES
+========================================== */
+
+async function load() {
+
+    const data = {};
+
+    $("files").innerHTML = Object.entries(FILES)
+        .map(([key, file]) => `
+            <span class="file" id="file-${key}">
+                ${file}: loading
+            </span>
+        `)
+        .join("");
+
+    for (const [key, file] of Object.entries(FILES)) {
+
+        try {
+
+            const response = await fetch(
+                "./data/" + file,
+                { cache: "no-store" }
+            );
+
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            const json = await response.json();
+
+            if (!Array.isArray(json)) {
+                throw new Error("Expected JSON array");
+            }
+
+            data[key] = json;
+
+            $("file-" + key).className = "file ok";
+
+            $("file-" + key).textContent =
+                file + " · " + json.length;
+
+        } catch (error) {
+
+            data[key] = [];
+
+            $("file-" + key).className = "file bad";
+
+            $("file-" + key).textContent =
+                file + " · failed";
+
+            console.error("Failed loading " + file, error);
+        }
+    }
+
+    // Create typed nodes from the individual JSON files.
+    nodes = Object.entries(LABEL).flatMap(([type]) =>
+
+        (data[type] || []).map(record => ({
+            type,
+            data: record
+        }))
+
+    );
+
+    // Remove duplicate node IDs within each entity type.
+    const nodeSeen = new Set();
+
+    nodes = nodes.filter(node => {
+
+        const key =
+            node.type + "|" + String(node.data.id);
+
+        if (nodeSeen.has(key)) return false;
+
+        nodeSeen.add(key);
+        return true;
+    });
+
+    edges = data.edges || [];
+
+    // Remove exact duplicate edges only.
+    const edgeSeen = new Set();
+
+    edges = edges.filter(edge => {
+
+        const key = [
+            edge.source,
+            edge.target,
+            edge.relation,
+            JSON.stringify(edge.attributes || {})
+        ].join("|");
+
+        if (edgeSeen.has(key)) return false;
+
+        edgeSeen.add(key);
+        return true;
+    });
+
+    const failures = Object.keys(FILES).filter(key =>
+        !$("file-" + key).classList.contains("ok")
+    );
+
+    $("status").textContent = failures.length
+        ? failures.length + " JSON file(s) failed"
+        : "All 10 JSON files connected · " +
+          nodes.length + " records · " +
+          edges.length + " relationships";
+
+    await loadValidationReport();
+    setupAutocomplete("entity");
+    setupAutocomplete("attribute");
+}
+
+async function loadValidationReport() {
+    let report = null;
+    try {
+        const res = await fetch("./data/validation_report.json", { cache: "no-store" });
+        if (res.ok) report = await res.json();
+    } catch (_) {}
+
+    if (!report) {
+        const idSet = new Set(nodes.map(n => String(n.data.id)));
+        const edgeErrors = edges.filter(
+            e => e.source === e.target || !idSet.has(String(e.source)) || !idSet.has(String(e.target))
+        ).map(e => `Invalid edge ${e.id}`);
+        report = {
+            status: edgeErrors.length ? "errors_found" : "valid",
+            duplicate_ids: [],
+            edge_errors: edgeErrors,
+            warnings: [],
+            warning_count: 0
+        };
+    }
+
+    const okGraph = !report.duplicate_ids?.length && !report.edge_errors?.length;
+    $("valSummary").textContent = okGraph
+        ? `Graph valid · ${report.warning_count || 0} source warning(s)`
+        : `${(report.duplicate_ids?.length || 0) + (report.edge_errors?.length || 0)} graph error(s)`;
+
+    const warnHtml = report.warnings?.length
+        ? `<details style="margin-top:10px"><summary style="cursor:pointer;font-size:12px;font-weight:600;color:#475569">View ${report.warnings.length} source data warning(s)</summary><ul class="val-list">${report.warnings.map(w => `<li><b>[${esc(w.category)}]</b> ${esc(w.sheet)} · ${esc(w.reference)}: ${esc(w.message)}</li>`).join("")}</ul></details>`
+        : "";
+
+    $("validation").innerHTML = `
+        <div class="val-grid">
+            <span class="val-pill ${okGraph ? "val-ok" : "val-err"}">
+                ${okGraph ? "Graph Integrity: Valid" : "Graph Integrity: Errors Found"}
+            </span>
+            <span class="val-pill ${report.warning_count ? "val-warn" : "val-ok"}">
+                Source Warnings: ${report.warning_count || 0}
+            </span>
+            <span class="val-pill val-ok">Duplicate IDs: ${report.duplicate_ids?.length || 0}</span>
+            <span class="val-pill val-ok">Edge Errors: ${report.edge_errors?.length || 0}</span>
+        </div>
+        ${warnHtml}
+    `;
+}
+
+
+/* ==========================================
+   EVENT LISTENERS
+========================================== */
+
+$("go").addEventListener("click", search);
+
+$("sourceInput").addEventListener("keydown", event => {
+
+    if (event.key === "Enter") search();
+
+});
+
+$("targetInput").addEventListener("keydown", event => {
+
+    if (event.key === "Enter") search();
+
+});
+
+document.querySelectorAll(".chip").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        $("sourceInput").value = button.dataset.a;
+        $("targetInput").value = button.dataset.b;
+
+        search();
+
+    });
+
+});
+
+load();
+
+</script>
+</body>
+</html>

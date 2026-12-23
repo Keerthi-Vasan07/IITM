@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IITM Infrastructure Master Sheet</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#e6e6e6;color:#111827;font:13px Calibri,"Segoe UI",Arial,sans-serif;overflow:hidden}
+.app{display:flex;flex-direction:column;height:100vh}
+.tb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f3f3f3;border-bottom:1px solid #c6c6c6;padding:6px 10px}
+.tb button,.tb label.btn{background:#fff;color:#111827;border:1px solid #b8b8b8;border-radius:2px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.tb button:hover,.tb label.btn:hover{background:#e8f2fc;border-color:#217346}
+.tb .primary{background:#217346;border-color:#1b5e39;color:#fff;font-weight:600}
+.tb .primary:hover{background:#1b5e39}
+.tb .danger:hover{background:#fde8e8;border-color:#c81e1e;color:#9b1c1c}
+.tb input[type=file]{display:none}
+.cp{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #b8b8b8;border-radius:2px;padding:2px 6px;font-size:12px;white-space:nowrap}
+.cp input{width:24px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+.sep{width:1px;height:18px;background:#ccc}
+.err{display:none;background:#fde8e8;color:#9b1c1c;border-bottom:1px solid #f8b4b4;padding:5px 10px;font-size:12px}
+.fb{display:flex;align-items:center;gap:6px;background:#fff;border-bottom:1px solid #c6c6c6;padding:4px 8px}
+#nameBox{min-width:90px;text-align:center;font-weight:700;border:1px solid #b8b8b8;padding:3px 6px}
+.fx{font:italic 700 14px Georgia,serif;color:#555;user-select:none}
+#fbar{flex:1;border:1px solid #d4d4d4;padding:3px 8px;font:inherit;outline:none}
+#fbar:focus{border-color:#217346}
+#grid{flex:1;overflow:auto;background:#fff}
+table{border-collapse:collapse;table-layout:fixed;width:max-content}
+th,td{border:1px solid #d4d4d4}
+th{position:sticky;background:#f3f3f3;font-weight:600;user-select:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px 0 6px;cursor:pointer}
+th.ch{top:0;height:24px;z-index:3;text-align:center;border-color:#bfbfbf}
+th.nh{top:24px;height:26px;z-index:3;text-align:left;border-color:#9ca3af;font-weight:700}
+th.corner,th.corner2{left:0;z-index:5;background:#e6e6e6;border-color:#bfbfbf;text-align:center;padding:0}
+th.corner{top:0}th.corner2{top:24px}
+th.ch.rng{background:#d9e8fb;color:#0b3d91}
+th.ch.col-drag-over{box-shadow:inset 3px 0 0 #2563eb;background:#bfdbfe!important}
+th.ch{cursor:grab}th.ch:active{cursor:grabbing}
+td.rh{position:sticky;left:0;z-index:2;background:#f3f3f3;text-align:center;font-weight:600;border-color:#bfbfbf;user-select:none;cursor:pointer;height:24px}
+td.rh.rng{background:#d9e8fb;color:#0b3d91}
+td.c{padding:0;height:24px;background:#fff}
+td.c.rng{box-shadow:inset 0 0 0 100px rgba(33,115,70,.16)}
+td.c.act{outline:2px solid #217346;outline-offset:-2px;position:relative;z-index:1}
+input.in{width:100%;height:100%;border:0;outline:0;padding:2px 5px;background:transparent;font:inherit}
+.rz{position:absolute;top:0;right:0;width:6px;height:100%;cursor:col-resize;z-index:6}
+.rz:hover,.rz.on{background:#217346}
+.sheets{display:flex;align-items:center;gap:4px;background:#e6e6e6;border-top:1px solid #b8b8b8;padding:4px 8px;overflow-x:auto}
+.sheets button{background:#d4d4d4;border:1px solid #b0b0b0;border-radius:2px;padding:3px 11px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.sheets button.on{background:#fff;color:#217346;font-weight:700;border-bottom:2px solid #217346}
+.sheets button.add{background:#fff;color:#217346;font-weight:700}
+.status{display:flex;justify-content:space-between;gap:10px;background:#217346;color:#fff;padding:4px 10px;font-size:12px}
+#ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:50;align-items:center;justify-content:center}
+#ov .box{background:#fff;border-radius:4px;padding:16px;min-width:300px;max-width:90vw;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#ov p{margin:0 0 10px;font-weight:600}
+#ov input{width:100%;padding:6px;border:1px solid #b8b8b8;margin-bottom:12px;font:inherit}
+#ov .row{display:flex;justify-content:flex-end;gap:8px}
+#ov button{padding:5px 14px;border:1px solid #b8b8b8;background:#fff;border-radius:2px;cursor:pointer;font:inherit}
+#ov button.ok{background:#217346;color:#fff;border-color:#1b5e39}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="tb">
+    <label class="btn">Open XLS/XLSX/CSV<input type="file" id="file" accept=".xls,.xlsx,.csv"></label>
+    <span class="sep"></span>
+    <button id="bAddRow">+ Add Row</button>
+    <button id="bDelRow" class="danger">Delete Row(s)</button>
+    <button id="bAddCol">+ Insert Column After Selected</button>
+    <button id="bRenCol">Rename Column</button>
+    <button id="bDelCol" class="danger">Delete Column(s)</button>
+    <button id="bMerge">Merge Vertical Cells</button>
+    <button id="bUnmerge">Unmerge Cells</button>
+    <span class="sep"></span>
+    <label class="cp">Color: <input type="color" id="colorPick" value="#fff59d"></label>
+    <button id="bCell">Color Cell(s)</button>
+    <button id="bRows">Color Row(s)</button>
+    <button id="bCols">Color Col(s)</button>
+    <button id="bClear">Clear Color</button>
+    <label class="cp">Hdr Color: <input type="color" id="hdrPick" value="#d9e1f2"></label>
+    <span class="sep"></span>
+    <button id="bFit">Auto-Fit Columns</button>
+    <button id="bWipe" class="danger">Clear Data</button>
+    <span class="sep"></span>
+    <button id="bXls" class="primary">Export .XLS (Colored)</button>
+    <button id="bJson">Export .JSON</button>
+    <button id="bRenameSheet">Rename Sheet</button>
+  </div>
+  <div class="err" id="err"></div>
+  <div class="fb">
+    <div id="nameBox">A3</div><div class="fx">fx</div>
+    <input id="fbar" type="text" placeholder="Type value here...">
+  </div>
+  <div id="grid"></div>
+  <div class="sheets" id="sheets"></div>
+  <div class="status"><span id="stL">Ready</span><span id="stR"></span></div>
+</div>
+<div id="ov"><div class="box"><p id="ovMsg"></p><input id="ovIn" type="text"><div class="row"><button id="ovNo">Cancel</button><button id="ovOk" class="ok">OK</button></div></div></div>
+
+<script>
+const MINROWS = 42;
+const DEFAULT_COLUMNS = [
+  'S.NO',
+  'DATE',
+  'MACHINE NUMBER',
+  'POSITION',
+  'NAME',
+  'DEPARTMENT',
+  'HOSTNAME',
+  'IP ADDRESS',
+  'MACHINE NAME',
+  'MACHINE MODEL',
+  'U MODEL',
+  'NODES',
+  'MOBILE NO',
+  'MAIL ID',
+  'ALTERNATE CONTACT',
+  'NETWORK PORT OPENED',
+  'OS',
+  'STORAGE IN TB',
+  'MEMORY IN GB',
+  'CPU MODEL',
+  'CPU FREQ IN MHZ',
+  'GPU MODEL',
+  'GPU DETAILS',
+  'POWER SOURCE',
+  'POWER IN (WATTS)',
+  'COONECTED PDU',
+  'CONNECTED SOCKET',
+  'CONNECTED MCB',
+  'CONNECTED DB',
+  'CONNECTED UPS/BANK',
+  'RAC ID / RAC NAME',
+  'TOTAL U',
+  'USED U',
+  'REMAINING U',
+  'PDU TOTAL SOCKETS',
+  'MCB RATING',
+  'DB RATING',
+  'UPS CAPACITY',
+  'BATTERY BANK ID',
+  'ASSET STATUS'
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const colW = n => Math.max(110, Math.min(320, String(n).length * 8 + 30));
+function L(i){let s="",n=i+1;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+function fg(hex){const h=String(hex||"#ffffff").replace("#","");if(h.length!==6)return"#111827";
+  const l=(.299*parseInt(h.slice(0,2),16)+.587*parseInt(h.slice(2,4),16)+.114*parseInt(h.slice(4,6),16))/255;return l<.5?"#fff":"#111827"}
+
+function mkSheet(name, names = DEFAULT_COLUMNS, rows = null){
+  const cols = names.map(n => ({n: String(n ?? "").toUpperCase(), w: colW(String(n ?? "").toUpperCase()), h: "#e9eef5"}));
+  const data = rows || [];
+  while (data.length < MINROWS) data.push(names.map(() => ""));
+  return {name, cols, rows: data, col: {}, merges: [], nodeOverrides: {}, ar: 0, ac: 0, r: 0, c: 0};
+}
+let sheets = [mkSheet("RAC-01")], cur = 0, tds = [], drag = null;
+const S = () => sheets[cur];
+
+function showErr(m){const e=$("err");e.style.display=m?"block":"none";e.textContent=m||""}
+
+/* in-page dialog (works where prompt/confirm are blocked) */
+function ask(msg, def){
+  return new Promise(res => {
+    const isConfirm = def === undefined;
+    $("ovMsg").textContent = msg;
+    const inp = $("ovIn"); inp.style.display = isConfirm ? "none" : "block"; inp.value = def ?? "";
+    $("ov").style.display = "flex";
+    if (!isConfirm) { inp.focus(); inp.select(); } else $("ovOk").focus();
+    const done = v => { $("ov").style.display = "none"; $("ovOk").onclick = $("ovNo").onclick = inp.onkeydown = null; res(v); };
+    $("ovOk").onclick = () => done(isConfirm ? true : inp.value);
+    $("ovNo").onclick = () => done(isConfirm ? false : null);
+    inp.onkeydown = e => { if (e.key === "Enter") $("ovOk").click(); if (e.key === "Escape") $("ovNo").click(); };
+  });
+}
+
+function range(){
+  const s=S();
+  return {r1:Math.min(s.ar,s.r),r2:Math.max(s.ar,s.r),c1:Math.min(s.ac,s.c),c2:Math.max(s.ac,s.c)};
+}
+
+// A merge spans any number of adjacent rows in exactly one column.
+function mergeAt(s, r, c){ return s.merges.find(m => m.c===c && r>=m.r && r<m.r+m.rs); }
+function anchorCell(s, r, c){ const m=mergeAt(s,r,c); return m ? {r:m.r,c:m.c} : {r,c}; }
+function mergeValue(s, r, c){ const a=anchorCell(s,r,c); return s.rows[a.r]?.[a.c] ?? ""; }
+
+function colIndex(s, name){ return s.cols.findIndex(c => String(c.n).trim().toUpperCase() === name); }
+function numberU(value){ const m=String(value ?? "").trim().match(/\d+(?:\.\d+)?/); return m ? Number(m[0]) : 0; }
+function recalcDerived(s){
+  const ix = Object.fromEntries(["MACHINE NUMBER","U MODEL","NODES","RAC ID / RAC NAME","TOTAL U","USED U","REMAINING U"].map(n=>[n,colIndex(s,n)]));
+  const machineCol=ix["MACHINE NUMBER"], uCol=ix["U MODEL"];
+  if(machineCol<0) return;
+  const machines = new Set(s.rows.map(r=>String(r[machineCol]??"").trim()).filter(Boolean));
+  const nodeCount=machines.size;
+  let cumulative=0, maxUsed=0;
+  for(let r=0;r<s.rows.length;r++){
+    const row=s.rows[r], machine=String(row[machineCol]??"").trim();
+    const uText=uCol>=0 ? String(row[uCol]??"").trim() : "";
+    if(uText){ cumulative += numberU(uText); maxUsed=Math.max(maxUsed,cumulative); }
+    if(ix["USED U"]>=0) row[ix["USED U"]]=uText ? `${Number.isInteger(cumulative)?cumulative:cumulative}U` : "";
+    if(ix["RAC ID / RAC NAME"]>=0) row[ix["RAC ID / RAC NAME"]]=machine ? s.name : "";
+    if(ix["TOTAL U"]>=0) row[ix["TOTAL U"]]=machine ? "42" : "";
+    if(ix["NODES"]>=0 && machine) row[ix["NODES"]]=Object.prototype.hasOwnProperty.call(s.nodeOverrides||{},r) ? s.nodeOverrides[r] : String(nodeCount);
+  }
+  if(ix["REMAINING U"]>=0){
+    const remaining=Math.max(0,42-maxUsed);
+    for(const row of s.rows) row[ix["REMAINING U"]]=String(row[machineCol]??"").trim() ? "" : `${remaining}U`;
+  }
+}
+function refreshDerived(s=S()){ recalcDerived(s); }
+
+async function mergeSelectedCells(){
+  const s=S(), q=range();
+  if(q.r2-q.r1<1 || q.c1!==q.c2){
+    showErr("Invalid merge. Select 2 or more vertically adjacent cells in one column only.");
+    return;
+  }
+  const {r1,r2,c1}=q;
+  if(s.merges.some(m => m.c===c1 && m.r<=r2 && m.r+m.rs-1>=r1)){
+    showErr("This selection overlaps an existing merge. Unmerge it first.");
+    return;
+  }
+  const values=[];
+  for(let r=r1;r<=r2;r++){
+    const value=String(s.rows[r][c1] ?? "");
+    if(value.trim()) values.push({r,value});
+  }
+  const topValue=String(s.rows[r1][c1] ?? "");
+  if(values.some(x=>x.r!==r1)){
+    const message=topValue.trim()
+      ? `The selected range contains ${values.length} non-empty cells. Merging keeps the top cell value and clears the other values. Continue?`
+      : `The top cell is empty. Merging will move the first non-empty value into the top cell and clear the other values. Continue?`;
+    if(!(await ask(message))) return;
+  }
+  if(!topValue.trim() && values.length) s.rows[r1][c1]=values[0].value;
+  for(let r=r1+1;r<=r2;r++) s.rows[r][c1]="";
+  s.merges.push({r:r1,c:c1,rs:r2-r1+1,cs:1});
+  s.ar=s.r=r1; s.ac=s.c=c1; showErr(""); render();
+}
+function unmergeSelectedCells(){
+  const s=S(), q=range();
+  const targets=s.merges.filter(m => m.c>=q.c1 && m.c<=q.c2 && m.r<=q.r2 && m.r+m.rs-1>=q.r1);
+  if(!targets.length){ showErr("No merged cells found in the selection."); return; }
+  for(const m of targets){
+    const value=String(s.rows[m.r]?.[m.c] ?? "");
+    for(let r=m.r+1;r<m.r+m.rs;r++) if(s.rows[r]) s.rows[r][m.c]=value;
+  }
+  s.merges=s.merges.filter(m=>!targets.includes(m));
+  render();
+}
+
+function render(){
+  const s = S();
+  recalcDerived(s);
+  let h = '<table><colgroup><col style="width:48px">' + s.cols.map(c=>`<col style="width:${c.w}px">`).join("") +
+    '</colgroup><thead><tr><th class="corner"></th>' +
+    s.cols.map((c,i)=>`<th class="ch" data-c="${i}">${L(i)}<i class="rz" data-c="${i}"></i></th>`).join("") +
+    '</tr><tr><th class="corner2">#</th>' +
+    s.cols.map((c,i)=>`<th class="nh" data-c="${i}" style="background:${c.h};color:${fg(c.h)}" title="${esc(c.n)} (double-click to rename)">${esc(c.n)}<i class="rz" data-c="${i}"></i></th>`).join("") +
+    '</tr></thead><tbody>';
+  s.rows.forEach((row, r) => {
+    h += `<tr><td class="rh" data-r="${r}">${r+3}</td>`;
+    s.cols.forEach((c, i) => {
+      const merge = mergeAt(s,r,i);
+      if (merge && merge.r !== r) return;
+      const ownMerge = s.merges.find(m => m.r === r && m.c === i);
+      const rs = ownMerge ? ownMerge.rs : 1;
+      const bg = s.col[r+","+i] || "#ffffff";
+      h += `<td class="c" data-r="${r}" data-c="${i}" rowspan="${rs}" style="background:${bg}"><input class="in" data-r="${r}" data-c="${i}" value="${esc(row[i])}" style="color:${fg(bg)}"></td>`;
+    });
+    h += "</tr>";
+  });
+  $("grid").innerHTML = h + "</tbody></table>";
+  tds = Array.from({length:s.rows.length}, () => Array(s.cols.length).fill(null));
+  $("grid").querySelectorAll("tbody td.c").forEach(td => { tds[+td.dataset.r][+td.dataset.c] = td; });
+  renderSheets();
+  refresh();
+}
+
+function renderSheets(){
+  $("sheets").innerHTML = sheets.map((s,i)=>`<button class="${i===cur?"on":""}" data-i="${i}">${esc(s.name)}</button>`).join("") +
+    '<button class="add" id="bAddSheet">+ Add Sheet</button>';
+}
+
+let prev = null;
+function refresh(){
+  const s = S(), {r1,r2,c1,c2} = range();
+  s.ar = Math.min(s.ar, s.rows.length-1); s.ac = Math.min(s.ac, s.cols.length-1);
+  if (prev) { prev.forEach(td => td.classList.remove("rng","act")); }
+  const touched = [];
+  for (let r=r1;r<=r2;r++) for (let c=c1;c<=c2;c++) { const a=anchorCell(s,r,c), td = tds[a.r]?.[a.c]; if (td && !touched.includes(td)) { td.classList.add("rng"); touched.push(td); } }
+  const active=anchorCell(s,s.ar,s.ac), a = tds[active.r]?.[active.c]; if (a) { a.classList.add("act"); touched.push(a); }
+  prev = touched;
+  const ths = $("grid").querySelectorAll("th.ch"), rhs = $("grid").querySelectorAll("td.rh");
+  ths.forEach((t,i)=>t.classList.toggle("rng", i>=c1 && i<=c2));
+  rhs.forEach((t,i)=>t.classList.toggle("rng", i>=r1 && i<=r2));
+  const multi = r1!==r2 || c1!==c2;
+  $("nameBox").textContent = multi ? `${L(c1)}${r1+3}:${L(c2)}${r2+3}` : `${L(s.ac)}${s.ar+3}`;
+  const activeCell=anchorCell(s,s.ar,s.ac);
+  $("fbar").value = s.rows[activeCell.r]?.[activeCell.c] ?? "";
+  $("stL").textContent = `${s.name} — ${L(s.ac)}${s.ar+3} (${s.cols[s.ac]?.n}) | Selected: ${r2-r1+1}R × ${c2-c1+1}C`;
+  $("stR").textContent = `${s.rows.length} rows × ${s.cols.length} columns`;
+  if (s.cols[s.ac]) $("hdrPick").value = s.cols[s.ac].h;
+}
+
+function setSel(r, c, extend){
+  const s = S();
+  r = Math.max(0, Math.min(r, s.rows.length-1)); c = Math.max(0, Math.min(c, s.cols.length-1));
+  if (!extend) { s.ar = r; s.ac = c; }
+  s.r = r; s.c = c;
+  refresh();
+}
+function focusCell(r, c, extend){
+  setSel(r, c, extend);
+  const s = S(), a=anchorCell(s,s.r,s.c), inp = $("grid").querySelector(`input[data-r="${a.r}"][data-c="${a.c}"]`);
+  if (inp) { inp.focus(); inp.scrollIntoView({block:"nearest", inline:"nearest"}); }
+}
+function selRows(a, b){ const s=S(); s.ar=a; s.ac=0; s.r=b; s.c=s.cols.length-1; refresh(); }
+function selCols(a, b){ const s=S(); s.ar=0; s.ac=a; s.r=s.rows.length-1; s.c=b; refresh(); }
+
+/* ---------- grid events (delegated) ---------- */
+const grid = $("grid");
+grid.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  const s = S(), t = e.target;
+  if (t.classList.contains("rz")) {
+    e.preventDefault(); e.stopPropagation();
+    const i = +t.dataset.c; t.classList.add("on");
+    drag = {type:"w", i, x:e.clientX, w:s.cols[i].w, el:t}; document.body.style.cursor="col-resize"; return;
+  }
+  const rh = t.closest("td.rh");
+  if (rh) { e.preventDefault(); const r=+rh.dataset.r; if (e.shiftKey) selRows(s.ar, r); else selRows(r, r); drag={type:"r"}; return; }
+  const ch = t.closest("th.ch, th.nh");
+  if (ch) { e.preventDefault(); const c=+ch.dataset.c; if (e.shiftKey) { selCols(s.ac, c); drag={type:"c"}; } else { setSel(s.ar, c, false); drag={type:"colMove", from:c, to:c, x:e.clientX, y:e.clientY, moved:false}; } return; }
+  const td = t.closest("td.c");
+  if (td) {
+    const r=+td.dataset.r, c=+td.dataset.c;
+    if (e.shiftKey) { e.preventDefault(); setSel(r, c, true); }
+    else { setSel(r, c, false); drag = {type:"cell", moved:false}; }
+  }
+});
+grid.addEventListener("mouseover", e => {
+  if (!drag) return;
+  const s = S();
+  if (drag.type === "r") { const rh=e.target.closest("td.rh"); if (rh) selRows(s.ar, +rh.dataset.r); }
+  else if (drag.type === "c") { const ch=e.target.closest("th.ch, th.nh"); if (ch) selCols(s.ac, +ch.dataset.c); }
+  else if (drag.type === "colMove") { const ch=e.target.closest("th.ch"); if (ch) { drag.to=+ch.dataset.c; grid.querySelectorAll("th.ch").forEach((el,i)=>el.classList.toggle("col-drag-over", i===drag.to && drag.to!==drag.from)); } }
+  else if (drag.type === "cell") { const td=e.target.closest("td.c"); if (td && (+td.dataset.r!==s.r || +td.dataset.c!==s.c)) { drag.moved = true; setSel(+td.dataset.r, +td.dataset.c, true); } }
+});
+grid.addEventListener("dblclick", e => { const nh = e.target.closest("th.nh"); if (nh && !e.target.classList.contains("rz")) renameCol(+nh.dataset.c); });
+window.addEventListener("mousemove", e => {
+  if (!drag) return;
+  if (drag.type === "w") {
+    const w = Math.max(60, drag.w + e.clientX - drag.x); S().cols[drag.i].w = w;
+    const cg = grid.querySelectorAll("col"); if (cg[drag.i+1]) cg[drag.i+1].style.width = w + "px";
+  } else if (drag.type === "colMove") {
+    if (Math.abs(e.clientX-drag.x)>5 || Math.abs(e.clientY-drag.y)>5) drag.moved=true;
+  } else if (drag.type === "cell" && drag.moved) { window.getSelection()?.removeAllRanges(); }
+});
+window.addEventListener("mouseup", () => {
+  if (drag?.el) drag.el.classList.remove("on");
+  if (drag?.type === "colMove") {
+    const {from,to}=drag;
+    if (drag.moved && from!==to) {
+      const s=S();
+      const [col]=s.cols.splice(from,1); s.cols.splice(to,0,col);
+      s.rows.forEach(row=>{ const [v]=row.splice(from,1); row.splice(to,0,v); });
+      const nc={};
+      for (const [key,val] of Object.entries(s.col)) {
+        const [r,c]=key.split(",").map(Number); let next=c;
+        if (c===from) next=to;
+        else if (from<to && c>from && c<=to) next=c-1;
+        else if (from>to && c>=to && c<from) next=c+1;
+        nc[r+","+next]=val;
+      }
+      s.col=nc;
+      s.merges=s.merges.map(m=>{let next=m.c;if(m.c===from)next=to;else if(from<to&&m.c>from&&m.c<=to)next=m.c-1;else if(from>to&&m.c>=to&&m.c<from)next=m.c+1;return {...m,c:next};});
+      s.ac=s.c=to; render();
+    } else refresh();
+  }
+  grid.querySelectorAll(".col-drag-over").forEach(el=>el.classList.remove("col-drag-over"));
+  drag = null; document.body.style.cursor = "";
+});
+grid.addEventListener("input", e => {
+  if (!e.target.classList.contains("in")) return;
+  const r=+e.target.dataset.r, c=+e.target.dataset.c, s=S(), a=anchorCell(s,r,c);
+  s.rows[a.r][a.c] = e.target.value;
+  const editedName=String(s.cols[a.c]?.n||"").toUpperCase();
+  if(editedName==="MACHINE NUMBER" || editedName==="U MODEL") { if(editedName==="MACHINE NUMBER") s.nodeOverrides={}; recalcDerived(s); }
+  if (s.ar===r && s.ac===c || (s.ar===a.r && s.ac===a.c)) $("fbar").value = e.target.value;
+});
+grid.addEventListener("change", async e => {
+  if(!e.target.classList.contains("in")) return;
+  const s=S(), r=+e.target.dataset.r, c=+e.target.dataset.c, a=anchorCell(s,r,c);
+  if(String(s.cols[a.c]?.n||"").toUpperCase()!=="NODES") return;
+  const machineCol=colIndex(s,"MACHINE NUMBER");
+  const actual=new Set(s.rows.map(row=>String(row[machineCol]??"").trim()).filter(Boolean)).size;
+  const entered=String(s.rows[a.r][a.c]??"").trim();
+  if(entered!==String(actual)){
+    const accepted=await ask(`You entered ${entered || "a blank value"} nodes, but ${actual} distinct machines were found. Is ${entered || "this value"} correct?`);
+    if(accepted){ s.nodeOverrides=s.nodeOverrides||{}; s.nodeOverrides[a.r]=entered; } else { delete (s.nodeOverrides||{})[a.r]; s.rows[a.r][a.c]=String(actual); e.target.value=String(actual); }
+  }
+});
+
+grid.addEventListener("keydown", e => {
+  const t = e.target; if (!t.classList.contains("in")) return;
+  const s = S(), r=+t.dataset.r, c=+t.dataset.c, k = e.key;
+  if (e.ctrlKey || e.metaKey) {
+    if (k.toLowerCase()==="c" && (s.ar!==s.r || s.ac!==s.c)) { e.preventDefault(); copyRange(); }
+    return;
+  }
+  if (k === "ArrowDown" || k === "Enter") { e.preventDefault(); focusCell((e.shiftKey && k==="ArrowDown" ? s.r : r) + (k==="Enter" && e.shiftKey ? -1 : 1), e.shiftKey && k==="ArrowDown" ? s.c : c, e.shiftKey && k==="ArrowDown"); }
+  else if (k === "ArrowUp") { e.preventDefault(); focusCell((e.shiftKey ? s.r : r) - 1, e.shiftKey ? s.c : c, e.shiftKey); }
+  else if (k === "ArrowRight" && (e.shiftKey || t.selectionEnd === t.value.length)) { e.preventDefault(); focusCell(e.shiftKey ? s.r : r, (e.shiftKey ? s.c : c) + 1, e.shiftKey); }
+  else if (k === "ArrowLeft" && (e.shiftKey || t.selectionStart === 0)) { e.preventDefault(); focusCell(e.shiftKey ? s.r : r, (e.shiftKey ? s.c : c) - 1, e.shiftKey); }
+  else if (k === "Tab") { e.preventDefault(); focusCell(r, c + (e.shiftKey ? -1 : 1), false); }
+  else if ((k === "Delete" || k === "Backspace") && (s.ar!==s.r || s.ac!==s.c)) { e.preventDefault(); wipeRange(); }
+});
+grid.addEventListener("paste", e => {
+  if (!e.target.classList.contains("in")) return;
+  e.preventDefault();
+  const s = S(), clip = e.clipboardData || window.clipboardData;
+  const r0 = Math.min(s.ar, s.r), c0 = Math.min(s.ac, s.c);
+  const html = clip.getData("text/html");
+  let pasted = false;
+
+  // Excel usually places an HTML table on the clipboard. Reading it preserves rowspan/colspan.
+  if (html && /<table[\s>]/i.test(html)) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const table = doc.querySelector("table");
+    if (table) {
+      const matrix = [], newMerges = [];
+      Array.from(table.rows).forEach((tr, rr) => {
+        if (!matrix[rr]) matrix[rr] = [];
+        let cc = 0;
+        Array.from(tr.cells).forEach(cell => {
+          while (matrix[rr][cc] !== undefined) cc++;
+          const rs = Math.max(1, Number(cell.rowSpan) || 1);
+          const cs = Math.max(1, Number(cell.colSpan) || 1);
+          const value = (cell.innerText ?? cell.textContent ?? "").replace(/\u00a0/g, " ").trim();
+          matrix[rr][cc] = value;
+          if (cs === 1 && rs >= 2) newMerges.push({r:r0+rr,c:c0+cc,rs,cs:1});
+          for (let y=0;y<rs;y++) for (let x=0;x<cs;x++) {
+            if (y===0 && x===0) continue;
+            if (!matrix[rr+y]) matrix[rr+y] = [];
+            matrix[rr+y][cc+x] = "";
+          }
+          cc += cs;
+        });
+      });
+      const height = matrix.length, width = Math.max(0,...matrix.map(row=>row.length));
+      while (s.rows.length < r0 + height) s.rows.push(s.cols.map(()=>""));
+      while (s.cols.length < c0 + width) {
+        const n=s.cols.length+1; s.cols.push({n:("COLUMN_"+n).toUpperCase(),w:120,h:"#e9eef5"});
+        s.rows.forEach(row=>row.push(""));
+      }
+      // Remove merges intersecting the destination rectangle before applying clipboard merges.
+      s.merges = s.merges.filter(m => !(m.r < r0+height && m.r+m.rs > r0 && m.c < c0+width && m.c+m.cs > c0));
+      matrix.forEach((row,rr)=>row.forEach((v,cc)=>{ if (r0+rr<s.rows.length && c0+cc<s.cols.length) s.rows[r0+rr][c0+cc]=v ?? ""; }));
+      s.merges.push(...newMerges.filter(m=>m.r+m.rs<=s.rows.length && m.c+m.cs<=s.cols.length));
+      pasted = true;
+    }
+  }
+
+  // Plain-text fallback for apps that do not provide HTML clipboard data.
+  if (!pasted) {
+    const txt = clip.getData("text/plain") || clip.getData("Text");
+    const lines = txt.replace(/\r/g,"").replace(/\n$/ ,"").split("\n");
+    const values = lines.map(line=>line.split("\t"));
+    const height=values.length, width=Math.max(0,...values.map(row=>row.length));
+    while (s.rows.length < r0+height) s.rows.push(s.cols.map(()=>""));
+    while (s.cols.length < c0+width) { const n=s.cols.length+1; s.cols.push({n:("COLUMN_"+n).toUpperCase(),w:120,h:"#e9eef5"}); s.rows.forEach(row=>row.push("")); }
+    s.merges = s.merges.filter(m => !(m.r < r0+height && m.r+m.rs > r0 && m.c < c0+width && m.c+m.cs > c0));
+    values.forEach((row,rr)=>row.forEach((v,cc)=>s.rows[r0+rr][c0+cc]=v));
+  }
+  s.ar=s.r=r0; s.ac=s.c=c0;
+  render(); focusCell(r0,c0,false);
+});
+function copyRange(){
+  const s=S(), {r1,r2,c1,c2}=range();
+  const esc = value => String(value ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const covered = (r,c) => s.merges.find(m => m.c===c && r>m.r && r<m.r+m.rs && m.r>=r1 && m.r+m.rs-1<=r2);
+  const rows = [], plainRows = [];
+  for(let r=r1;r<=r2;r++){
+    const cells=[], plain=[];
+    for(let c=c1;c<=c2;c++){
+      if(covered(r,c)){ plain.push(""); continue; }
+      const m=s.merges.find(x=>x.c===c && x.r===r && x.r>=r1 && x.r+x.rs-1<=r2);
+      const value=m ? (s.rows[m.r]?.[m.c] ?? "") : (s.rows[r]?.[c] ?? "");
+      const rowspan=m ? Math.min(m.rs,r2-r+1) : 1;
+      cells.push(`<td${rowspan>1 ? ` rowspan="${rowspan}"` : ""}>${esc(value)}</td>`);
+      plain.push(value);
+    }
+    rows.push(`<tr>${cells.join("")}</tr>`);
+    plainRows.push(plain.join("\t"));
+  }
+  const html=`<table><tbody>${rows.join("")}</tbody></table>`;
+  const plain=plainRows.join("\n");
+  // HTML clipboard preserves vertical merge structure when pasted into this sheet.
+  if(navigator.clipboard?.write && window.ClipboardItem){
+    const item=new ClipboardItem({
+      "text/html":new Blob([html],{type:"text/html"}),
+      "text/plain":new Blob([plain],{type:"text/plain"})
+    });
+    navigator.clipboard.write([item]).catch(()=>navigator.clipboard?.writeText(plain).catch(()=>{}));
+  } else {
+    navigator.clipboard?.writeText(plain).catch(()=>{});
+  }
+}
+function wipeRange(){
+  const s=S(), {r1,r2,c1,c2}=range();
+  for (let r=r1;r<=r2;r++) for (let c=c1;c<=c2;c++) { const a=anchorCell(s,r,c); s.rows[a.r][a.c]=""; }
+  render();
+}
+$("fbar").addEventListener("input", e => {
+  const s=S(), a=anchorCell(s,s.ar,s.ac); s.rows[a.r][a.c] = e.target.value;
+  const editedName=String(s.cols[a.c]?.n||"").toUpperCase(); if(editedName==="MACHINE NUMBER" || editedName==="U MODEL") { if(editedName==="MACHINE NUMBER") s.nodeOverrides={}; recalcDerived(s); }
+  const inp = grid.querySelector(`input[data-r="${a.r}"][data-c="${a.c}"]`); if (inp) inp.value = e.target.value;
+});
+$("fbar").addEventListener("keydown", e => { if (e.key==="Enter") { e.preventDefault(); focusCell(S().ar+1, S().ac, false); } });
+
+/* ---------- rows / columns ---------- */
+$("bAddRow").onclick = () => { const s=S(); s.rows.push(s.cols.map(()=> "")); render(); focusCell(s.rows.length-1, s.ac, false); };
+$("bDelRow").onclick = () => {
+  const s=S(), {r1,r2}=range(), n=r2-r1+1;
+  if (s.rows.length - n < 1) return showErr("At least 1 row must remain in the sheet.");
+  showErr(""); s.rows.splice(r1, n);
+  const nc = {};
+  for (const [k,v] of Object.entries(s.col)) { const [r,c]=k.split(",").map(Number); if (r<r1) nc[k]=v; else if (r>r2) nc[(r-n)+","+c]=v; }
+  s.col = nc;
+  s.merges = s.merges.filter(m => m.r+m.rs-1<r1 || m.r>r2).map(m => ({...m,r:m.r>r2?m.r-n:m.r}));
+  s.ar = s.r = Math.min(r1, s.rows.length-1); s.ac = s.c = Math.min(s.ac, s.cols.length-1); render();
+};
+$("bAddCol").onclick = async () => {
+  const name = await ask("Enter new column name:", ""); if (!name || !name.trim()) return;
+  const s=S(), n = name.trim().toUpperCase(), at=Math.min(s.ac+1,s.cols.length);
+  s.cols.splice(at,0,{n, w: colW(n), h:"#e9eef5"}); s.rows.forEach(r => r.splice(at,0,""));
+  s.merges=s.merges.map(m=>({...m,c:m.c>=at?m.c+1:m.c}));
+  const nc={};
+  for (const [key,val] of Object.entries(s.col)) { const [r,c]=key.split(",").map(Number); nc[r+","+(c>=at?c+1:c)]=val; }
+  s.col=nc; s.ac=s.c=at;
+  render(); focusCell(s.ar, at, false);
+};
+async function renameCol(i){
+  const s=S(), old = s.cols[i]?.n; if (old === undefined) return;
+  const nn = await ask("Enter new column heading:", old); if (!nn || !nn.trim() || nn.trim()===old) return;
+  s.cols[i].n = nn.trim().toUpperCase(); render();
+}
+$("bRenCol").onclick = () => renameCol(S().ac);
+$("bDelCol").onclick = () => {
+  const s=S(), {c1,c2}=range(), n=c2-c1+1;
+  if (s.cols.length - n < 1) return showErr("At least 1 column must remain in the sheet.");
+  showErr(""); s.cols.splice(c1, n); s.rows.forEach(r => r.splice(c1, n));
+  const nc = {};
+  for (const [k,v] of Object.entries(s.col)) { const [r,c]=k.split(",").map(Number); if (c<c1) nc[k]=v; else if (c>c2) nc[r+","+(c-n)]=v; }
+  s.col = nc;
+  s.merges = s.merges.filter(m => m.c<c1 || m.c>c2).map(m => ({...m,c:m.c>c2?m.c-n:m.c}));
+  s.ac = s.c = Math.min(c1, s.cols.length-1); s.ar = s.r = Math.min(s.ar, s.rows.length-1); render();
+};
+
+$("bMerge").onclick = mergeSelectedCells;
+$("bUnmerge").onclick = unmergeSelectedCells;
+
+/* ---------- colors ---------- */
+function paint(fn){ const s=S(); fn(s); render(); }
+$("bCell").onclick = () => paint(s => { const {r1,r2,c1,c2}=range(), v=$("colorPick").value; for (let r=r1;r<=r2;r++) for (let c=c1;c<=c2;c++) s.col[r+","+c]=v; });
+$("colorPick").onchange = () => $("bCell").click();
+$("bRows").onclick = () => paint(s => { const {r1,r2}=range(), v=$("colorPick").value; for (let r=r1;r<=r2;r++) for (let c=0;c<s.cols.length;c++) s.col[r+","+c]=v; });
+$("bCols").onclick = () => paint(s => { const {c1,c2}=range(), v=$("colorPick").value; for (let c=c1;c<=c2;c++) { s.cols[c].h=v; for (let r=0;r<s.rows.length;r++) s.col[r+","+c]=v; } });
+$("bClear").onclick = () => paint(s => { const {r1,r2,c1,c2}=range(); for (let r=r1;r<=r2;r++) for (let c=c1;c<=c2;c++) delete s.col[r+","+c]; });
+$("hdrPick").onchange = e => paint(s => { const {c1,c2}=range(); for (let c=c1;c<=c2;c++) s.cols[c].h = e.target.value; });
+
+/* ---------- misc ---------- */
+$("bFit").onclick = () => {
+  const s=S();
+  s.cols.forEach((c,i) => { let m = c.n.length; s.rows.forEach(r => { const l=String(r[i]??"").length; if (l>m) m=l; }); c.w = Math.max(110, Math.min(520, m*8+30)); });
+  render();
+};
+$("bWipe").onclick = async () => {
+  const s=S(); if (!(await ask(`Clear all cell values and colors in "${s.name}"?`))) return;
+  s.rows = s.rows.map(r => r.map(()=> "")); s.col = {}; render();
+};
+$("bRenameSheet").onclick = async () => { const s=S(); const nm=await ask("Enter new sheet / RAC name:",s.name); if(nm===null || !nm.trim()) return; s.name=nm.trim(); recalcDerived(s); render(); };
+
+$("sheets").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "bAddSheet") {
+    const nm = await ask("Enter sheet name:", "Sheet" + (sheets.length+1));
+    if (nm === null) return;
+    sheets.push(mkSheet(nm.trim() || "Sheet" + (sheets.length+1))); cur = sheets.length-1; render();
+  } else { cur = +b.dataset.i; render(); }
+});
+
+/* ---------- export ---------- */
+function download(blob, name){
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const xml = s => esc(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+$("bXls").onclick = () => {
+  const map = new Map();
+  const sid = (bg, bold) => { bg = /^#[0-9a-f]{6}$/i.test(bg) ? bg.toUpperCase() : "#FFFFFF"; const k=bg+"|"+(bold?1:0); if(!map.has(k)) map.set(k,"s"+(map.size+1)); return map.get(k); };
+  const used = new Set();
+  const body = sheets.map((s, si) => {
+    let nm = (s.name.replace(/[\[\]:*?\/\\]/g,"_").slice(0,31) || "Sheet"+(si+1)), base = nm, n = 2;
+    while (used.has(nm.toLowerCase())) nm = base.slice(0,28) + "_" + n++;
+    used.add(nm.toLowerCase());
+    const cols = s.cols.map(c => `<Column ss:Width="${Math.round(c.w*.75)}"/>`).join("");
+    const head = s.cols.map(c => `<Cell ss:StyleID="${sid(c.h,true)}"><Data ss:Type="String">${xml(c.n)}</Data></Cell>`).join("");
+    const rows = s.rows.map((row, r) => {
+      let cells = "";
+      for (let i=0;i<s.cols.length;i++) {
+        // XLS export deliberately expands HTML merges: write the anchor value
+        // into each underlying row instead of exporting a merged Excel cell.
+        const value=mergeValue(s,r,i);
+        cells += `<Cell ss:StyleID="${sid(s.col[r+","+i]||"#FFFFFF",false)}"><Data ss:Type="String">${xml(value)}</Data></Cell>`;
+      }
+      return `<Row>${cells}</Row>`;
+    }).join("");
+    return `<Worksheet ss:Name="${xml(nm)}"><Table>${cols}<Row>${head}</Row>${rows}</Table></Worksheet>`;
+  }).join("");
+  const bd = ["Bottom","Top","Left","Right"].map(p=>`<Border ss:Position="${p}" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D4D4D4"/>`).join("");
+  const styles = Array.from(map).map(([k,id]) => { const [bg,b]=k.split("|"); return `<Style ss:ID="${id}"><Font ss:FontName="Calibri" ss:Color="${fg(bg)==="#fff"?"#FFFFFF":"#111827"}"${b==="1"?' ss:Bold="1"':""}/><Interior ss:Color="${bg}" ss:Pattern="Solid"/><Borders>${bd}</Borders></Style>`; }).join("");
+  const out = `<?xml version="1.0"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles>${styles}</Styles>${body}</Workbook>`;
+  download(new Blob([out], {type:"application/vnd.ms-excel"}), "infrastructure_data.xls");
+};
+$("bJson").onclick = () => {
+  const s=S();
+  const data = s.rows.map((r, i) => { const o = {row: i+3}; s.cols.forEach((c, j) => { o[c.n in o ? c.n+"_"+(j+1) : c.n] = mergeValue(s,i,j); }); return o; });
+  download(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}), (s.name.toLowerCase().replace(/[^a-z0-9_-]+/g,"_") || "sheet") + ".json");
+};
+
+/* ---------- import ---------- */
+$("file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    showErr("");
+    if (typeof XLSX === "undefined") throw new Error("SheetJS failed to load (check your internet connection).");
+    const wb = XLSX.read(await f.arrayBuffer(), {type:"array"});
+    let added = 0;
+    wb.SheetNames.forEach(nm => {
+      const m = XLSX.utils.sheet_to_json(wb.Sheets[nm], {header:1, defval:""});
+      if (!m.length) return;
+      const w = Math.max(...m.map(r => r.length), 1);
+      const names = Array.from({length:w}, (_, i) => (String(m[0][i] ?? "").trim() || "COLUMN_" + (i+1)).toUpperCase());
+      const rows = m.slice(1).map(r => names.map((_, i) => r[i] === undefined ? "" : String(r[i])));
+      const imported = mkSheet(wb.SheetNames.length > 1 ? nm : f.name.replace(/\.[^.]+$/,"" ).slice(0,31), names, rows);
+      imported.merges = (wb.Sheets[nm]["!merges"] || [])
+        .filter(x => x.e.r>x.s.r && x.e.c===x.s.c)
+        .map(x => ({r:x.s.r-1,c:x.s.c,rs:x.e.r-x.s.r+1,cs:1}));
+      recalcDerived(imported); sheets.push(imported); added++;
+    });
+    if (!added) throw new Error("The file contained no data.");
+    cur = sheets.length - 1; render();
+  } catch (err) { showErr("Failed to load file: " + (err.message || err)); }
+  e.target.value = "";
+});
+
+render();
+</script>
+</body>
+</html>

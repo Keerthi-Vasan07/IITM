@@ -1,0 +1,47 @@
+[
+ {
+  "id": "PERSON0001",
+  "name": "Alice Rao",
+  "department": "CS",
+  "mobile_no": "9999900001",
+  "email": "alice@example.org",
+  "alternate_contact": "",
+  "source_sheet": "RAC-A"
+ },
+ {
+  "id": "PERSON0002",
+  "name": "Bob Iyer",
+  "department": "EE",
+  "mobile_no": "",
+  "email": "bob@example.org",
+  "alternate_contact": "",
+  "source_sheet": "RAC-A"
+ },
+ {
+  "id": "PERSON0003",
+  "name": "Carol Das",
+  "department": "CS",
+  "mobile_no": "",
+  "email": "carol@example.org",
+  "alternate_contact": "",
+  "source_sheet": "RAC-B"
+ },
+ {
+  "id": "PERSON0004",
+  "name": "Bob Iyer",
+  "department": "EE",
+  "mobile_no": "",
+  "email": "",
+  "alternate_contact": "",
+  "source_sheet": "RAC-A"
+ },
+ {
+  "id": "PERSON0005",
+  "name": "Dan Nair",
+  "department": "ME",
+  "mobile_no": "",
+  "email": "",
+  "alternate_contact": "",
+  "source_sheet": "RAC-B"
+ }
+]

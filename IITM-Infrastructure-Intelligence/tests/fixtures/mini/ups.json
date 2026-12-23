@@ -1,0 +1,16 @@
+[
+ {
+  "id": "UPS0001",
+  "ups_name": "UPS-1",
+  "source_sheet": "RAC-A",
+  "battery_banks": [
+   "Bank-1"
+  ]
+ },
+ {
+  "id": "UPS0002",
+  "ups_name": "UPS-2",
+  "source_sheet": "RAC-A",
+  "battery_banks": []
+ }
+]

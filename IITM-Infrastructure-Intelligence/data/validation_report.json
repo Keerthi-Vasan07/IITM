@@ -1,0 +1,30 @@
+{
+  "status": "valid",
+  "counts": {
+    "person.json": 10,
+    "machine.json": 24,
+    "rac.json": 2,
+    "pdu.json": 5,
+    "mcb.json": 3,
+    "ups.json": 2,
+    "power.json": 24,
+    "socket.json": 4,
+    "db.json": 2,
+    "edges.json": 142,
+    "source_rows.json": 87
+  },
+  "source_rows": {
+    "total_read": 87,
+    "total_saved": 87,
+    "counts_match": true,
+    "with_machine_id": 67,
+    "without_machine_id": 20,
+    "completely_empty_rows": 1,
+    "partially_filled_rows": 86,
+    "missing_machine_number_rows": 20
+  },
+  "duplicate_ids": [],
+  "edge_errors": [],
+  "warnings": [],
+  "warning_count": 0
+}

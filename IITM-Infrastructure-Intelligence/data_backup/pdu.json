@@ -1,0 +1,34 @@
+[
+    {
+        "id": "PDU001",
+        "pdu_name": "PDU-83",
+        "total_sockets": null,
+        "used_sockets": 3,
+        "remaining_sockets": null,
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "PDU002",
+        "pdu_name": "PDU-84",
+        "total_sockets": null,
+        "used_sockets": 2,
+        "remaining_sockets": null,
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "PDU003",
+        "pdu_name": "PDU-86",
+        "total_sockets": null,
+        "used_sockets": 1,
+        "remaining_sockets": null,
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "PDU004",
+        "pdu_name": "PDU-87",
+        "total_sockets": null,
+        "used_sockets": 1,
+        "remaining_sockets": null,
+        "source_sheet": "RAC-01"
+    }
+]

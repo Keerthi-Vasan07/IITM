@@ -1,0 +1,12 @@
+[
+  {
+    "id": "DB0001",
+    "db_name": "DB1-ZG",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "DB0002",
+    "db_name": "DB2-ZG",
+    "source_sheet": "RAC-01"
+  }
+]

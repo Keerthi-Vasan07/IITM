@@ -1,0 +1,26 @@
+[
+ {
+  "id": "PDU0001",
+  "pdu_name": "PDU-1",
+  "source_sheet": "RAC-A",
+  "used_sockets": 1,
+  "total_sockets": 10,
+  "remaining_sockets": 9
+ },
+ {
+  "id": "PDU0002",
+  "pdu_name": "PDU-2",
+  "source_sheet": "RAC-B",
+  "used_sockets": 1,
+  "total_sockets": null,
+  "remaining_sockets": null
+ },
+ {
+  "id": "PDU0003",
+  "pdu_name": "PDU-3",
+  "source_sheet": "RAC-A",
+  "used_sockets": 1,
+  "total_sockets": 4,
+  "remaining_sockets": 3
+ }
+]
