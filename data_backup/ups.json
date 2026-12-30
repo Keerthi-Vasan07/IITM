@@ -1,0 +1,12 @@
+[
+    {
+        "id": "UPS001",
+        "ups_name": "UPS-1",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "UPS002",
+        "ups_name": "UPS-5",
+        "source_sheet": "RAC-01"
+    }
+]

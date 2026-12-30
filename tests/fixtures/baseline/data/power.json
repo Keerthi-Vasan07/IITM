@@ -1,0 +1,146 @@
+[
+  {
+    "id": "POWER0001",
+    "power_source": "",
+    "power_watts": "750.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0002",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "1400.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0003",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "1400.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0004",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "1400.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0005",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "750.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0006",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "750.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0007",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "1200.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0008",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "1200.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0009",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "1600.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0010",
+    "power_source": "SINGLE SOURCE",
+    "power_watts": "1200.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0011",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "750.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0012",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "800.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0013",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "500.0",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "POWER0014",
+    "power_source": "",
+    "power_watts": "1200.0",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "POWER0015",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "750.0",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "POWER0016",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "750.0",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "POWER0017",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "1200.0",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "POWER0018",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "1100.0",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "POWER0019",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "1100.0",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "POWER0020",
+    "power_source": "DUAL SOURCE",
+    "power_watts": "1100.0",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "POWER0021",
+    "power_source": "FOUR SOURCE",
+    "power_watts": "1200.0",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "POWER0022",
+    "power_source": "FOUR SOURCE",
+    "power_watts": "1200.0",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "POWER0023",
+    "power_source": "FOUR SOURCE",
+    "power_watts": "1200.0",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "POWER0024",
+    "power_source": "FOUR SOURCE",
+    "power_watts": "1200.0",
+    "source_sheet": "RAC-02"
+  }
+]

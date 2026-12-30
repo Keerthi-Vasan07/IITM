@@ -1,0 +1,8 @@
+Flask>=3.0
+pytest>=8.0
+openpyxl>=3.1        # the workbook is read and written with openpyxl (browser editor, sync, generator)
+reportlab>=4.0       # PDF reports
+numpy>=1.26          # 3D export
+trimesh>=4.0         # OBJ / STL meshes
+manifold3d>=3.0      # watertight boolean union for printable STL
+Pillow>=10.0         # floor-grid texture in OBJ exports

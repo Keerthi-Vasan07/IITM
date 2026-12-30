@@ -1,0 +1,45 @@
+{
+  "name": "iitm-infrastructure-intelligence-ui",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "e2e": "node e2e/e2e.mjs",
+    "e2e:editor": "node e2e/editor.mjs",
+    "e2e:platform": "node e2e/platform.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "9.114.0",
+    "@react-three/fiber": "8.17.10",
+    "@univerjs/preset-sheets-core": "^1.7.0",
+    "@univerjs/preset-sheets-filter": "^1.7.0",
+    "@univerjs/preset-sheets-find-replace": "^1.7.0",
+    "@univerjs/presets": "^1.7.0",
+    "gsap": "3.12.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.169.0",
+    "zustand": "4.5.5"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "131.0.1",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.169.0",
+    "@vitejs/plugin-react": "4.3.4",
+    "jsdom": "^25.0.1",
+    "puppeteer-core": "24.2.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

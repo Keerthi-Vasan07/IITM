@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "racks": {
+  "RAC001": {
+   "x": -3.0,
+   "z": -1.8,
+   "rotation": 0,
+   "placed": true
+  },
+  "RAC002": {
+   "x": -1.8,
+   "z": -1.2,
+   "rotation": 0,
+   "placed": true
+  }
+ }
+}

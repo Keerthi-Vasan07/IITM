@@ -1,0 +1,10 @@
+[
+    {
+        "id": "RAC001",
+        "rac_name": "RAC-01",
+        "total_u": 42,
+        "used_u": 14,
+        "remaining_u": 28,
+        "source_sheet": "RAC-01"
+    }
+]

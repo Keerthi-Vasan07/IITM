@@ -1,0 +1,152 @@
+{
+ "rac_id": "RAC0017",
+ "sheet": "RAC-37",
+ "archived": "2026-12-30T10:49:22",
+ "machines": [
+  {
+   "id": "MACHINE0255",
+   "number": "M578",
+   "positions": [
+    "P39"
+   ]
+  },
+  {
+   "id": "MACHINE0256",
+   "number": "M577",
+   "positions": [
+    "P38"
+   ]
+  },
+  {
+   "id": "MACHINE0257",
+   "number": "M576",
+   "positions": [
+    "P37",
+    "P36"
+   ]
+  },
+  {
+   "id": "MACHINE0258",
+   "number": "M811",
+   "positions": [
+    "P32",
+    "P31"
+   ]
+  },
+  {
+   "id": "MACHINE0259",
+   "number": "M810",
+   "positions": [
+    "P30"
+   ]
+  },
+  {
+   "id": "MACHINE0260",
+   "number": "M809",
+   "positions": [
+    "P29"
+   ]
+  },
+  {
+   "id": "MACHINE0261",
+   "number": "M808",
+   "positions": [
+    "P28"
+   ]
+  },
+  {
+   "id": "MACHINE0262",
+   "number": "M807",
+   "positions": [
+    "P27"
+   ]
+  },
+  {
+   "id": "MACHINE0263",
+   "number": "M806",
+   "positions": [
+    "P26"
+   ]
+  },
+  {
+   "id": "MACHINE0264",
+   "number": "M805",
+   "positions": [
+    "P25"
+   ]
+  },
+  {
+   "id": "MACHINE0265",
+   "number": "M804",
+   "positions": [
+    "P24"
+   ]
+  },
+  {
+   "id": "MACHINE0266",
+   "number": "M803",
+   "positions": [
+    "P23"
+   ]
+  },
+  {
+   "id": "MACHINE0267",
+   "number": "M802",
+   "positions": [
+    "P22"
+   ]
+  },
+  {
+   "id": "MACHINE0268",
+   "number": "M801",
+   "positions": [
+    "P21"
+   ]
+  },
+  {
+   "id": "MACHINE0269",
+   "number": "M575",
+   "positions": [
+    "P20"
+   ]
+  },
+  {
+   "id": "MACHINE0270",
+   "number": "M574",
+   "positions": [
+    "P19",
+    "P18",
+    "P17",
+    "P16",
+    "P15",
+    "P14",
+    "P13",
+    "P12"
+   ]
+  },
+  {
+   "id": "MACHINE0271",
+   "number": "M573",
+   "positions": [
+    "P11"
+   ]
+  },
+  {
+   "id": "MACHINE0272",
+   "number": "M572",
+   "positions": [
+    "P10",
+    "P9",
+    "P8",
+    "P7",
+    "P6",
+    "P5",
+    "P4",
+    "P3"
+   ]
+  }
+ ],
+ "total_u": 42,
+ "file": "20261230-104919_RAC-37.xlsx",
+ "layout": null
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "SOCKET0001",
+    "socket_name": "Soc1-ZG",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "SOCKET0002",
+    "socket_name": "Soc3-ZG",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "SOCKET0003",
+    "socket_name": "Soc2-ZG",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "SOCKET0004",
+    "socket_name": "Soc4-ZG",
+    "source_sheet": "RAC-02"
+  }
+]

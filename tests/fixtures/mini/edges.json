@@ -1,0 +1,266 @@
+[
+ {
+  "id": "EDGE00001",
+  "source": "MACHINE0001",
+  "target": "RAC001",
+  "relation": "INSTALLED_IN"
+ },
+ {
+  "id": "EDGE00002",
+  "source": "MACHINE0002",
+  "target": "RAC001",
+  "relation": "INSTALLED_IN"
+ },
+ {
+  "id": "EDGE00003",
+  "source": "MACHINE0003",
+  "target": "RAC002",
+  "relation": "INSTALLED_IN"
+ },
+ {
+  "id": "EDGE00004",
+  "source": "MACHINE0004",
+  "target": "RAC001",
+  "relation": "INSTALLED_IN"
+ },
+ {
+  "id": "EDGE00005",
+  "source": "MACHINE0005",
+  "target": "RAC002",
+  "relation": "INSTALLED_IN"
+ },
+ {
+  "id": "EDGE00006",
+  "source": "MACHINE0006",
+  "target": "RAC002",
+  "relation": "INSTALLED_IN"
+ },
+ {
+  "id": "EDGE00007",
+  "source": "MACHINE0007",
+  "target": "RAC001",
+  "relation": "INSTALLED_IN"
+ },
+ {
+  "id": "EDGE00008",
+  "source": "PERSON0001",
+  "target": "MACHINE0001",
+  "relation": "ASSOCIATED_WITH"
+ },
+ {
+  "id": "EDGE00009",
+  "source": "PERSON0001",
+  "target": "MACHINE0002",
+  "relation": "ASSOCIATED_WITH"
+ },
+ {
+  "id": "EDGE00010",
+  "source": "PERSON0001",
+  "target": "MACHINE0003",
+  "relation": "ASSOCIATED_WITH"
+ },
+ {
+  "id": "EDGE00011",
+  "source": "PERSON0002",
+  "target": "MACHINE0004",
+  "relation": "ASSOCIATED_WITH"
+ },
+ {
+  "id": "EDGE00012",
+  "source": "PERSON0002",
+  "target": "MACHINE0007",
+  "relation": "ASSOCIATED_WITH"
+ },
+ {
+  "id": "EDGE00013",
+  "source": "PERSON0003",
+  "target": "MACHINE0005",
+  "relation": "ASSOCIATED_WITH"
+ },
+ {
+  "id": "EDGE00014",
+  "source": "PERSON0003",
+  "target": "MACHINE0006",
+  "relation": "ASSOCIATED_WITH"
+ },
+ {
+  "id": "EDGE00015",
+  "source": "PERSON0004",
+  "target": "MACHINE0007",
+  "relation": "ASSOCIATED_WITH"
+ },
+ {
+  "id": "EDGE00016",
+  "source": "PERSON0001",
+  "target": "MACHINE0001",
+  "relation": "ASSOCIATED_WITH"
+ },
+ {
+  "id": "EDGE00017",
+  "source": "PERSON9999",
+  "target": "MACHINE0001",
+  "relation": "ASSOCIATED_WITH"
+ },
+ {
+  "id": "EDGE00018",
+  "source": "MACHINE0001",
+  "target": "PDU0001",
+  "relation": "CONNECTED_TO_PDU"
+ },
+ {
+  "id": "EDGE00019",
+  "source": "MACHINE0001",
+  "target": "PDU0003",
+  "relation": "CONNECTED_TO_PDU"
+ },
+ {
+  "id": "EDGE00020",
+  "source": "MACHINE0002",
+  "target": "PDU0001",
+  "relation": "CONNECTED_TO_PDU"
+ },
+ {
+  "id": "EDGE00021",
+  "source": "MACHINE0003",
+  "target": "PDU0002",
+  "relation": "CONNECTED_TO_PDU"
+ },
+ {
+  "id": "EDGE00022",
+  "source": "MACHINE0004",
+  "target": "PDU0001",
+  "relation": "CONNECTED_TO_PDU"
+ },
+ {
+  "id": "EDGE00023",
+  "source": "MACHINE0005",
+  "target": "PDU0002",
+  "relation": "CONNECTED_TO_PDU"
+ },
+ {
+  "id": "EDGE00024",
+  "source": "MACHINE0006",
+  "target": "PDU0002",
+  "relation": "CONNECTED_TO_PDU"
+ },
+ {
+  "id": "EDGE00025",
+  "source": "MACHINE0006",
+  "target": "PDU0003",
+  "relation": "CONNECTED_TO_PDU"
+ },
+ {
+  "id": "EDGE00026",
+  "source": "MACHINE0007",
+  "target": "PDU0001",
+  "relation": "CONNECTED_TO_PDU"
+ },
+ {
+  "id": "EDGE00027",
+  "source": "MACHINE0001",
+  "target": "POWER0001",
+  "relation": "POWERED_BY"
+ },
+ {
+  "id": "EDGE00028",
+  "source": "MACHINE0002",
+  "target": "POWER0002",
+  "relation": "POWERED_BY"
+ },
+ {
+  "id": "EDGE00029",
+  "source": "MACHINE0003",
+  "target": "POWER0003",
+  "relation": "POWERED_BY"
+ },
+ {
+  "id": "EDGE00030",
+  "source": "MACHINE0004",
+  "target": "POWER0004",
+  "relation": "POWERED_BY"
+ },
+ {
+  "id": "EDGE00031",
+  "source": "MACHINE0005",
+  "target": "POWER0005",
+  "relation": "POWERED_BY"
+ },
+ {
+  "id": "EDGE00032",
+  "source": "MACHINE0006",
+  "target": "POWER0006",
+  "relation": "POWERED_BY"
+ },
+ {
+  "id": "EDGE00033",
+  "source": "MACHINE0007",
+  "target": "POWER0007",
+  "relation": "POWERED_BY"
+ },
+ {
+  "id": "EDGE00034",
+  "source": "MACHINE0008",
+  "target": "POWER0008",
+  "relation": "POWERED_BY"
+ },
+ {
+  "id": "EDGE00035",
+  "source": "PDU0001",
+  "target": "RAC001",
+  "relation": "INSTALLED_IN"
+ },
+ {
+  "id": "EDGE00036",
+  "source": "PDU0002",
+  "target": "RAC002",
+  "relation": "INSTALLED_IN"
+ },
+ {
+  "id": "EDGE00037",
+  "source": "PDU0003",
+  "target": "RAC001",
+  "relation": "INSTALLED_IN"
+ },
+ {
+  "id": "EDGE00038",
+  "source": "PDU0001",
+  "target": "SOCKET0001",
+  "relation": "CONNECTED_TO_SOCKET"
+ },
+ {
+  "id": "EDGE00039",
+  "source": "PDU0002",
+  "target": "SOCKET0001",
+  "relation": "CONNECTED_TO_SOCKET"
+ },
+ {
+  "id": "EDGE00040",
+  "source": "PDU0003",
+  "target": "SOCKET0002",
+  "relation": "CONNECTED_TO_SOCKET"
+ },
+ {
+  "id": "EDGE00041",
+  "source": "SOCKET0001",
+  "target": "UPS0001",
+  "relation": "CONNECTED_TO_UPS"
+ },
+ {
+  "id": "EDGE00042",
+  "source": "SOCKET0002",
+  "target": "UPS0001",
+  "relation": "CONNECTED_TO_UPS"
+ },
+ {
+  "id": "EDGE00043",
+  "source": "UPS0001",
+  "target": "MCB0001",
+  "relation": "CONNECTED_TO_MCB"
+ },
+ {
+  "id": "EDGE00044",
+  "source": "MCB0001",
+  "target": "DB0001",
+  "relation": "CONNECTED_TO_DB"
+ }
+]

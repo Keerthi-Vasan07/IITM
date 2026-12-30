@@ -1,0 +1,37 @@
+[
+    {
+        "id": "SOCKET001",
+        "socket_name": "SOC1-D",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "SOCKET002",
+        "socket_name": "SOC2-D",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "SOCKET003",
+        "socket_name": "SOC-4",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "SOCKET004",
+        "socket_name": "SOC-2",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "SOCKET005",
+        "socket_name": "SOC-16",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "SOCKET006",
+        "socket_name": "SOC16",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "SOCKET007",
+        "socket_name": "SOC-6",
+        "source_sheet": "RAC-01"
+    }
+]

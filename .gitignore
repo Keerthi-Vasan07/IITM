@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+frontend/node_modules/
+storage/*.json
+storage/*.tmp
+*.pyc
+storage/backups/
+storage/layout.json
+storage/.write.lock
+.env

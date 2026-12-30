@@ -1,0 +1,1759 @@
+{
+  "status": "valid",
+  "counts": {
+    "person.json": 76,
+    "machine.json": 267,
+    "rac.json": 20,
+    "pdu.json": 24,
+    "mcb.json": 3,
+    "ups.json": 12,
+    "power.json": 243,
+    "socket.json": 13,
+    "db.json": 2,
+    "edges.json": 971,
+    "source_rows.json": 845
+  },
+  "source_rows": {
+    "total_read": 845,
+    "total_saved": 845,
+    "counts_match": true,
+    "with_machine_id": 556,
+    "without_machine_id": 289,
+    "completely_empty_rows": 2,
+    "partially_filled_rows": 843,
+    "missing_machine_number_rows": 289
+  },
+  "duplicate_ids": [],
+  "edge_errors": [],
+  "warnings": [
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 11",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 11",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 12",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 12",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 13",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 13",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 14",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 14",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 15",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 15",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 16",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 16",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 21",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 21",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 22",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 22",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 24",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 24",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 25",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 25",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 26",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 26",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 29",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 29",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 30",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 30",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 31",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 31",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 32",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 33",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 33",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 34",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 34",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 35",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 35",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 36",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 36",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 37",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 37",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 38",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 38",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 39",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 39",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 40",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 40",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 41",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 41",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 42",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-26D",
+      "reference": "Excel row 42",
+      "message": "Branch 2 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 33",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 34",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 35",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 36",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 37",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 38",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 39",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 40",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 41",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 42",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36D",
+      "reference": "Excel row 43",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 2",
+      "message": "Branch 1 has incomplete values: mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 5",
+      "message": "Branch 1 has incomplete values: mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 18",
+      "message": "Branch 1 has incomplete values: pdu, socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 19",
+      "message": "Branch 1 has incomplete values: pdu, socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 20",
+      "message": "Branch 1 has incomplete values: pdu, socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 21",
+      "message": "Branch 1 has incomplete values: pdu, socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 24",
+      "message": "Branch 1 has incomplete values: mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 25",
+      "message": "Branch 1 has incomplete values: mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 26",
+      "message": "Branch 1 has incomplete values: mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-27",
+      "reference": "Excel row 40",
+      "message": "Branch 1 has incomplete values: pdu, socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 8",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 9",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 10",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 11",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 12",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 13",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 14",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 15",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 16",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 17",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 18",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 19",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 20",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 23",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 24",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 25",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 26",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 27",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 28",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 29",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 30",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 31",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 33",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 34",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 35",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 36",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 37",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 38",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 39",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 40",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 41",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-28",
+      "reference": "Excel row 42",
+      "message": "Branch 1 has incomplete values: pdu, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 9",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 10",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 11",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 12",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 13",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 14",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 15",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 16",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 22",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 23",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 24",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 25",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 27",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 28",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 29",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 30",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 31",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 33",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-32",
+      "reference": "Excel row 34",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 3",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 4",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 5",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 6",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 7",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 8",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 9",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 10",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 11",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 15",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 16",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 17",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 18",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 19",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 20",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 21",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 22",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 23",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 24",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 25",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 26",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 27",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 28",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 29",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 30",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 31",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 33",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 34",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 35",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 36",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 37",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 38",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 39",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 40",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 41",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-33",
+      "reference": "Excel row 42",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 14",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 15",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 16",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 17",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 18",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 19",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 20",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 21",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 22",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 23",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 24",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 25",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 26",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 27",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 28",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 29",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 30",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 31",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 33",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 34",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 35",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 36",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 37",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 38",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 39",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 40",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 41",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-34",
+      "reference": "Excel row 42",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 2",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 8",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 9",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 10",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 11",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 12",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 13",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 15",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 16",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 17",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 18",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 20",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 21",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 22",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 23",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 24",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 25",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 26",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 27",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 28",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 29",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 30",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 31",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 33",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 34",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 35",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 36",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 37",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 38",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 39",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 40",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 41",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-35",
+      "reference": "Excel row 42",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 12",
+      "message": "Branch 1 has incomplete values: pdu, socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 13",
+      "message": "Branch 1 has incomplete values: pdu, socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 14",
+      "message": "Branch 1 has incomplete values: pdu, socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 15",
+      "message": "Branch 1 has incomplete values: pdu, socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 33",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 34",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 35",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 36",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 37",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 38",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 39",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 40",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 41",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 42",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-36",
+      "reference": "Excel row 43",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 12",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 13",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 14",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 15",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 16",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 17",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 18",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 19",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 20",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 21",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 25",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 26",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 27",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 28",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 29",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 30",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 31",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 34",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 35",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 36",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 37",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 38",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 39",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 40",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-37",
+      "reference": "Excel row 41",
+      "message": "Branch 1 has incomplete values: socket, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-38",
+      "reference": "Excel row 7",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-38",
+      "reference": "Excel row 8",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-38",
+      "reference": "Excel row 23",
+      "message": "Branch 1 has incomplete values: pdu, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-38",
+      "reference": "Excel row 24",
+      "message": "Branch 1 has incomplete values: pdu, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 25",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 26",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 27",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 28",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 29",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 30",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 31",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 32",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 34",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 35",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 36",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 37",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 38",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 39",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 40",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    },
+    {
+      "category": "PARTIAL_ELECTRICAL_BRANCH",
+      "sheet": "RAC-39",
+      "reference": "Excel row 41",
+      "message": "Branch 1 has incomplete values: socket, ups, mcb, db"
+    }
+  ],
+  "warning_count": 288
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "PERSON0001",
+    "name": "Prof. Athi Narayanan",
+    "department": "BT",
+    "mobile_no": "",
+    "email": "athi@iitm.ac.in",
+    "alternate_contact": "9463726318, bt19d202@smail.iitm.ac.in",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "PERSON0002",
+    "name": "Prof. Ranjith Kumar Nanda",
+    "department": "PH",
+    "mobile_no": "",
+    "email": "nandab@iitm.ac.in",
+    "alternate_contact": "",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "PERSON0003",
+    "name": "NTCPWC - OE",
+    "department": "OCEAN",
+    "mobile_no": "",
+    "email": "sasraj, ntcpwc",
+    "alternate_contact": "nareshkumar.r@ntcpwc.iitm.ac.in",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "PERSON0004",
+    "name": "Prof.Manivannan",
+    "department": "AM",
+    "mobile_no": "",
+    "email": "mani@iitm.ac.in",
+    "alternate_contact": "ic42538@imail.iitm.ac.in, 7338832004",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "PERSON0005",
+    "name": "Prof.Manivannan",
+    "department": "AM",
+    "mobile_no": "",
+    "email": "",
+    "alternate_contact": "ic42538@imail.iitm.ac.in, 7338832004",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "PERSON0006",
+    "name": "Prof. Hamsa priya",
+    "department": "CY",
+    "mobile_no": "",
+    "email": "hamsa@iitm.ac.in",
+    "alternate_contact": "",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "PERSON0007",
+    "name": "MR.PRABHU RAJAGOPAL",
+    "department": "MDS",
+    "mobile_no": "",
+    "email": "",
+    "alternate_contact": "",
+    "source_sheet": "RAC-01"
+  },
+  {
+    "id": "PERSON0008",
+    "name": "Prof. Ashwin Mahalingam",
+    "department": "IITM Alumni Association",
+    "mobile_no": "",
+    "email": "alumni@iitm.ac.in deanacr@iitm.ac.in",
+    "alternate_contact": "9789890804 /Executive Director/Nishani Manohar",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "PERSON0009",
+    "name": "Prof. Sarith P Sathyan",
+    "department": "AM",
+    "mobile_no": "",
+    "email": "sarith@iitm.ac.in",
+    "alternate_contact": "",
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "PERSON0010",
+    "name": "Prof.Sarith",
+    "department": "AM",
+    "mobile_no": "",
+    "email": "sarith@iitm.ac.in",
+    "alternate_contact": "",
+    "source_sheet": "RAC-02"
+  }
+]

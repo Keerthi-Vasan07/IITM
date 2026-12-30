@@ -1,0 +1,80 @@
+[
+    {
+        "id": "POWER001",
+        "power_source": "DUAL SOURCE",
+        "power_watts": "500W",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER002",
+        "power_source": "?",
+        "power_watts": "PDU-85(B2)",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER003",
+        "power_source": "DUAL SOURCE",
+        "power_watts": "750W",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER004",
+        "power_source": "DUAL SOURCE",
+        "power_watts": "",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER005",
+        "power_source": "750W",
+        "power_watts": "",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER006",
+        "power_source": "750W",
+        "power_watts": "",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER007",
+        "power_source": "750W",
+        "power_watts": "",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER008",
+        "power_source": "750W",
+        "power_watts": "",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER009",
+        "power_source": "DUAL SOURCE",
+        "power_watts": "1100W",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER010",
+        "power_source": "DUAL SOURCE",
+        "power_watts": "1100W",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER011",
+        "power_source": "SINGLE SOERCE",
+        "power_watts": "",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER012",
+        "power_source": "DUAL SOURCE",
+        "power_watts": "?",
+        "source_sheet": "RAC-01"
+    },
+    {
+        "id": "POWER013",
+        "power_source": "DUAL SOURCE",
+        "power_watts": "460W",
+        "source_sheet": "RAC-01"
+    }
+]

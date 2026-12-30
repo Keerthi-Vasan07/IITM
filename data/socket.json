@@ -1,0 +1,67 @@
+[
+  {
+    "id": "SOCKET0001",
+    "socket_name": "Soc1-ZG",
+    "source_sheet": "RAC-01D"
+  },
+  {
+    "id": "SOCKET0002",
+    "socket_name": "Soc3-ZG",
+    "source_sheet": "RAC-01D"
+  },
+  {
+    "id": "SOCKET0003",
+    "socket_name": "Soc2-ZG",
+    "source_sheet": "RAC-02D"
+  },
+  {
+    "id": "SOCKET0004",
+    "socket_name": "Soc4-ZG",
+    "source_sheet": "RAC-02D"
+  },
+  {
+    "id": "SOCKET0005",
+    "socket_name": "SOC1-D/SOC2-D",
+    "source_sheet": "RAC-27"
+  },
+  {
+    "id": "SOCKET0006",
+    "socket_name": "SOC-11",
+    "source_sheet": "RAC-27"
+  },
+  {
+    "id": "SOCKET0007",
+    "socket_name": "SOC-4/SOC-2",
+    "source_sheet": "RAC-27"
+  },
+  {
+    "id": "SOCKET0008",
+    "socket_name": "SOC-16",
+    "source_sheet": "RAC-27"
+  },
+  {
+    "id": "SOCKET0009",
+    "socket_name": "SOC16/SOC-6",
+    "source_sheet": "RAC-27"
+  },
+  {
+    "id": "SOCKET0010",
+    "socket_name": "PDU-88(Y6)/PDU-89(Y5)",
+    "source_sheet": "RAC-28"
+  },
+  {
+    "id": "SOCKET0011",
+    "socket_name": "PDU86(Y5)/PDU87(Y2)",
+    "source_sheet": "RAC-28"
+  },
+  {
+    "id": "SOCKET0012",
+    "socket_name": "PDU-86(Y5)/PDU-87(Y2)",
+    "source_sheet": "RAC-28"
+  },
+  {
+    "id": "SOCKET0013",
+    "socket_name": "CABLE TRAY",
+    "source_sheet": "RAC-38"
+  }
+]

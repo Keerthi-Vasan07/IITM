@@ -1,0 +1,26 @@
+[
+ {
+  "id": "RAC001",
+  "rac_name": "RAC-A",
+  "total_u": 42,
+  "used_u": 9,
+  "remaining_u": 33,
+  "source_sheet": "RAC-A"
+ },
+ {
+  "id": "RAC002",
+  "rac_name": "RAC-B",
+  "total_u": 42,
+  "used_u": 6,
+  "remaining_u": 36,
+  "source_sheet": "RAC-B"
+ },
+ {
+  "id": "RAC003",
+  "rac_name": "RAC-C",
+  "total_u": 20,
+  "used_u": 0,
+  "remaining_u": 20,
+  "source_sheet": "RAC-C"
+ }
+]

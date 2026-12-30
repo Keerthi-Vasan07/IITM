@@ -1,0 +1,111 @@
+{
+ "version": 2,
+ "ids": {
+  "PERSON": {
+   "rac-01|prof. athi narayanan|athi@iitm.ac.in": "PERSON0001",
+   "rac-01|prof. ranjith kumar nanda|nandab@iitm.ac.in": "PERSON0002",
+   "rac-01|ntcpwc - oe|sasraj, ntcpwc": "PERSON0003",
+   "rac-01|prof.manivannan|mani@iitm.ac.in": "PERSON0004",
+   "rac-01|prof.manivannan|": "PERSON0005",
+   "rac-01|prof. hamsa priya|hamsa@iitm.ac.in": "PERSON0006",
+   "rac-01|mr.prabhu rajagopal|": "PERSON0007",
+   "rac-02|prof. ashwin mahalingam|alumni@iitm.ac.in deanacr@iitm.ac.in": "PERSON0008",
+   "rac-02|prof. sarith p sathyan|sarith@iitm.ac.in": "PERSON0009",
+   "rac-02|prof.sarith|sarith@iitm.ac.in": "PERSON0010"
+  },
+  "MACHINE": {
+   "rac-01|m325": "MACHINE0001",
+   "rac-01|m326": "MACHINE0002",
+   "rac-01|m327": "MACHINE0003",
+   "rac-01|m328": "MACHINE0004",
+   "rac-01|m320": "MACHINE0005",
+   "rac-01|m319": "MACHINE0006",
+   "rac-01|m458": "MACHINE0007",
+   "rac-01|m457": "MACHINE0008",
+   "rac-01|m305": "MACHINE0009",
+   "rac-01|m304": "MACHINE0010",
+   "rac-01|m288": "MACHINE0011",
+   "rac-01|m369": "MACHINE0012",
+   "rac-01|m368": "MACHINE0013",
+   "rac-02|m1035": "MACHINE0014",
+   "rac-02|m318": "MACHINE0015",
+   "rac-02|m317": "MACHINE0016",
+   "rac-02|m316": "MACHINE0017",
+   "rac-02|m340": "MACHINE0018",
+   "rac-02|m339": "MACHINE0019",
+   "rac-02|m338": "MACHINE0020",
+   "rac-02|m315": "MACHINE0021",
+   "rac-02|m314": "MACHINE0022",
+   "rac-02|m311": "MACHINE0023",
+   "rac-02|m310": "MACHINE0024"
+  },
+  "RAC": {
+   "rac-01": "RAC001",
+   "rac-02": "RAC002"
+  },
+  "PDU": {
+   "pdu1-zg": "PDU0001",
+   "pdu2-zg": "PDU0002",
+   "zg-pdu2": "PDU0003",
+   "pdu3-zg": "PDU0004",
+   "pdu4-zg": "PDU0005"
+  },
+  "SOCKET": {
+   "soc1-zg": "SOCKET0001",
+   "soc3-zg": "SOCKET0002",
+   "soc2-zg": "SOCKET0003",
+   "soc4-zg": "SOCKET0004"
+  },
+  "UPS": {
+   "ups3-zg": "UPS0001",
+   "ups4-zg": "UPS0002"
+  },
+  "MCB": {
+   "mcb1db1-zg": "MCB0001",
+   "mcb1db2-zg": "MCB0002",
+   "mcb2db1-zg": "MCB0003"
+  },
+  "DB": {
+   "db1-zg": "DB0001",
+   "db2-zg": "DB0002"
+  },
+  "POWER": {
+   "rac-01|m325#1": "POWER0001",
+   "rac-01|m326#1": "POWER0002",
+   "rac-01|m327#1": "POWER0003",
+   "rac-01|m328#1": "POWER0004",
+   "rac-01|m320#1": "POWER0005",
+   "rac-01|m319#1": "POWER0006",
+   "rac-01|m458#1": "POWER0007",
+   "rac-01|m457#1": "POWER0008",
+   "rac-01|m305#1": "POWER0009",
+   "rac-01|m304#1": "POWER0010",
+   "rac-01|m288#1": "POWER0011",
+   "rac-01|m369#1": "POWER0012",
+   "rac-01|m368#1": "POWER0013",
+   "rac-02|m1035#1": "POWER0014",
+   "rac-02|m318#1": "POWER0015",
+   "rac-02|m317#1": "POWER0016",
+   "rac-02|m316#1": "POWER0017",
+   "rac-02|m340#1": "POWER0018",
+   "rac-02|m339#1": "POWER0019",
+   "rac-02|m338#1": "POWER0020",
+   "rac-02|m315#1": "POWER0021",
+   "rac-02|m314#1": "POWER0022",
+   "rac-02|m311#1": "POWER0023",
+   "rac-02|m310#1": "POWER0024"
+  }
+ },
+ "racs": {
+  "RAC001": {
+   "created": "2026-01-01T00:00:00",
+   "sheet": "RAC-01",
+   "status": "active"
+  },
+  "RAC002": {
+   "created": "2026-01-01T00:00:00",
+   "sheet": "RAC-02",
+   "status": "active"
+  }
+ }
+}

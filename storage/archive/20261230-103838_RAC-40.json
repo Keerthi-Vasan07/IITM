@@ -1,0 +1,14 @@
+{
+ "rac_id": "RAC0018",
+ "sheet": "RAC-40",
+ "archived": "2026-12-30T10:38:39",
+ "machines": [],
+ "total_u": 42,
+ "file": "20261230-103838_RAC-40.xlsx",
+ "layout": {
+  "x": 3.048,
+  "z": 15.24,
+  "rotation": 0,
+  "placed": true
+ }
+}

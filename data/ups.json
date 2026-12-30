@@ -1,0 +1,74 @@
+[
+  {
+    "id": "UPS0001",
+    "ups_name": "UPS3-ZG",
+    "source_sheet": "RAC-01D",
+    "battery_banks": [
+      "Bank3-ZG"
+    ]
+  },
+  {
+    "id": "UPS0002",
+    "ups_name": "UPS4-ZG",
+    "source_sheet": "RAC-01D",
+    "battery_banks": [
+      "Bank4-ZG"
+    ]
+  },
+  {
+    "id": "UPS0003",
+    "ups_name": "[UPS-1/BANK-1]/[UPS-5/BANK-5]",
+    "source_sheet": "RAC-27"
+  },
+  {
+    "id": "UPS0004",
+    "ups_name": "[UPS-5/BANK-5]",
+    "source_sheet": "RAC-27"
+  },
+  {
+    "id": "UPS0005",
+    "ups_name": "[UPS-1/BANK-1]",
+    "source_sheet": "RAC-27"
+  },
+  {
+    "id": "UPS0006",
+    "ups_name": "[UPS-1/BANK-1][UPS-5/BANK-5]",
+    "source_sheet": "RAC-28"
+  },
+  {
+    "id": "UPS0007",
+    "ups_name": "[UPS-5/BANK-5][UPS-1BANK-1]",
+    "source_sheet": "RAC-32"
+  },
+  {
+    "id": "UPS0008",
+    "ups_name": "UPS-1/BANK-1/UPS-5/BANK-5",
+    "source_sheet": "RAC-33",
+    "battery_banks": [
+      "Machine has been taken by Mr.sathish to BRC for hardware repair on 28.7.2025"
+    ]
+  },
+  {
+    "id": "UPS0009",
+    "ups_name": "[UPS-5/BANK-5]/UPS-1/BANK-1]",
+    "source_sheet": "RAC-34"
+  },
+  {
+    "id": "UPS0010",
+    "ups_name": "[UPS-5/BANK-5]/[UPS-1/BANK-1]",
+    "source_sheet": "RAC-35",
+    "battery_banks": [
+      "Taken By owned Department on the Date of 10/04/2026"
+    ]
+  },
+  {
+    "id": "UPS0011",
+    "ups_name": "taken by own department",
+    "source_sheet": "RAC-36"
+  },
+  {
+    "id": "UPS0012",
+    "ups_name": "[UPS-3/BANK3][UPS-4/BANK4]",
+    "source_sheet": "RAC-37"
+  }
+]

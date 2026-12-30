@@ -1,0 +1,175 @@
+{
+ "rac_id": "RAC0017",
+ "sheet": "RAC-37",
+ "archived": "2026-12-30T10:39:11",
+ "machines": [
+  {
+   "id": "MACHINE0234",
+   "number": "M619",
+   "positions": [
+    "P40"
+   ]
+  },
+  {
+   "id": "MACHINE0235",
+   "number": "M618",
+   "positions": [
+    "P39"
+   ]
+  },
+  {
+   "id": "MACHINE0236",
+   "number": "M617",
+   "positions": [
+    "P38"
+   ]
+  },
+  {
+   "id": "MACHINE0237",
+   "number": "M616",
+   "positions": [
+    "P37",
+    "P36"
+   ]
+  },
+  {
+   "id": "MACHINE0238",
+   "number": "M615",
+   "positions": [
+    "P35",
+    "P34"
+   ]
+  },
+  {
+   "id": "MACHINE0239",
+   "number": "M614",
+   "positions": [
+    "P33",
+    "P32"
+   ]
+  },
+  {
+   "id": "MACHINE0240",
+   "number": "M613",
+   "positions": [
+    "P31",
+    "P30"
+   ]
+  },
+  {
+   "id": "MACHINE0241",
+   "number": "M612",
+   "positions": [
+    "P29",
+    "P28"
+   ]
+  },
+  {
+   "id": "MACHINE0242",
+   "number": "M611",
+   "positions": [
+    "P27",
+    "P26",
+    "P25",
+    "P24"
+   ]
+  },
+  {
+   "id": "MACHINE0243",
+   "number": "M610",
+   "positions": [
+    "P23"
+   ]
+  },
+  {
+   "id": "MACHINE0244",
+   "number": "M609",
+   "positions": [
+    "P22"
+   ]
+  },
+  {
+   "id": "MACHINE0245",
+   "number": "M608",
+   "positions": [
+    "P21",
+    "P20"
+   ]
+  },
+  {
+   "id": "MACHINE0246",
+   "number": "M607",
+   "positions": [
+    "P19",
+    "P18"
+   ]
+  },
+  {
+   "id": "MACHINE0247",
+   "number": "M606",
+   "positions": [
+    "P17",
+    "P16"
+   ]
+  },
+  {
+   "id": "MACHINE0248",
+   "number": "M605",
+   "positions": [
+    "P15",
+    "P14"
+   ]
+  },
+  {
+   "id": "MACHINE0249",
+   "number": "M604",
+   "positions": [
+    "P13",
+    "P12"
+   ]
+  },
+  {
+   "id": "MACHINE0250",
+   "number": "M603",
+   "positions": [
+    "P11",
+    "P10"
+   ]
+  },
+  {
+   "id": "MACHINE0251",
+   "number": "M602",
+   "positions": [
+    "P9",
+    "P8"
+   ]
+  },
+  {
+   "id": "MACHINE0252",
+   "number": "M601",
+   "positions": [
+    "P7",
+    "P6"
+   ]
+  },
+  {
+   "id": "MACHINE0253",
+   "number": "M600",
+   "positions": [
+    "P5",
+    "P4"
+   ]
+  },
+  {
+   "id": "MACHINE0254",
+   "number": "M599",
+   "positions": [
+    "P3",
+    "P2"
+   ]
+  }
+ ],
+ "total_u": 42,
+ "file": "20261230-103908_RAC-37.xlsx",
+ "layout": null
+}
