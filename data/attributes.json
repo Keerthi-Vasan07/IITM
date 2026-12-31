@@ -8,7 +8,6 @@
       "sheets": [
         "RAC-01D",
         "RAC-02D",
-        "RACD",
         "RAC-36D",
         "RAC-04",
         "RAC-27",
@@ -50,7 +49,5 @@
       "filled": 9,
       "sensitive": false
     }
-  },
-  "person": {},
-  "catalog": {}
+  }
 }

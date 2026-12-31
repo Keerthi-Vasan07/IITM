@@ -1633,7 +1633,8 @@
   "RAC0004": {
    "created": "2026-12-24T17:25:26",
    "sheet": "RACD",
-   "status": "active"
+   "status": "archived",
+   "archived": "2026-12-31T11:40:18"
   },
   "RAC0005": {
    "created": "2026-12-28T14:50:29",

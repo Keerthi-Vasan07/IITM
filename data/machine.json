@@ -715,36 +715,6 @@
     "zone": ""
   },
   {
-    "id": "MACHINE0054",
-    "machine_number": "M99",
-    "date": "",
-    "machine_name": "",
-    "machine_model": "",
-    "u_model": "3U",
-    "u_size": 3,
-    "positions": [
-      "P29",
-      "P28",
-      "P27"
-    ],
-    "hostname": "",
-    "ip_address": "",
-    "nodes": "",
-    "network_port_opened": "",
-    "os": "",
-    "storage_in_tb": "",
-    "memory_in_gb": "",
-    "cpu_model": "",
-    "cpu_freq_mhz": "",
-    "gpu_model": "",
-    "gpu_details": "",
-    "power_source": "",
-    "power_watts": "",
-    "asset_status": "",
-    "source_sheet": "RACD",
-    "zone": ""
-  },
-  {
     "id": "MACHINE0055",
     "machine_number": "M126",
     "date": "14-03-2023",

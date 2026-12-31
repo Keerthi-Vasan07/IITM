@@ -1,35 +1,14 @@
 [
   {
-    "id": "RAC001",
-    "rac_name": "RAC-01D",
-    "total_u": 42,
-    "used_u": 35,
-    "remaining_u": 7,
-    "source_sheet": "RAC-01D"
-  },
-  {
-    "id": "RAC002",
-    "rac_name": "RAC-02D",
-    "total_u": 42,
-    "used_u": 28,
-    "remaining_u": 14,
-    "source_sheet": "RAC-02D"
-  },
-  {
-    "id": "RAC0004",
-    "rac_name": "RACD",
-    "total_u": 42,
-    "used_u": 3,
-    "remaining_u": 39,
-    "source_sheet": "RACD"
-  },
-  {
     "id": "RAC0006",
     "rac_name": "RAC-36D",
     "total_u": 42,
     "used_u": 20,
     "remaining_u": 22,
-    "source_sheet": "RAC-36D"
+    "source_sheet": "RAC-36D",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": true
   },
   {
     "id": "RAC0007",
@@ -37,7 +16,10 @@
     "total_u": 42,
     "used_u": 23,
     "remaining_u": 19,
-    "source_sheet": "RAC-04"
+    "source_sheet": "RAC-04",
+    "zone": "Zone B",
+    "zone_id": "ZONE005",
+    "placed": true
   },
   {
     "id": "RAC0008",
@@ -45,7 +27,10 @@
     "total_u": 42,
     "used_u": 30,
     "remaining_u": 12,
-    "source_sheet": "RAC-09"
+    "source_sheet": "RAC-09",
+    "zone": null,
+    "zone_id": null,
+    "placed": false
   },
   {
     "id": "RAC0009",
@@ -53,7 +38,21 @@
     "total_u": 42,
     "used_u": 14,
     "remaining_u": 28,
-    "source_sheet": "RAC-27"
+    "source_sheet": "RAC-27",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
+  },
+  {
+    "id": "RAC001",
+    "rac_name": "RAC-01D",
+    "total_u": 42,
+    "used_u": 35,
+    "remaining_u": 7,
+    "source_sheet": "RAC-01D",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0010",
@@ -61,7 +60,10 @@
     "total_u": 42,
     "used_u": 34,
     "remaining_u": 8,
-    "source_sheet": "RAC-28"
+    "source_sheet": "RAC-28",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0011",
@@ -69,7 +71,10 @@
     "total_u": 42,
     "used_u": 25,
     "remaining_u": 17,
-    "source_sheet": "RAC-30"
+    "source_sheet": "RAC-30",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0012",
@@ -77,7 +82,10 @@
     "total_u": 42,
     "used_u": 24,
     "remaining_u": 18,
-    "source_sheet": "RAC-32"
+    "source_sheet": "RAC-32",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0013",
@@ -85,7 +93,10 @@
     "total_u": 42,
     "used_u": 38,
     "remaining_u": 4,
-    "source_sheet": "RAC-33"
+    "source_sheet": "RAC-33",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0014",
@@ -93,7 +104,10 @@
     "total_u": 42,
     "used_u": 32,
     "remaining_u": 10,
-    "source_sheet": "RAC-34"
+    "source_sheet": "RAC-34",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0015",
@@ -101,7 +115,10 @@
     "total_u": 42,
     "used_u": 34,
     "remaining_u": 8,
-    "source_sheet": "RAC-35"
+    "source_sheet": "RAC-35",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0016",
@@ -109,7 +126,10 @@
     "total_u": 42,
     "used_u": 20,
     "remaining_u": 22,
-    "source_sheet": "RAC-36"
+    "source_sheet": "RAC-36",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0017",
@@ -117,7 +137,10 @@
     "total_u": 42,
     "used_u": 27,
     "remaining_u": 15,
-    "source_sheet": "RAC-37"
+    "source_sheet": "RAC-37",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0018",
@@ -125,7 +148,10 @@
     "total_u": 42,
     "used_u": 34,
     "remaining_u": 8,
-    "source_sheet": "RAC-40"
+    "source_sheet": "RAC-40",
+    "zone": "Zone B",
+    "zone_id": "ZONE005",
+    "placed": true
   },
   {
     "id": "RAC0019",
@@ -133,7 +159,21 @@
     "total_u": 42,
     "used_u": 16,
     "remaining_u": 26,
-    "source_sheet": "RAC-38"
+    "source_sheet": "RAC-38",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
+  },
+  {
+    "id": "RAC002",
+    "rac_name": "RAC-02D",
+    "total_u": 42,
+    "used_u": 28,
+    "remaining_u": 14,
+    "source_sheet": "RAC-02D",
+    "zone": "Zone B",
+    "zone_id": "ZONE005",
+    "placed": true
   },
   {
     "id": "RAC0020",
@@ -141,7 +181,10 @@
     "total_u": 42,
     "used_u": 28,
     "remaining_u": 14,
-    "source_sheet": "RAC-39"
+    "source_sheet": "RAC-39",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0021",
@@ -149,7 +192,10 @@
     "total_u": 42,
     "used_u": 28,
     "remaining_u": 14,
-    "source_sheet": "RAC-41"
+    "source_sheet": "RAC-41",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0022",
@@ -157,7 +203,10 @@
     "total_u": 42,
     "used_u": 26,
     "remaining_u": 16,
-    "source_sheet": "RAC-42"
+    "source_sheet": "RAC-42",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0023",
@@ -165,7 +214,10 @@
     "total_u": 42,
     "used_u": 29,
     "remaining_u": 13,
-    "source_sheet": "RAC-43"
+    "source_sheet": "RAC-43",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0024",
@@ -173,7 +225,10 @@
     "total_u": 42,
     "used_u": 28,
     "remaining_u": 14,
-    "source_sheet": "RAC-10"
+    "source_sheet": "RAC-10",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": true
   },
   {
     "id": "RAC0025",
@@ -181,7 +236,10 @@
     "total_u": 42,
     "used_u": 20,
     "remaining_u": 22,
-    "source_sheet": "RAC-21"
+    "source_sheet": "RAC-21",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": true
   },
   {
     "id": "RAC0026",
@@ -189,7 +247,10 @@
     "total_u": 42,
     "used_u": 38,
     "remaining_u": 4,
-    "source_sheet": "RAC-26"
+    "source_sheet": "RAC-26",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": true
   },
   {
     "id": "RAC0027",
@@ -197,7 +258,10 @@
     "total_u": 42,
     "used_u": 19,
     "remaining_u": 23,
-    "source_sheet": "RAC-62"
+    "source_sheet": "RAC-62",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": true
   },
   {
     "id": "RAC0028",
@@ -205,7 +269,10 @@
     "total_u": 42,
     "used_u": 28,
     "remaining_u": 14,
-    "source_sheet": "RAC-63"
+    "source_sheet": "RAC-63",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": true
   },
   {
     "id": "RAC0029",
@@ -213,7 +280,10 @@
     "total_u": 42,
     "used_u": 28,
     "remaining_u": 14,
-    "source_sheet": "RAC-64"
+    "source_sheet": "RAC-64",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": true
   },
   {
     "id": "RAC0031",
@@ -221,7 +291,10 @@
     "total_u": 42,
     "used_u": 27,
     "remaining_u": 15,
-    "source_sheet": "RAC-65"
+    "source_sheet": "RAC-65",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": true
   },
   {
     "id": "RAC0032",
@@ -229,7 +302,10 @@
     "total_u": 42,
     "used_u": 23,
     "remaining_u": 19,
-    "source_sheet": "RAC-66"
+    "source_sheet": "RAC-66",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": true
   },
   {
     "id": "RAC0033",
@@ -237,7 +313,10 @@
     "total_u": 42,
     "used_u": 13,
     "remaining_u": 29,
-    "source_sheet": "RAC-67"
+    "source_sheet": "RAC-67",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": true
   },
   {
     "id": "RAC0034",
@@ -245,7 +324,10 @@
     "total_u": 42,
     "used_u": 24,
     "remaining_u": 18,
-    "source_sheet": "RACK-68"
+    "source_sheet": "RACK-68",
+    "zone": "Zone G",
+    "zone_id": "ZONE001",
+    "placed": false
   },
   {
     "id": "RAC0035",
@@ -253,7 +335,10 @@
     "total_u": 42,
     "used_u": 12,
     "remaining_u": 30,
-    "source_sheet": "RAC-69"
+    "source_sheet": "RAC-69",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0036",
@@ -261,7 +346,10 @@
     "total_u": 42,
     "used_u": 24,
     "remaining_u": 18,
-    "source_sheet": "RAC-29"
+    "source_sheet": "RAC-29",
+    "zone": "Zone D",
+    "zone_id": "ZONE002",
+    "placed": true
   },
   {
     "id": "RAC0037",
@@ -269,7 +357,10 @@
     "total_u": 42,
     "used_u": 22,
     "remaining_u": 20,
-    "source_sheet": "RAC-02"
+    "source_sheet": "RAC-02",
+    "zone": "Zone C",
+    "zone_id": "ZONE003",
+    "placed": false
   },
   {
     "id": "RAC0038",
@@ -277,7 +368,10 @@
     "total_u": 42,
     "used_u": 0,
     "remaining_u": 42,
-    "source_sheet": "RAC-03"
+    "source_sheet": "RAC-03",
+    "zone": "Zone C",
+    "zone_id": "ZONE003",
+    "placed": false
   },
   {
     "id": "RAC0039",
@@ -285,7 +379,10 @@
     "total_u": 42,
     "used_u": 28,
     "remaining_u": 14,
-    "source_sheet": "RAC-06"
+    "source_sheet": "RAC-06",
+    "zone": "Zone C",
+    "zone_id": "ZONE003",
+    "placed": false
   },
   {
     "id": "RAC0040",
@@ -293,7 +390,10 @@
     "total_u": 42,
     "used_u": 36,
     "remaining_u": 6,
-    "source_sheet": "RAC-08"
+    "source_sheet": "RAC-08",
+    "zone": "Zone C",
+    "zone_id": "ZONE003",
+    "placed": false
   },
   {
     "id": "RAC0041",
@@ -301,7 +401,10 @@
     "total_u": 42,
     "used_u": 22,
     "remaining_u": 20,
-    "source_sheet": "RAC-11"
+    "source_sheet": "RAC-11",
+    "zone": "Zone C",
+    "zone_id": "ZONE003",
+    "placed": false
   },
   {
     "id": "RAC0042",
@@ -309,7 +412,10 @@
     "total_u": 42,
     "used_u": 41,
     "remaining_u": 1,
-    "source_sheet": "RAC-12"
+    "source_sheet": "RAC-12",
+    "zone": "Zone C",
+    "zone_id": "ZONE003",
+    "placed": false
   },
   {
     "id": "RAC0043",
@@ -317,7 +423,10 @@
     "total_u": 42,
     "used_u": 16,
     "remaining_u": 26,
-    "source_sheet": "RAC-13"
+    "source_sheet": "RAC-13",
+    "zone": "Zone C",
+    "zone_id": "ZONE003",
+    "placed": false
   },
   {
     "id": "RAC0044",
@@ -325,6 +434,9 @@
     "total_u": 42,
     "used_u": 19,
     "remaining_u": 23,
-    "source_sheet": "RAC-24"
+    "source_sheet": "RAC-24",
+    "zone": "Zone C",
+    "zone_id": "ZONE003",
+    "placed": false
   }
 ]

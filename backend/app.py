@@ -21,7 +21,7 @@ from . import access as access_mod
 from . import bfs_search, config, db_ops, editing, explorer, guided, overview as overview_mod, schema as schema_mod, twin, zones as zones_mod
 from . import export3d, metadata as metadata_mod, racs as racs_mod, reports, sheets as sheets_mod
 from .audit import AuditLog
-from .auth import CSRF_HEADER, SESSION_COOKIE, AuthService, cookie_secure_flag
+from .auth import CSRF_HEADER, SESSION_COOKIE, AuthService, cookie_secure_flag, load_dotenv_file
 from .db import DEFAULT_DB_NAME, Database
 from .events import EventBus
 from .idregistry import Registry
@@ -71,6 +71,7 @@ def _send_asset(directory: Path, name: str):
 
 
 def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=None, watch=None, db_path=None) -> Flask:
+    load_dotenv_file()
     app = Flask(__name__, static_folder=None)
     app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024
     data_path = Path(data_dir or os.environ.get("IITM_DATA_DIR") or ROOT / "data")

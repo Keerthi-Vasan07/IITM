@@ -1,0 +1,24 @@
+{
+ "rac_id": "RAC0004",
+ "sheet": "RACD",
+ "archived": "2026-12-31T11:40:03",
+ "machines": [
+  {
+   "id": "MACHINE0054",
+   "number": "M99",
+   "positions": [
+    "P29",
+    "P28",
+    "P27"
+   ]
+  }
+ ],
+ "total_u": 42,
+ "file": "20261231-113956_RACD.xlsx",
+ "layout": {
+  "x": -11.5824,
+  "z": 11.5824,
+  "rotation": 90,
+  "placed": true
+ }
+}

@@ -1,0 +1,3 @@
+# Linux / Ubuntu 24.04 production dependencies (Python 3.12 x86_64)
+-r requirements.txt
+gunicorn>=22.0       # Production WSGI server (use -w 1 --threads 8 for SSE + shared cache)

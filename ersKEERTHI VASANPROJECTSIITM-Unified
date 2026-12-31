@@ -1,0 +1,57 @@
+[33m5b4d7e0[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m almost final
+ .env.example                                       |    19 [31m-[m
+ backend/app.py                                     |   475 [32m+[m[31m-[m
+ backend/auth.py                                    |   445 [32m+[m
+ backend/computed.py                                |    21 [32m+[m
+ backend/config.py                                  |     4 [32m+[m[31m-[m
+ backend/db.py                                      |   188 [32m+[m[31m-[m
+ backend/guided.py                                  |    70 [32m+[m[31m-[m
+ backend/logging_config.py                          |   139 [32m+[m
+ backend/racs.py                                    |    83 [32m+[m[31m-[m
+ backend/twin.py                                    |     7 [32m+[m[31m-[m
+ data/.attributes.json.lock                         |     0
+ data/.edges.json.lock                              |     0
+ data/.rac.json.lock                                |     0
+ data/attributes.json                               |    53 [32m+[m[31m-[m
+ data/edges.json                                    | 12932 [32m+++[m[31m-[m
+ data/id_registry.json                              |   966 [32m+[m[31m-[m
+ data/machine.json                                  | 16993 [32m++++[m[31m-[m
+ data/pdu.json                                      |   180 [32m+[m[31m-[m
+ data/person.json                                   |  1107 [32m+[m[31m-[m
+ data/power.json                                    |  2304 [32m+[m[31m-[m
+ data/rac.json                                      |   204 [32m+[m[31m-[m
+ data/source_rows.json                              | 73801 [32m++++++++++++++++[m[31m---[m
+ data/ups.json                                      |    10 [32m+[m
+ data/validation_report.json                        |  3968 [32m+[m[31m-[m
+ dataset_v1.xlsx                                    |   Bin [31m167831[m -> [32m362621[m bytes
+ frontend/dist/assets/Scene-CCauhk-Q.js             |   199 [31m-[m
+ frontend/dist/assets/Scene-D8-8hRx6.js             |   199 [32m+[m
+ .../{TwinPage-D4GT1P_0.js => TwinPage-Ba2TIj7B.js} |    20 [32m+[m[31m-[m
+ ...itor-BVcYkIjb.js => WorkbookEditor-QUKhla_N.js} |   210 [32m+[m[31m-[m
+ frontend/dist/assets/index-Bli3DpDY.js             |    41 [32m+[m
+ frontend/dist/assets/index-CuUXn2t8.js             |    41 [31m-[m
+ frontend/dist/index.html                           |     2 [32m+[m[31m-[m
+ frontend/src/App.jsx                               |    78 [32m+[m[31m-[m
+ frontend/src/api.js                                |    29 [32m+[m[31m-[m
+ frontend/src/components/LoginPage.jsx              |   142 [32m+[m
+ frontend/src/components/UserManagement.jsx         |   250 [32m+[m
+ frontend/src/components/WorkbookEditor.jsx         |    53 [32m+[m[31m-[m
+ frontend/src/twin/Scene.tsx                        |   148 [32m+[m[31m-[m
+ frontend/src/twin/TwinManage.tsx                   |    36 [32m+[m[31m-[m
+ storage/.layout.json.lock                          |     0
+ storage/archive/20261230-112757_RAC-43.json        |   145 [32m+[m
+ storage/archive/20261230-112757_RAC-43.xlsx        |   Bin [31m0[m -> [32m13147[m bytes
+ storage/archive/20261230-120027_RAC-63.json        |     9 [32m+[m
+ storage/archive/20261230-120027_RAC-63.xlsx        |   Bin [31m0[m -> [32m6458[m bytes
+ storage/archive/20261230-121557_TMP-RAC-41.json    |    14 [32m+[m
+ storage/archive/20261230-121557_TMP-RAC-41.xlsx    |   Bin [31m0[m -> [32m6456[m bytes
+ storage/archive/20261230-121606_RAC-64.json        |     9 [32m+[m
+ storage/archive/20261230-121606_RAC-64.xlsx        |   Bin [31m0[m -> [32m6458[m bytes
+ storage/archive/20261230-121723_RAC-26D.json       |   143 [32m+[m
+ storage/archive/20261230-121723_RAC-26D.xlsx       |   Bin [31m0[m -> [32m12270[m bytes
+ storage/archive/20261230-134138_RAC-03D.json       |   120 [32m+[m
+ storage/archive/20261230-134138_RAC-03D.xlsx       |   Bin [31m0[m -> [32m12030[m bytes
+ storage/audit.jsonl                                |   990 [32m+[m
+ storage/iitm.db                                    |   Bin [31m643072[m -> [32m1253376[m bytes
+ storage/logs/backend.log                           |  6897 [32m++[m
+ 55 files changed, 104587 insertions(+), 19157 deletions(-)

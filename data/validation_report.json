@@ -2,26 +2,26 @@
   "status": "valid",
   "counts": {
     "person.json": 175,
-    "machine.json": 597,
-    "rac.json": 41,
+    "machine.json": 596,
+    "rac.json": 40,
     "pdu.json": 46,
     "mcb.json": 3,
     "ups.json": 14,
     "power.json": 571,
     "socket.json": 13,
     "db.json": 2,
-    "edges.json": 2259,
-    "source_rows.json": 1725
+    "edges.json": 2258,
+    "source_rows.json": 1683
   },
   "source_rows": {
-    "total_read": 1725,
-    "total_saved": 1725,
+    "total_read": 1683,
+    "total_saved": 1683,
     "counts_match": true,
-    "with_machine_id": 1187,
-    "without_machine_id": 538,
+    "with_machine_id": 1184,
+    "without_machine_id": 499,
     "completely_empty_rows": 12,
-    "partially_filled_rows": 1713,
-    "missing_machine_number_rows": 538
+    "partially_filled_rows": 1671,
+    "missing_machine_number_rows": 499
   },
   "duplicate_ids": [],
   "edge_errors": [],

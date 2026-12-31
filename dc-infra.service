@@ -1,0 +1,24 @@
+[Unit]
+Description=IITM Infrastructure Intelligence (DC-Infra)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=iot
+Group=iot
+WorkingDirectory=/home/iot/DC-Infra
+EnvironmentFile=-/home/iot/DC-Infra/.env
+Environment=PYTHONUNBUFFERED=1
+Environment=IITM_HOST=0.0.0.0
+Environment=IITM_PORT=5000
+Environment=IITM_LOG_LEVEL=INFO
+ExecStart=/home/iot/DC-Infra/start.sh
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dc-infra
+
+[Install]
+WantedBy=multi-user.target
