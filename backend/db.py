@@ -175,6 +175,29 @@ CREATE TABLE IF NOT EXISTS rack_layouts (
 );
 CREATE INDEX IF NOT EXISTS idx_rack_layouts_zone ON rack_layouts(zone_id);
 
+CREATE TABLE IF NOT EXISTS rac_placements (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    rac_id            TEXT NOT NULL UNIQUE,
+    floor_id          TEXT NOT NULL DEFAULT 'FLOOR-1',
+    zone_id           TEXT,
+    position_x        REAL NOT NULL DEFAULT 0.0,
+    position_y        REAL NOT NULL DEFAULT 0.0,
+    position_z        REAL NOT NULL DEFAULT 0.0,
+    rotation_x        REAL NOT NULL DEFAULT 0.0,
+    rotation_y        REAL NOT NULL DEFAULT 0.0,
+    rotation_z        REAL NOT NULL DEFAULT 0.0,
+    scale_x           REAL NOT NULL DEFAULT 1.0,
+    scale_y           REAL NOT NULL DEFAULT 1.0,
+    scale_z           REAL NOT NULL DEFAULT 1.0,
+    coordinate_system TEXT NOT NULL DEFAULT 'threejs-y-up-meters',
+    is_placed         INTEGER NOT NULL DEFAULT 0,
+    created_at        TEXT NOT NULL,
+    updated_at        TEXT NOT NULL,
+    FOREIGN KEY (zone_id) REFERENCES zones(id) ON DELETE SET NULL
+);
+CREATE INDEX IF NOT EXISTS idx_rac_placements_zone ON rac_placements(zone_id);
+CREATE INDEX IF NOT EXISTS idx_rac_placements_floor ON rac_placements(floor_id);
+
 CREATE TABLE IF NOT EXISTS audit_events (
     id          TEXT PRIMARY KEY,
     ts          TEXT NOT NULL,
@@ -341,6 +364,21 @@ class Database:
             conn.execute(
                 "INSERT OR IGNORE INTO app_meta(key, value) VALUES('schema_version', ?)",
                 (str(SCHEMA_VERSION),),
+            )
+            # Safe, idempotent backfill from legacy rack_layouts -> rac_placements.
+            # Never overwrites existing rac_placements records.
+            now = _now()
+            conn.execute(
+                "INSERT OR IGNORE INTO rac_placements("
+                "  rac_id, floor_id, zone_id, position_x, position_y, position_z, "
+                "  rotation_x, rotation_y, rotation_z, scale_x, scale_y, scale_z, "
+                "  coordinate_system, is_placed, created_at, updated_at"
+                ") "
+                "SELECT rac_id, 'FLOOR-1', zone_id, x, 0.0, z, "
+                "       0.0, rotation, 0.0, 1.0, 1.0, 1.0, "
+                "       'threejs-y-up-meters', placed, ?, ? "
+                "FROM rack_layouts",
+                (now, now),
             )
 
     # ------------------------------------------------------------------ meta
@@ -745,21 +783,142 @@ class Database:
             }
 
     def save_rack_layout(self, rac_id: str, x: float, z: float, rotation: int, placed: bool, zone_id: str | None = None) -> None:
+        now = _now()
+        px = round(float(x), 4)
+        pz = round(float(z), 4)
+        rot = int(rotation) % 360
+        pl = int(bool(placed))
         with self.tx() as conn:
             conn.execute(
                 "INSERT INTO rack_layouts(rac_id, x, z, rotation, placed, zone_id) VALUES(?, ?, ?, ?, ?, ?) "
                 "ON CONFLICT(rac_id) DO UPDATE SET x=excluded.x, z=excluded.z, rotation=excluded.rotation, "
                 "placed=excluded.placed, zone_id=COALESCE(excluded.zone_id, rack_layouts.zone_id)",
-                (rac_id, round(float(x), 3), round(float(z), 3), int(rotation) % 360, int(bool(placed)), zone_id),
+                (rac_id, round(px, 3), round(pz, 3), rot, pl, zone_id),
+            )
+            conn.execute(
+                "INSERT INTO rac_placements("
+                "  rac_id, zone_id, position_x, position_y, position_z, rotation_y, is_placed, created_at, updated_at"
+                ") VALUES(?, ?, ?, 0.0, ?, ?, ?, ?, ?) "
+                "ON CONFLICT(rac_id) DO UPDATE SET "
+                "  zone_id=COALESCE(excluded.zone_id, rac_placements.zone_id), "
+                "  position_x=excluded.position_x, "
+                "  position_z=excluded.position_z, "
+                "  rotation_y=excluded.rotation_y, "
+                "  is_placed=excluded.is_placed, "
+                "  updated_at=excluded.updated_at",
+                (rac_id, zone_id, px, pz, float(rot), pl, now, now),
             )
 
     def set_rack_zone(self, rac_id: str, zone_id: str | None) -> None:
+        now = _now()
         with self.tx() as conn:
             conn.execute(
                 "INSERT INTO rack_layouts(rac_id, x, z, rotation, placed, zone_id) VALUES(?, 0, 0, 0, 0, ?) "
                 "ON CONFLICT(rac_id) DO UPDATE SET zone_id=excluded.zone_id",
                 (rac_id, zone_id),
             )
+            conn.execute(
+                "INSERT INTO rac_placements(rac_id, zone_id, created_at, updated_at) VALUES(?, ?, ?, ?) "
+                "ON CONFLICT(rac_id) DO UPDATE SET zone_id=excluded.zone_id, updated_at=excluded.updated_at",
+                (rac_id, zone_id, now, now),
+            )
+
+    # ------------------------------------------------------------------ permanent rac_placements API
+    @staticmethod
+    def _placement_row(r) -> dict:
+        return dict(
+            id=r["id"],
+            rac_id=r["rac_id"],
+            floor_id=r["floor_id"],
+            zone_id=r["zone_id"],
+            position_x=float(r["position_x"]),
+            position_y=float(r["position_y"]),
+            position_z=float(r["position_z"]),
+            rotation_x=float(r["rotation_x"]),
+            rotation_y=float(r["rotation_y"]),
+            rotation_z=float(r["rotation_z"]),
+            scale_x=float(r["scale_x"]),
+            scale_y=float(r["scale_y"]),
+            scale_z=float(r["scale_z"]),
+            coordinate_system=r["coordinate_system"],
+            is_placed=bool(r["is_placed"]),
+            created_at=r["created_at"],
+            updated_at=r["updated_at"],
+        )
+
+    def list_rac_placements(self) -> list[dict]:
+        with self.tx() as conn:
+            rows = conn.execute("SELECT * FROM rac_placements ORDER BY rac_id").fetchall()
+            return [self._placement_row(r) for r in rows]
+
+    def get_rac_placement(self, rac_id: str) -> dict | None:
+        with self.tx() as conn:
+            row = conn.execute("SELECT * FROM rac_placements WHERE rac_id=?", (rac_id,)).fetchone()
+            return self._placement_row(row) if row else None
+
+    def upsert_rac_placement(
+        self,
+        rac_id: str,
+        *,
+        floor_id: str = "FLOOR-1",
+        zone_id: str | None = None,
+        position_x: float = 0.0,
+        position_y: float = 0.0,
+        position_z: float = 0.0,
+        rotation_x: float = 0.0,
+        rotation_y: float = 0.0,
+        rotation_z: float = 0.0,
+        scale_x: float = 1.0,
+        scale_y: float = 1.0,
+        scale_z: float = 1.0,
+        coordinate_system: str = "threejs-y-up-meters",
+        is_placed: bool = True,
+    ) -> dict:
+        """Atomically persist full 3D placement in rac_placements and sync legacy rack_layouts."""
+        now = _now()
+        px = round(float(position_x), 4)
+        py = round(float(position_y), 4)
+        pz = round(float(position_z), 4)
+        rx = round(float(rotation_x), 4)
+        ry = round(float(rotation_y) % 360.0, 4)
+        rz = round(float(rotation_z), 4)
+        sx = round(float(scale_x), 4)
+        sy = round(float(scale_y), 4)
+        sz = round(float(scale_z), 4)
+        placed_int = int(bool(is_placed))
+        with self.tx() as conn:
+            conn.execute(
+                "INSERT INTO rac_placements("
+                "  rac_id, floor_id, zone_id, position_x, position_y, position_z, "
+                "  rotation_x, rotation_y, rotation_z, scale_x, scale_y, scale_z, "
+                "  coordinate_system, is_placed, created_at, updated_at"
+                ") VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT(rac_id) DO UPDATE SET "
+                "  floor_id=excluded.floor_id, "
+                "  zone_id=excluded.zone_id, "
+                "  position_x=excluded.position_x, "
+                "  position_y=excluded.position_y, "
+                "  position_z=excluded.position_z, "
+                "  rotation_x=excluded.rotation_x, "
+                "  rotation_y=excluded.rotation_y, "
+                "  rotation_z=excluded.rotation_z, "
+                "  scale_x=excluded.scale_x, "
+                "  scale_y=excluded.scale_y, "
+                "  scale_z=excluded.scale_z, "
+                "  coordinate_system=excluded.coordinate_system, "
+                "  is_placed=excluded.is_placed, "
+                "  updated_at=excluded.updated_at",
+                (rac_id, floor_id, zone_id, px, py, pz, rx, ry, rz, sx, sy, sz, coordinate_system, placed_int, now, now),
+            )
+            conn.execute(
+                "INSERT INTO rack_layouts(rac_id, x, z, rotation, placed, zone_id) VALUES(?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT(rac_id) DO UPDATE SET "
+                "  x=excluded.x, z=excluded.z, rotation=excluded.rotation, "
+                "  placed=excluded.placed, zone_id=excluded.zone_id",
+                (rac_id, round(px, 3), round(pz, 3), int(round(ry)) % 360, placed_int, zone_id),
+            )
+            row = conn.execute("SELECT * FROM rac_placements WHERE rac_id=?", (rac_id,)).fetchone()
+            return self._placement_row(row)
 
     # ------------------------------------------------------------------ audit
     def add_audit(self, source: str, action: str, summary: str, entity: dict | None = None, detail: dict | None = None) -> dict:

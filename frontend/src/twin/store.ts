@@ -25,7 +25,16 @@ export const useTwin = create<S>((set, get) => ({
   drawPoints: [] as [number, number][],
   selectedZoneId: null as string | null,
   navMode: "orbit" as "orbit" | "pan",
+  saveState: "idle" as "idle" | "saving" | "saved" | "failed",
+  saveError: null as string | null,
   camBusy: false,                           // true while the camera is travelling
+
+  setSaveState: (saveState: "idle" | "saving" | "saved" | "failed", saveError: string | null = null) => {
+    set({ saveState, saveError });
+    if (saveState === "saved") {
+      setTimeout(() => { if (get().saveState === "saved") set({ saveState: "idle" }); }, 3000);
+    }
+  },
 
   say: (t: string, err = false) => { set({ toast: { t, err } }); setTimeout(() => get().toast?.t === t && set({ toast: null }), err ? 6000 : 3500); },
 

@@ -122,10 +122,26 @@ function ResultsPanel() {
 
 function Toolbar() {
   const st = useTwin();
-  const { mode, carry, showCables, inspectRack, scene } = st;
+  const { mode, carry, showCables, inspectRack, scene, saveState, saveError } = st;
   const unplaced = (scene?.racks || []).filter((r: any) => !r.layout.placed);
   const savePos = async (patch: any) => {
-    try { await api.saveLayout({ [carry.id]: patch }); useTwin.setState({ carry: null }); await st.load(); st.say("Layout saved"); } catch (e: any) { st.say(e.message, true); }
+    st.setSaveState("saving");
+    try {
+      await api.saveRacPlacement(carry.id, {
+        position_x: patch.x ?? 0,
+        position_z: patch.z ?? 0,
+        rotation_y: patch.rotation ?? 0,
+        is_placed: !!patch.placed,
+        auto_snap: false,
+      });
+      useTwin.setState({ carry: null });
+      await st.load();
+      st.setSaveState("saved");
+      st.say("Layout saved");
+    } catch (e: any) {
+      st.setSaveState("failed", e.message || "Save failed");
+      st.say(e.message, true);
+    }
   };
   return (
     <div className="tw-toolbar">
@@ -133,6 +149,15 @@ function Toolbar() {
       <button className="btn sm" onClick={() => topView()} title="Top-down view of the floor">Top</button>
       <button className="btn sm" onClick={() => goOverview()} title="Isometric view of the floor">Isometric</button>
       <button className="btn sm" onClick={() => goHome()} title="Reset camera and clear selection">Reset view</button>
+      {saveState !== "idle" && (
+        <span
+          className={"badge " + (saveState === "saved" ? "blue" : saveState === "failed" ? "amber" : "grey")}
+          role="status"
+          title={saveError || undefined}
+        >
+          {saveState === "saving" ? "Saving..." : saveState === "saved" ? "Saved" : "Save failed"}
+        </span>
+      )}
       <button className={"btn sm" + (showCables ? " on" : "")} aria-pressed={showCables} onClick={() => useTwin.setState({ showCables: !showCables })}>Cables {showCables ? "on" : "off"}</button>
       <button className={"btn sm" + (st.zoneEditor ? " on" : "")} aria-pressed={!!st.zoneEditor} onClick={() => useTwin.setState({ zoneEditor: !st.zoneEditor, manage: false })}>
         Floor Layout Editor{scene?.zones?.length ? ` (${scene.zones.length})` : ""}

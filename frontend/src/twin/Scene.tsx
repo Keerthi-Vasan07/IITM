@@ -11,6 +11,7 @@ import {
 } from "./geometry";
 
 const BLUE = "#2f6fed", AMBER = "#e8890c";
+let _rackTooltip: ((name: string | null, clientX: number, clientY: number) => void) | null = null;
 
 function Bridge({ active, maxDist }: { active: boolean; maxDist: number }) {
   const { camera, controls, invalidate } = useThree() as any;
@@ -162,10 +163,27 @@ function Rack({ rack }: { rack: any }) {
   });
 
   return (
-    <group position={[L.x, 0, L.z]} rotation-y={(L.rotation * Math.PI) / 180} name={`rack:${rack.id}`} userData={{ entityId: rack.id }}
+    <group
+      position={[L.x, Number(L.position_y ?? 0), L.z]}
+      rotation={[
+        (Number(L.rotation_x ?? 0) * Math.PI) / 180,
+        (L.rotation * Math.PI) / 180,
+        (Number(L.rotation_z ?? 0) * Math.PI) / 180,
+      ]}
+      scale={[Number(L.scale_x ?? 1), Number(L.scale_y ?? 1), Number(L.scale_z ?? 1)]}
+      name={`rack:${rack.id}`}
+      userData={{ entityId: rack.id }}
       onPointerDown={(e: any) => {
         if (inspect || carry) return;
         dragRef.current = { sx: e.clientX, sy: e.clientY, active: false };
+      }}
+      onPointerOver={(e: any) => {
+        e.stopPropagation();
+        if (!carry) _rackTooltip?.(rack.name, e.clientX, e.clientY);
+      }}
+      onPointerOut={(e: any) => {
+        e.stopPropagation();
+        _rackTooltip?.(null, 0, 0);
       }}
       onClick={(e: any) => {
         if (carry) return;
@@ -175,11 +193,13 @@ function Rack({ rack }: { rack: any }) {
         else if (!inspect) { e.stopPropagation(); openRack(rack.id); }
       }}
       onPointerMove={(e: any) => {
-        if (carry) { e.stopPropagation(); useTwin.setState({ cursor: [e.point.x, e.point.z] }); return; }
+        if (carry) { _rackTooltip?.(null, 0, 0); e.stopPropagation(); useTwin.setState({ cursor: [e.point.x, e.point.z] }); return; }
+        e.stopPropagation();
+        _rackTooltip?.(rack.name, e.clientX, e.clientY);
         if (dragRef.current && !dragRef.current.active && (e.buttons & 1)) {
           if (Math.hypot(e.clientX - dragRef.current.sx, e.clientY - dragRef.current.sy) > 6) {
             dragRef.current.active = true;
-            e.stopPropagation();
+            _rackTooltip?.(null, 0, 0);
             if ((rig as any).controls) (rig as any).controls.enabled = false;
             useTwin.setState({ carry: { id: rack.id, rotation: L.rotation }, cursor: [e.point.x, e.point.z] });
           }
@@ -478,17 +498,27 @@ function World() {
       useTwin.setState({ carry: null });
       return st.say(gres?.why || "Cannot place rack outside the floor or overlapping another rack.", true);
     }
+    st.setSaveState("saving");
     try {
-      const res: any = await api.saveLayout({ [carry.id]: { x: ghost.x, z: ghost.z, rotation: ghost.rotation, placed: true } });
+      const res: any = await api.saveRacPlacement(carry.id, {
+        position_x: ghost.x,
+        position_y: Number(carried?.layout?.position_y ?? 0),
+        position_z: ghost.z,
+        rotation_y: ghost.rotation,
+        is_placed: true,
+        auto_snap: false,
+      });
       useTwin.setState({ carry: null });
       await st.load();
-      const zu = res?.zone_updates?.[carry.id];
+      st.setSaveState("saved");
+      const zu = res?.zone_update;
       const msg = zu?.zone_name
         ? `Placed ${carried?.name || carry.id} in ${zu.zone_name}`
         : `Placed ${carried?.name || carry.id} (unassigned — outside zones)`;
       st.say(msg);
     } catch (e: any) {
       useTwin.setState({ carry: null });
+      st.setSaveState("failed", e.message || "Failed to save placement");
       st.say(e.message, true);
     }
   };
@@ -557,6 +587,35 @@ export default function Scene({ active }: { active: boolean }) {
       : { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }
   ), [navMode]);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const tipRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const updateTip = (name: string | null, clientX: number, clientY: number) => {
+      const tip = tipRef.current;
+      const wrap = wrapRef.current;
+      if (!tip || !wrap) return;
+      if (!name) {
+        tip.style.display = "none";
+        return;
+      }
+      if (tip.textContent !== name) tip.textContent = name;
+      tip.style.display = "block";
+      const rect = wrap.getBoundingClientRect();
+      const tw = tip.offsetWidth || 80;
+      const th = tip.offsetHeight || 24;
+      const pad = 8;
+      const offset = 12;
+      let x = clientX - rect.left + offset;
+      let y = clientY - rect.top + offset;
+      if (x + tw + pad > rect.width) x = clientX - rect.left - tw - offset;
+      if (y + th + pad > rect.height) y = clientY - rect.top - th - offset;
+      x = Math.max(pad, Math.min(rect.width - tw - pad, x));
+      y = Math.max(pad, Math.min(rect.height - th - pad, y));
+      tip.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+    };
+    _rackTooltip = updateTip;
+    return () => { if (_rackTooltip === updateTip) _rackTooltip = null; };
+  }, []);
 
   const clientToFloor = (clientX: number, clientY: number): [number, number] | null => {
     const cam = rig.camera;
@@ -609,25 +668,60 @@ export default function Scene({ active }: { active: boolean }) {
       return;
     }
     const rackRec = (st.scene.racks || []).find((r: any) => r.id === racId);
+    st.setSaveState("saving");
     try {
-      const res: any = await api.saveLayout({
-        [racId]: { x: gres.snapped.x, z: gres.snapped.z, rotation: gres.snapped.rotation, placed: true },
+      const res: any = await api.saveRacPlacement(racId, {
+        position_x: gres.snapped.x,
+        position_y: Number(rackRec?.layout?.position_y ?? 0),
+        position_z: gres.snapped.z,
+        rotation_y: gres.snapped.rotation,
+        is_placed: true,
+        auto_snap: false,
       });
       useTwin.setState({ carry: null, cursor: null });
       await st.load();
-      const zu = res?.zone_updates?.[racId];
+      st.setSaveState("saved");
+      const zu = res?.zone_update;
       const msg = zu?.zone_name
         ? `Placed ${rackRec?.name || racId} in ${zu.zone_name}`
         : `Placed ${rackRec?.name || racId} (unassigned — outside zones)`;
       st.say(msg);
     } catch (err: any) {
       useTwin.setState({ carry: null, cursor: null });
+      st.setSaveState("failed", err.message || "Failed to place RAC.");
       st.say(err.message || "Failed to place RAC.", true);
     }
   };
 
   return (
-    <div ref={wrapRef} onDragOver={handleDragOver} onDrop={handleDrop} style={{ width: "100%", height: "100%" }}>
+    <div
+      ref={wrapRef}
+      onDragOver={handleDragOver}
+      onDrop={handleDrop}
+      onPointerLeave={() => { if (tipRef.current) tipRef.current.style.display = "none"; }}
+      style={{ position: "relative", width: "100%", height: "100%" }}
+    >
+      <div
+        ref={tipRef}
+        role="tooltip"
+        style={{
+          display: "none",
+          position: "absolute",
+          top: 0,
+          left: 0,
+          pointerEvents: "none",
+          zIndex: 35,
+          padding: "4px 8px",
+          borderRadius: 6,
+          background: "rgba(15, 23, 42, 0.88)",
+          color: "#ffffff",
+          fontSize: 12,
+          fontWeight: 600,
+          lineHeight: 1.2,
+          whiteSpace: "nowrap",
+          boxShadow: "0 4px 12px rgba(15, 23, 42, 0.2)",
+        }}
+      />
       <Canvas shadows camera={{ position: [8, 7, 9], fov: 40, near: 0.1, far: 4000 }} gl={{ antialias: true }} frameloop={active ? "always" : "never"}
         onPointerMissed={() => { const s = useTwin.getState(); if (s.mode === "explore" && !s.carry && s.machineId) useTwin.setState({ machineId: null, highlight: { machineIds: [], pduIds: [], rackIds: [], source: null } }); }}>
         {scene && <World />}

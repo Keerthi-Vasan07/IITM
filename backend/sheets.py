@@ -397,11 +397,44 @@ def _structural(ws, op: dict):
     _remerge(ws, new)
 
 
+def _header_row_snapshot(ws) -> list:
+    """Capture exact raw header row (row 1) values including case, spaces, and order."""
+    return [ws.cell(1, c).value for c in range(1, ws.max_column + 1)]
+
+
+def _norm_header_eq(a, b) -> bool:
+    """Exact comparison for locked headers (only treats None and empty string as equivalent)."""
+    sa = "" if a is None else str(a)
+    sb = "" if b is None else str(b)
+    return sa == sb
+
+
 # ------------------------------------------------------------------ applying a sheet
 def _apply_sheet(ws, sh: dict, wv_sheet=None, stats=None) -> dict:
     """Make ``ws`` match the browser's view of the sheet.  Returns counts of what really changed."""
-    changed = dict(cells=0, styles=0, merges=0, sizes=0, structural=len(sh.get("structural") or []))
-    for op in sh.get("structural") or []:
+    is_template = not ws.title.startswith("_")
+    structural = sh.get("structural") or []
+    if is_template:
+        for op in structural:
+            kind = str(op.get("op") or "")
+            if kind in ("insertCols", "deleteCols", "moveCols"):
+                raise EditError(
+                    "HEADERS_LOCKED",
+                    f"Column structure in '{ws.title}' is permanently locked. Inserting, deleting, or moving columns is not allowed.",
+                    422,
+                )
+            if kind in ("insertRows", "deleteRows"):
+                at = op.get("at")
+                if isinstance(at, int) and at <= 0:
+                    raise EditError(
+                        "HEADERS_LOCKED",
+                        f"Row 1 (column header row) in '{ws.title}' is permanently locked and cannot be shifted or deleted.",
+                        422,
+                    )
+
+    orig_headers = _header_row_snapshot(ws) if is_template else []
+    changed = dict(cells=0, styles=0, merges=0, sizes=0, structural=len(structural))
+    for op in structural:
         _structural(ws, op)
     rows, cols = int(sh.get("rows", 0)), int(sh.get("cols", 0))
     if rows > MAX_ROWS or cols > MAX_COLS:
@@ -413,6 +446,28 @@ def _apply_sheet(ws, sh: dict, wv_sheet=None, stats=None) -> dict:
         if not (isinstance(r, int) and isinstance(c, int) and 0 <= r < MAX_ROWS and 0 <= c < MAX_COLS):
             raise EditError("BAD_CELL", "Invalid cell coordinates.", 400)
         incoming[(r + 1, c + 1)] = (v, f, styles[si] if isinstance(si, int) and 0 <= si < len(styles) else {}, t)
+
+    if is_template:
+        # Strict row-1 immutability check BEFORE mutating any cell on the worksheet.
+        max_h_col = max([len(orig_headers), ws.max_column] + [c for (r, c) in incoming if r == 1])
+        for c in range(1, max_h_col + 1):
+            old_v = orig_headers[c - 1] if c - 1 < len(orig_headers) else None
+            if (1, c) in incoming:
+                new_v, new_f, _, _ = incoming[(1, c)]
+                effective_new = (new_f if new_f.startswith("=") else "=" + new_f) if new_f else new_v
+                if not _norm_header_eq(old_v, effective_new):
+                    raise EditError(
+                        "HEADERS_LOCKED",
+                        f"Column header at '{ws.title}' row 1, col {c} is permanently locked and cannot be edited, renamed, or cleared.",
+                        422,
+                    )
+            elif old_v not in (None, ""):
+                # Missing cell in payload must not wipe an existing template header.
+                raise EditError(
+                    "HEADERS_LOCKED",
+                    f"Column header '{old_v}' at '{ws.title}' row 1, col {c} cannot be removed.",
+                    422,
+                )
     new_merges = {(m[0] + 1, m[1] + 1, m[2] + 1, m[3] + 1) for m in sh.get("merges") or []}
     cur_merges = set(_merges(ws))
     if new_merges != cur_merges:

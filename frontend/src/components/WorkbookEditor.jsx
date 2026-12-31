@@ -122,6 +122,90 @@ export default function WorkbookEditor({ canEdit }) {
       univerAPI.createWorkbook({ id: "workbook", name: wb.workbook, sheetOrder: order, sheets, styles, appVersion: "3.0.0-alpha", locale: LocaleType.EN_US });
       window.__iitmSheets = univerAPI;                    // handle for end-to-end tests
       univer.current = { univerAPI, dispose: () => u.dispose() };
+
+      // Permanently lock row 0 (column headers) and all column structure operations.
+      const BLOCKED_COL_RE = /(insert|remove|delete|move|hide|swap).*(col|column)/i;
+      const notifyLocked = (msg) => {
+        setStatus({ kind: "error", text: msg });
+      };
+      const rangeTouchesHeader = (rng) => {
+        if (!rng || typeof rng !== "object") return false;
+        const sr = rng.startRow;
+        if (typeof sr === "number" && sr === 0) return true;
+        return false;
+      };
+      const paramsTouchHeader = (p) => {
+        if (!p || typeof p !== "object") return false;
+        if (rangeTouchesHeader(p.range) || rangeTouchesHeader(p.toRange) || rangeTouchesHeader(p.fromRange)) return true;
+        if (Array.isArray(p.ranges) && p.ranges.some(rangeTouchesHeader)) return true;
+        if (p.cellValue && typeof p.cellValue === "object" && Object.prototype.hasOwnProperty.call(p.cellValue, "0")) return true;
+        if (typeof p.startRow === "number" && p.startRow === 0) return true;
+        return false;
+      };
+      const activeIsTemplate = (p) => {
+        const sn = p?.subUnitId || univerAPI.getActiveWorkbook()?.getActiveSheet()?.getSheetName() || "";
+        return !String(sn).startsWith("_");
+      };
+      if (univerAPI.Event.BeforeCommandExecute) {
+        univerAPI.addEvent(univerAPI.Event.BeforeCommandExecute, (ev) => {
+          const cid = String(ev?.id || "");
+          const p = ev?.params || {};
+          if (loading.current || !activeIsTemplate(p)) return;
+
+          // 1. Block all column insertion, deletion, moving, hiding, or reordering.
+          if (BLOCKED_COL_RE.test(cid) && (cid.startsWith("sheet.command.") || cid.startsWith("sheet.mutation.") || cid.startsWith("sheet.operation."))) {
+            ev.cancel = true;
+            notifyLocked("Column structure is locked. Inserting, deleting, or rearranging columns is not allowed.");
+            return;
+          }
+
+          // 2. Block inserting or deleting row 0 (header row).
+          if ((cid.includes("insert-row") || cid.includes("remove-row") || cid.includes("move-rows")) && paramsTouchHeader(p)) {
+            ev.cancel = true;
+            notifyLocked("Row 1 (column header row) is locked and cannot be moved or deleted.");
+            return;
+          }
+
+          // 3. Block editing, pasting, clearing, moving, or replacing values in row 0.
+          const isEditCmd =
+            cid === "sheet.mutation.set-range-values" ||
+            cid === "sheet.command.set-range-values" ||
+            cid === "sheet.command.clear-selection-content" ||
+            cid === "sheet.command.clear-selection-all" ||
+            cid === "sheet.command.clear-selection-format" ||
+            cid === "sheet.command.paste" ||
+            cid === "sheet.command.cut" ||
+            cid === "sheet.command.auto-fill" ||
+            cid === "sheet.mutation.move-range" ||
+            cid === "sheet.operation.set-cell-edit-visible";
+          if (isEditCmd) {
+            if (paramsTouchHeader(p)) {
+              ev.cancel = true;
+              notifyLocked("Column headers (row 1) are permanently locked and cannot be edited.");
+              return;
+            }
+            // Some commands (paste/clear/cut/start-edit) act on the current active selection rather than p.range.
+            if (
+              cid === "sheet.command.paste" ||
+              cid === "sheet.command.cut" ||
+              cid === "sheet.command.clear-selection-content" ||
+              cid === "sheet.command.clear-selection-all" ||
+              cid === "sheet.operation.set-cell-edit-visible"
+            ) {
+              try {
+                const sel = univerAPI.getActiveWorkbook()?.getActiveSheet()?.getSelection?.();
+                const ar = sel?.getActiveRange?.()?.getRange?.();
+                if (rangeTouchesHeader(ar)) {
+                  if (cid === "sheet.operation.set-cell-edit-visible" && p.visible === false) return;
+                  ev.cancel = true;
+                  notifyLocked("Column headers (row 1) are permanently locked and cannot be edited.");
+                }
+              } catch { /* ignore selection probe errors */ }
+            }
+          }
+        });
+      }
+
       univerAPI.addEvent(univerAPI.Event.CommandExecuted, (cmd) => {
         const p = cmd.params || {};
         if (!CONTENT.has(cmd.id)) return;
@@ -304,6 +388,7 @@ export default function WorkbookEditor({ canEdit }) {
       <div className="row" style={{ alignItems: "center", flexWrap: "wrap", gap: 8 }}>
         <b>{meta ? meta.workbook : "Workbook"}</b>
         <span className={cls} role="status">{status.text}</span>
+        <span className="badge grey" title="Row 1 column headers and column order are permanently locked">Headers locked</span>
         {activeSheet && !activeSheet.meta && (
           <span
             className="badge"

@@ -689,17 +689,42 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
         sc, _ = store.cached(("scene", d.version, layout.path.stat().st_mtime_ns if layout.path.exists() else 0),
                              lambda: twin.build_scene(d, layout))
         zp = zones_mod.build_zones_payload(db)
+        placements_db = {p["rac_id"]: p for p in db.list_rac_placements()}
         racks_db = db.get_rack_layouts()
         zones_by_id = {z["id"]: z for z in zp["zones"]}
         out = dict(sc)
         enriched_racks = []
         for r in sc.get("racks") or []:
             rid = r.get("id")
+            pm = placements_db.get(rid)
             rl = racks_db.get(rid) or {}
-            zid = rl.get("zone_id")
+            zid = pm["zone_id"] if pm else rl.get("zone_id")
             z = zones_by_id.get(zid) if zid else None
             rc = dict(r)
-            rc["layout"] = dict(r.get("layout") or {}, zone_id=zid)
+            base_layout = dict(r.get("layout") or {})
+            if pm:
+                base_layout.update(
+                    x=pm["position_x"],
+                    z=pm["position_z"],
+                    rotation=int(round(pm["rotation_y"])) % 360,
+                    placed=bool(pm["is_placed"]),
+                    position_x=pm["position_x"],
+                    position_y=pm["position_y"],
+                    position_z=pm["position_z"],
+                    rotation_x=pm["rotation_x"],
+                    rotation_y=pm["rotation_y"],
+                    rotation_z=pm["rotation_z"],
+                    scale_x=pm["scale_x"],
+                    scale_y=pm["scale_y"],
+                    scale_z=pm["scale_z"],
+                    floor_id=pm["floor_id"],
+                    coordinate_system=pm["coordinate_system"],
+                    zone_id=zid,
+                    source="database",
+                )
+            else:
+                base_layout["zone_id"] = zid
+            rc["layout"] = base_layout
             rc["zone_id"] = z["id"] if z else None
             rc["zone_name"] = z["name"] if z else None
             rc["zone_color"] = z.get("fill_color") if z else None
@@ -755,7 +780,8 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
     @app.get("/api/twin/layout")
     def twin_layout_get():
         d = ds()
-        fl = layout.floor(); return jsonify(dict(room=dict(w=fl["width"], d=fl["length"], grid=fl["grid_spacing"]), floor=fl, racks=layout.get(d.ids_by_type["RAC"])))
+        fl = db.get_floor_config() or layout.floor()
+        return jsonify(dict(room=dict(w=fl["width"], d=fl["length"], grid=fl["grid_spacing"]), floor=fl, racks=layout.get(d.ids_by_type["RAC"])))
 
     @app.put("/api/twin/layout")
     def twin_layout_put():
@@ -764,7 +790,13 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
         racks = data.get("racks")
         if not isinstance(racks, dict):
             raise SpecError([dict(code="INVALID_LAYOUT", path="/racks", message="racks must be an object of RAC id -> position.")])
-        res = layout.save(racks, set(ds().ids_by_type["RAC"]), auto_snap=bool(data.get("auto_snap", True)))
+        authoritative_floor = db.get_floor_config() or layout.floor()
+        res = layout.save(
+            racks,
+            set(ds().ids_by_type["RAC"]),
+            auto_snap=bool(data.get("auto_snap", True)),
+            floor_override=authoritative_floor,
+        )
         if not res["ok"]:
             return err("INVALID_LAYOUT", "; ".join(res["problems"]), 422, problems=res["problems"])
         saved_racks = res.get("racks", racks)
@@ -800,6 +832,165 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
             for rid, u in zone_updates.items()
         })
         return jsonify(status="saved", racks=layout.get(d.ids_by_type["RAC"]), zone_updates=zone_updates, warnings=warnings)
+
+    # ------------------------------------------------------------ permanent rac_placements API
+    def _parse_placement_payload(data: dict) -> dict:
+        px = data.get("position_x", data.get("x", 0.0))
+        py = data.get("position_y", data.get("y", 0.0))
+        pz = data.get("position_z", data.get("z", 0.0))
+        rx = data.get("rotation_x", 0.0)
+        ry = data.get("rotation_y", data.get("rotation", 0.0))
+        rz = data.get("rotation_z", 0.0)
+        sx = data.get("scale_x", 1.0)
+        sy = data.get("scale_y", 1.0)
+        sz = data.get("scale_z", 1.0)
+        is_placed = bool(data.get("is_placed", data.get("placed", True)))
+        floor_id = str(data.get("floor_id") or "FLOOR-1").strip() or "FLOOR-1"
+        coord_sys = str(data.get("coordinate_system") or "threejs-y-up-meters").strip() or "threejs-y-up-meters"
+        return dict(
+            floor_id=floor_id,
+            coordinate_system=coord_sys,
+            position_x=float(px),
+            position_y=float(py),
+            position_z=float(pz),
+            rotation_x=float(rx),
+            rotation_y=float(ry) % 360.0,
+            rotation_z=float(rz),
+            scale_x=float(sx),
+            scale_y=float(sy),
+            scale_z=float(sz),
+            is_placed=is_placed,
+            zone_id=data.get("zone_id"),
+        )
+
+    @app.get("/api/rac-placements")
+    def rac_placements_list():
+        placements = db.list_rac_placements()
+        return jsonify(placements=placements, count=len(placements), coordinate_system="threejs-y-up-meters")
+
+    @app.get("/api/rac-placements/<rac_id>")
+    def rac_placement_get(rac_id):
+        known = set(ds().ids_by_type["RAC"])
+        if rac_id not in known:
+            return err("NOT_FOUND", f"Unknown RAC id '{rac_id}'.", 404)
+        pm = db.get_rac_placement(rac_id)
+        if not pm:
+            return jsonify(placement=None, rac_id=rac_id, is_placed=False)
+        return jsonify(placement=pm)
+
+    @app.post("/api/rac-placements/<rac_id>/validate")
+    def rac_placement_validate(rac_id):
+        d = ds()
+        known = set(d.ids_by_type["RAC"])
+        if rac_id not in known:
+            return err("NOT_FOUND", f"Unknown RAC id '{rac_id}'.", 404)
+        data = body()
+        try:
+            p = _parse_placement_payload(data)
+        except (TypeError, ValueError) as exc:
+            return err("INVALID_COORDINATES", f"Invalid numeric coordinate/transform: {exc}", 422)
+        if not all(x > 0 for x in (p["scale_x"], p["scale_y"], p["scale_z"])):
+            return err("INVALID_SCALE", "Scale values must be positive numbers.", 422)
+        fl = db.get_floor_config() or layout.floor()
+        gx = float(fl.get("grid_spacing", twin.GRID))
+        rot_int = int(round(p["rotation_y"])) % 360
+        px, pz = (twin.snap_to_grid(p["position_x"], p["position_z"], gx)
+                  if (data.get("auto_snap", True) and p["is_placed"]) else (p["position_x"], p["position_z"]))
+        problems = layout.validate(
+            {rac_id: dict(x=px, z=pz, rotation=rot_int, placed=p["is_placed"])},
+            known,
+            grid_override=(gx, gx),
+            require_aligned=True,
+            floor_override=fl,
+        )
+        zones_list = db.list_zones()
+        matched_zone = None
+        if p["is_placed"]:
+            matched_zone, all_matches = zones_mod.detect_containing_zone(px, pz, zones_list)
+            if p["zone_id"] and matched_zone and matched_zone["id"] != p["zone_id"]:
+                problems.append(f"Position ({px:.2f}, {pz:.2f}) is inside zone '{matched_zone['name']}' ({matched_zone['id']}), not '{p['zone_id']}'.")
+            elif p["zone_id"] and not matched_zone:
+                if len(all_matches) > 1:
+                    problems.append(f"Position ({px:.2f}, {pz:.2f}) overlaps multiple zones.")
+                else:
+                    problems.append(f"Position ({px:.2f}, {pz:.2f}) is outside requested zone '{p['zone_id']}'.")
+        return jsonify(
+            ok=not problems,
+            valid=not problems,
+            problems=problems,
+            snapped=dict(position_x=px, position_y=p["position_y"], position_z=pz, rotation_y=rot_int),
+            detected_zone=dict(id=matched_zone["id"], name=matched_zone["name"], fill_color=matched_zone.get("fill_color")) if matched_zone else None,
+        ), (200 if not problems else 422)
+
+    @app.put("/api/rac-placements/<rac_id>")
+    def rac_placement_put(rac_id):
+        require_edit()
+        d = ds()
+        known = set(d.ids_by_type["RAC"])
+        if rac_id not in known:
+            return err("NOT_FOUND", f"Unknown RAC id '{rac_id}'.", 404)
+        data = body()
+        try:
+            p = _parse_placement_payload(data)
+        except (TypeError, ValueError) as exc:
+            return err("INVALID_COORDINATES", f"Invalid numeric coordinate/transform: {exc}", 422)
+        if not all(x > 0 for x in (p["scale_x"], p["scale_y"], p["scale_z"])):
+            return err("INVALID_SCALE", "Scale values must be positive numbers.", 422)
+        fl = db.get_floor_config() or layout.floor()
+        gx = float(fl.get("grid_spacing", twin.GRID))
+        rot_int = int(round(p["rotation_y"])) % 360
+        auto_snap = bool(data.get("auto_snap", True))
+        px, pz = (twin.snap_to_grid(p["position_x"], p["position_z"], gx)
+                  if (auto_snap and p["is_placed"]) else (p["position_x"], p["position_z"]))
+        res = layout.save(
+            {rac_id: dict(x=px, z=pz, rotation=rot_int, placed=p["is_placed"])},
+            known,
+            grid_override=(gx, gx),
+            auto_snap=False,
+            floor_override=fl,
+        )
+        if not res["ok"]:
+            return err("INVALID_LAYOUT", "; ".join(res["problems"]), 422, problems=res["problems"])
+        zones_list = db.list_zones()
+        if p["is_placed"]:
+            matched_zone, all_matches = zones_mod.detect_containing_zone(px, pz, zones_list)
+            resolved_zid = matched_zone["id"] if matched_zone else None
+        else:
+            matched_zone, all_matches, resolved_zid = None, [], None
+        saved = db.upsert_rac_placement(
+            rac_id,
+            floor_id=p["floor_id"],
+            zone_id=resolved_zid,
+            position_x=px,
+            position_y=p["position_y"],
+            position_z=pz,
+            rotation_x=p["rotation_x"],
+            rotation_y=float(rot_int),
+            rotation_z=p["rotation_z"],
+            scale_x=p["scale_x"],
+            scale_y=p["scale_y"],
+            scale_z=p["scale_z"],
+            coordinate_system=p["coordinate_system"],
+            is_placed=p["is_placed"],
+        )
+        z_info = _sync_rac_zone_for_position(rac_id, px, pz, p["is_placed"], zones_list=zones_list)
+        _stamp_rac_zones_in_db(sync_workbook=True)
+        _twin_log.info(
+            "RAC placement saved | rac_id=%s | pos=(%.2f, %.2f, %.2f) | rot_y=%d° | zone=%s | placed=%s",
+            rac_id, px, p["position_y"], pz, rot_int, z_info["zone_name"] or "Unassigned", p["is_placed"],
+        )
+        audit.add(
+            "digital-twin",
+            "rac.placement.save",
+            f"Saved placement for {d.display(rac_id)} at ({px:.2f}, {p['position_y']:.2f}, {pz:.2f}), rot {rot_int}°",
+            dict(type="RAC", id=rac_id, display=d.display(rac_id)),
+        )
+        bus.publish(
+            "layout_changed",
+            racks=[rac_id],
+            zone_updates={rac_id: dict(zone_id=z_info["zone_id"], zone_name=z_info["zone_name"], zone_color=z_info["zone_color"])},
+        )
+        return jsonify(status="saved", placement=saved, zone_update=z_info)
 
     @app.get("/api/twin/search")
     def twin_search():

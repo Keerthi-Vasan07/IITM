@@ -104,13 +104,30 @@ def snap_to_grid(x: float, z: float, gx: float, gz: float | None = None) -> tupl
     return round(round(x / gx) * gx, 4), round(round(z / gz) * gz, 4)
 
 
-def _footprint_in_floor(x: float, z: float, w: float, d: float, fl: dict) -> bool:
+def _point_near_poly_edge(x: float, z: float, pts: list[list[float]], tol: float = 1e-4) -> bool:
+    n = len(pts)
+    for i in range(n):
+        x1, z1 = pts[i]
+        x2, z2 = pts[(i + 1) % n]
+        dx, dz = x2 - x1, z2 - z1
+        seg2 = dx * dx + dz * dz
+        if seg2 < 1e-12:
+            if math.hypot(x - x1, z - z1) <= tol:
+                return True
+            continue
+        t = max(0.0, min(1.0, ((x - x1) * dx + (z - z1) * dz) / seg2))
+        if math.hypot(x - (x1 + t * dx), z - (z1 + t * dz)) <= tol:
+            return True
+    return False
+
+
+def _footprint_in_floor(x: float, z: float, w: float, d: float, fl: dict, tol: float = 1e-4) -> bool:
     """Verify all 4 corners of the RAC footprint fit inside the floor (rectangle or polygon)."""
     pts = fl.get("points")
     corners = [(x - w / 2, z - d / 2), (x + w / 2, z - d / 2), (x + w / 2, z + d / 2), (x - w / 2, z + d / 2)]
     if pts and len(pts) >= 3:
-        return all(_point_in_poly(cx, cz, pts) for cx, cz in corners)
-    hw, hl = float(fl["width"]) / 2.0 + 1e-9, float(fl["length"]) / 2.0 + 1e-9
+        return all(_point_in_poly(cx, cz, pts) or _point_near_poly_edge(cx, cz, pts, tol) for cx, cz in corners)
+    hw, hl = float(fl["width"]) / 2.0 + tol, float(fl["length"]) / 2.0 + tol
     return all(abs(cx) <= hw and abs(cz) <= hl for cx, cz in corners)
 
 
@@ -279,11 +296,11 @@ class LayoutStore:
         return out
 
     def validate(self, racks: dict, known: set[str], grid_override: tuple[float, float] | None = None,
-                 require_aligned: bool = True) -> list[str]:
+                 require_aligned: bool = True, floor_override: dict | None = None) -> list[str]:
         problems = []
         boxes = []
         cell_map: dict[str, set[tuple[int, int]]] = {}
-        fl = self.floor()
+        fl = floor_override or self.floor()
         gx, gz = grid_override or (float(fl.get("grid_spacing", GRID)), float(fl.get("grid_spacing", GRID)))
         for rid, p in racks.items():
             if rid not in known:
@@ -304,7 +321,11 @@ class LayoutStore:
                     problems.append(f"{rid}: position ({x:.3f}, {z:.3f}) is not aligned to grid ({gx:g} m).")
                     continue
                 if not _footprint_in_floor(x, z, w, d, fl):
-                    problems.append(f"{rid}: outside the floor boundary.")
+                    problems.append(
+                        f"{rid}: outside the floor boundary "
+                        f"(center=({x:.2f}, {z:.2f}), footprint x=[{x - w / 2:.2f}, {x + w / 2:.2f}] "
+                        f"z=[{z - d / 2:.2f}, {z + d / 2:.2f}], floor {float(fl['width']):g}x{float(fl['length']):g} m)."
+                    )
                 boxes.append((rid, x - w / 2, z - d / 2, x + w / 2, z + d / 2))
                 cell_map[rid] = set(occupied_cells(x, z, w, d, gx, gz))
         # overlaps against the racks already placed (saved) as well
@@ -328,8 +349,8 @@ class LayoutStore:
         return problems
 
     def save(self, racks: dict, known: set[str], grid_override: tuple[float, float] | None = None,
-             auto_snap: bool = True) -> dict:
-        fl = self.floor()
+             auto_snap: bool = True, floor_override: dict | None = None) -> dict:
+        fl = floor_override or self.floor()
         gx, gz = grid_override or (float(fl.get("grid_spacing", GRID)), float(fl.get("grid_spacing", GRID)))
         normalized = {}
         for rid, p in racks.items():
@@ -338,7 +359,7 @@ class LayoutStore:
                 sx, sz = snap_to_grid(float(q["x"]), float(q["z"]), gx, gz)
                 q["x"], q["z"] = sx, sz
             normalized[rid] = q
-        problems = self.validate(normalized, known, grid_override=(gx, gz), require_aligned=True)
+        problems = self.validate(normalized, known, grid_override=(gx, gz), require_aligned=True, floor_override=fl)
         if problems:
             return dict(ok=False, problems=problems)
         with self._lock:

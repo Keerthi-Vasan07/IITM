@@ -13009,3 +13009,215 @@ backend.workbook.EditError: The workbook is locked (open in Excel?). Close it or
 2026-12-31 12:31:28.854 | INFO | API | [req-f16b1423] GET /api/health started | ip=127.0.0.1
 2026-12-31 12:31:28.859 | INFO | API | [req-f16b1423] GET /api/health completed | status=200 | duration=4.7ms
 2026-12-31 12:31:28.859 | INFO | PERFORMANCE | [req-f16b1423] GET /api/health | 4.7ms
+2026-12-31 14:27:23.230 | INFO | AUTH | User created | actor=test | target_id=USR-f5b28b0f6c | username=regtest_admin | role=ADMIN
+2026-12-31 14:27:23.238 | INFO | API | [req-d3705341] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 14:27:23.373 | INFO | AUTH | [req-d3705341] Login succeeded | ip=127.0.0.1 | user_id=USR-f5b28b0f6c | username=regtest_admin | role=ADMIN
+2026-12-31 14:27:23.380 | INFO | API | [req-d3705341] POST /api/auth/login completed | status=200 | duration=141.7ms
+2026-12-31 14:27:23.380 | INFO | PERFORMANCE | [req-d3705341] POST /api/auth/login | 141.7ms
+2026-12-31 14:27:23.380 | INFO | API | [req-548af281] GET /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:23.471 | INFO | API | [req-548af281] GET /api/twin/layout completed | status=200 | duration=90.1ms
+2026-12-31 14:27:23.472 | INFO | PERFORMANCE | [req-548af281] GET /api/twin/layout | 90.1ms
+2026-12-31 14:27:23.473 | INFO | API | [req-701bac6b] PUT /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:23.481 | INFO | PERFORMANCE | [req-701bac6b] JSON layout.json | 4.3ms | bytes=142
+2026-12-31 14:27:23.499 | INFO | TWIN | [req-701bac6b] RAC RAC-01D placed at x=-16.46, z=-22.56, rot=0° | zone=Zone D (prev=ZONE002)
+2026-12-31 14:27:31.144 | INFO | API | [req-701bac6b] PUT /api/twin/layout completed | status=200 | duration=7671.5ms
+2026-12-31 14:27:31.145 | WARNING | PERFORMANCE | [req-701bac6b] PUT /api/twin/layout exceeded threshold (500ms) | 7671.5ms
+2026-12-31 14:27:31.146 | INFO | API | [req-2a78731b] PUT /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:31.157 | INFO | PERFORMANCE | [req-2a78731b] JSON layout.json | 4.2ms | bytes=242
+2026-12-31 14:27:31.174 | INFO | TWIN | [req-2a78731b] RAC RAC-02D placed at x=0.00, z=6.10, rot=90° | zone=Zone B (prev=ZONE005)
+2026-12-31 14:27:31.213 | INFO | API | [req-2a78731b] PUT /api/twin/layout completed | status=200 | duration=67.9ms
+2026-12-31 14:27:31.214 | INFO | PERFORMANCE | [req-2a78731b] PUT /api/twin/layout | 67.9ms
+2026-12-31 14:27:31.215 | INFO | API | [req-9e25c2d0] PUT /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:31.219 | WARNING | API | [req-9e25c2d0] PUT /api/twin/layout completed | status=422 | duration=4.6ms
+2026-12-31 14:27:31.220 | INFO | PERFORMANCE | [req-9e25c2d0] PUT /api/twin/layout | 4.6ms
+2026-12-31 14:27:43.946 | INFO | AUTH | User created | actor=test | target_id=USR-603bec8344 | username=regtest_admin | role=ADMIN
+2026-12-31 14:27:43.953 | INFO | API | [req-aefb182b] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 14:27:44.086 | INFO | AUTH | [req-aefb182b] Login succeeded | ip=127.0.0.1 | user_id=USR-603bec8344 | username=regtest_admin | role=ADMIN
+2026-12-31 14:27:44.093 | INFO | API | [req-aefb182b] POST /api/auth/login completed | status=200 | duration=139.7ms
+2026-12-31 14:27:44.093 | INFO | PERFORMANCE | [req-aefb182b] POST /api/auth/login | 139.7ms
+2026-12-31 14:27:44.094 | INFO | API | [req-8ba236ac] GET /api/twin/scene started | ip=127.0.0.1
+2026-12-31 14:27:44.402 | INFO | API | [req-8ba236ac] GET /api/twin/scene completed | status=200 | duration=309.0ms
+2026-12-31 14:27:44.403 | INFO | PERFORMANCE | [req-8ba236ac] GET /api/twin/scene | 309.0ms
+2026-12-31 14:27:44.410 | INFO | API | [req-9d2e8b6e] GET /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:44.415 | INFO | API | [req-9d2e8b6e] GET /api/twin/layout completed | status=200 | duration=4.9ms
+2026-12-31 14:27:44.415 | INFO | PERFORMANCE | [req-9d2e8b6e] GET /api/twin/layout | 4.9ms
+2026-12-31 14:27:44.416 | INFO | API | [req-e6d82bd6] PUT /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:44.424 | INFO | PERFORMANCE | [req-e6d82bd6] JSON layout.json | 4.3ms | bytes=142
+2026-12-31 14:27:44.443 | INFO | TWIN | [req-e6d82bd6] RAC RAC-01D placed at x=-16.46, z=-22.56, rot=0° | zone=Zone D (prev=ZONE002)
+2026-12-31 14:27:52.057 | INFO | API | [req-e6d82bd6] PUT /api/twin/layout completed | status=200 | duration=7641.2ms
+2026-12-31 14:27:52.057 | WARNING | PERFORMANCE | [req-e6d82bd6] PUT /api/twin/layout exceeded threshold (500ms) | 7641.2ms
+2026-12-31 14:27:52.058 | INFO | API | [req-b7f31f3e] PUT /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:52.070 | INFO | PERFORMANCE | [req-b7f31f3e] JSON layout.json | 4.3ms | bytes=242
+2026-12-31 14:27:52.085 | INFO | TWIN | [req-b7f31f3e] RAC RAC-02D placed at x=0.00, z=6.10, rot=90° | zone=Zone B (prev=ZONE005)
+2026-12-31 14:27:52.120 | INFO | API | [req-b7f31f3e] PUT /api/twin/layout completed | status=200 | duration=61.9ms
+2026-12-31 14:27:52.121 | INFO | PERFORMANCE | [req-b7f31f3e] PUT /api/twin/layout | 61.9ms
+2026-12-31 14:27:52.122 | INFO | API | [req-01848148] PUT /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:52.130 | INFO | PERFORMANCE | [req-01848148] JSON layout.json | 4.2ms | bytes=348
+2026-12-31 14:27:52.146 | INFO | TWIN | [req-01848148] RAC RAC-36D placed at x=-36.58, z=-12.19, rot=0° | zone=Zone G (prev=ZONE001)
+2026-12-31 14:27:52.186 | INFO | API | [req-01848148] PUT /api/twin/layout completed | status=200 | duration=65.1ms
+2026-12-31 14:27:52.187 | INFO | PERFORMANCE | [req-01848148] PUT /api/twin/layout | 65.1ms
+2026-12-31 14:27:52.188 | INFO | API | [req-703266f0] PUT /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:52.192 | WARNING | API | [req-703266f0] PUT /api/twin/layout completed | status=422 | duration=4.1ms
+2026-12-31 14:27:52.192 | INFO | PERFORMANCE | [req-703266f0] PUT /api/twin/layout | 4.1ms
+2026-12-31 14:27:52.193 | INFO | API | [req-d7db62ec] PUT /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:52.197 | WARNING | API | [req-d7db62ec] PUT /api/twin/layout completed | status=422 | duration=4.3ms
+2026-12-31 14:27:52.198 | INFO | PERFORMANCE | [req-d7db62ec] PUT /api/twin/layout | 4.3ms
+2026-12-31 14:27:52.198 | INFO | API | [req-b108d3f9] PUT /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:52.202 | WARNING | API | [req-b108d3f9] PUT /api/twin/layout completed | status=422 | duration=3.8ms
+2026-12-31 14:27:52.203 | INFO | PERFORMANCE | [req-b108d3f9] PUT /api/twin/layout | 3.8ms
+2026-12-31 14:27:52.264 | INFO | API | [req-60bb8f82] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 14:27:52.396 | INFO | AUTH | [req-60bb8f82] Login succeeded | ip=127.0.0.1 | user_id=USR-603bec8344 | username=regtest_admin | role=ADMIN
+2026-12-31 14:27:52.403 | INFO | API | [req-60bb8f82] POST /api/auth/login completed | status=200 | duration=137.9ms
+2026-12-31 14:27:52.403 | INFO | PERFORMANCE | [req-60bb8f82] POST /api/auth/login | 137.9ms
+2026-12-31 14:27:52.404 | INFO | API | [req-5f4b6b68] GET /api/twin/layout started | ip=127.0.0.1
+2026-12-31 14:27:52.635 | INFO | API | [req-5f4b6b68] GET /api/twin/layout completed | status=200 | duration=232.0ms
+2026-12-31 14:27:52.636 | INFO | PERFORMANCE | [req-5f4b6b68] GET /api/twin/layout | 232.0ms
+2026-12-31 15:11:17.938 | INFO | API | [req-93665430] GET /api/auth/me started | ip=10.42.178.205
+2026-12-31 15:11:17.943 | INFO | API | [req-93665430] GET /api/auth/me completed | status=200 | duration=5.3ms
+2026-12-31 15:11:17.944 | INFO | PERFORMANCE | [req-93665430] GET /api/auth/me | 5.3ms
+2026-12-31 15:11:17.980 | INFO | API | [req-b8cb150d] GET /api/schema started | ip=10.42.178.205
+2026-12-31 15:11:17.980 | INFO | API | [req-ddbb29ce] GET /api/health started | ip=10.42.178.205
+2026-12-31 15:11:18.004 | INFO | API | [req-b8cb150d] GET /api/schema completed | status=200 | duration=25.0ms
+2026-12-31 15:11:18.005 | INFO | API | [req-ddbb29ce] GET /api/health completed | status=200 | duration=25.0ms
+2026-12-31 15:11:18.005 | INFO | PERFORMANCE | [req-b8cb150d] GET /api/schema | 25.0ms
+2026-12-31 15:11:18.006 | INFO | PERFORMANCE | [req-ddbb29ce] GET /api/health | 25.0ms
+2026-12-31 15:11:18.052 | INFO | API | [req-d6b8d7c2] GET /api/presets started | ip=10.42.178.205
+2026-12-31 15:11:18.053 | INFO | API | [req-b659eda8] GET /api/quality started | ip=10.42.178.205
+2026-12-31 15:11:18.055 | INFO | API | [req-7ecca58a] GET /api/overview started | ip=10.42.178.205
+2026-12-31 15:11:18.059 | INFO | API | [req-d6b8d7c2] GET /api/presets completed | status=200 | duration=6.3ms
+2026-12-31 15:11:18.059 | INFO | PERFORMANCE | [req-d6b8d7c2] GET /api/presets | 6.3ms
+2026-12-31 15:11:18.187 | INFO | API | [req-7ecca58a] GET /api/overview completed | status=200 | duration=131.4ms
+2026-12-31 15:11:18.228 | INFO | API | [req-b659eda8] GET /api/quality completed | status=200 | duration=173.9ms
+2026-12-31 15:11:18.228 | INFO | PERFORMANCE | [req-7ecca58a] GET /api/overview | 131.4ms
+2026-12-31 15:11:18.228 | INFO | PERFORMANCE | [req-b659eda8] GET /api/quality | 173.9ms
+2026-12-31 15:11:18.351 | INFO | API | [req-5d5c8245] POST /api/query/validate started | ip=10.42.178.205
+2026-12-31 15:11:18.355 | INFO | API | [req-5d5c8245] POST /api/query/validate completed | status=200 | duration=5.0ms
+2026-12-31 15:11:18.356 | INFO | PERFORMANCE | [req-5d5c8245] POST /api/query/validate | 5.0ms
+2026-12-31 15:11:31.425 | INFO | API | [req-8533b028] GET /api/auth/me started | ip=10.42.178.205
+2026-12-31 15:11:31.428 | INFO | API | [req-8533b028] GET /api/auth/me completed | status=200 | duration=3.2ms
+2026-12-31 15:11:31.429 | INFO | PERFORMANCE | [req-8533b028] GET /api/auth/me | 3.2ms
+2026-12-31 15:11:31.729 | INFO | API | [req-41814616] GET /api/health started | ip=10.42.178.205
+2026-12-31 15:11:31.730 | INFO | API | [req-e9516cc1] GET /api/schema started | ip=10.42.178.205
+2026-12-31 15:11:31.736 | INFO | API | [req-e9516cc1] GET /api/schema completed | status=200 | duration=5.8ms
+2026-12-31 15:11:31.736 | INFO | API | [req-41814616] GET /api/health completed | status=200 | duration=6.9ms
+2026-12-31 15:11:31.736 | INFO | PERFORMANCE | [req-e9516cc1] GET /api/schema | 5.8ms
+2026-12-31 15:11:31.737 | INFO | PERFORMANCE | [req-41814616] GET /api/health | 6.9ms
+2026-12-31 15:11:32.144 | INFO | API | [req-7337b4e4] GET /api/quality started | ip=10.42.178.205
+2026-12-31 15:11:32.144 | INFO | API | [req-a853c639] GET /api/presets started | ip=10.42.178.205
+2026-12-31 15:11:32.144 | INFO | API | [req-0d8834d9] GET /api/overview started | ip=10.42.178.205
+2026-12-31 15:11:32.154 | INFO | API | [req-7337b4e4] GET /api/quality completed | status=200 | duration=9.8ms
+2026-12-31 15:11:32.155 | INFO | PERFORMANCE | [req-7337b4e4] GET /api/quality | 9.8ms
+2026-12-31 15:11:32.158 | INFO | API | [req-a853c639] GET /api/presets completed | status=200 | duration=13.5ms
+2026-12-31 15:11:32.158 | INFO | PERFORMANCE | [req-a853c639] GET /api/presets | 13.5ms
+2026-12-31 15:11:32.162 | INFO | API | [req-0d8834d9] GET /api/overview completed | status=200 | duration=16.4ms
+2026-12-31 15:11:32.163 | INFO | PERFORMANCE | [req-0d8834d9] GET /api/overview | 16.4ms
+2026-12-31 15:11:32.456 | INFO | API | [req-af7e2246] POST /api/query/validate started | ip=10.42.178.205
+2026-12-31 15:11:32.461 | INFO | API | [req-af7e2246] POST /api/query/validate completed | status=200 | duration=4.8ms
+2026-12-31 15:11:32.461 | INFO | PERFORMANCE | [req-af7e2246] POST /api/query/validate | 4.8ms
+2026-12-31 15:11:36.060 | INFO | AUTH | User created | actor=test | target_id=USR-2ea088d85b | username=pm_admin | role=ADMIN
+2026-12-31 15:11:36.069 | INFO | API | [req-657700f4] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 15:11:36.215 | INFO | AUTH | [req-657700f4] Login succeeded | ip=127.0.0.1 | user_id=USR-2ea088d85b | username=pm_admin | role=ADMIN
+2026-12-31 15:11:36.224 | INFO | API | [req-657700f4] POST /api/auth/login completed | status=200 | duration=155.6ms
+2026-12-31 15:11:36.225 | INFO | PERFORMANCE | [req-657700f4] POST /api/auth/login | 155.6ms
+2026-12-31 15:11:36.227 | INFO | API | [req-af4488c0] GET /api/rac-placements started | ip=127.0.0.1
+2026-12-31 15:11:36.235 | INFO | API | [req-af4488c0] GET /api/rac-placements completed | status=200 | duration=8.1ms
+2026-12-31 15:11:36.235 | INFO | PERFORMANCE | [req-af4488c0] GET /api/rac-placements | 8.1ms
+2026-12-31 15:11:36.236 | INFO | API | [req-2516fc6d] GET /api/rac-placements/NO_SUCH_RAC started | ip=127.0.0.1
+2026-12-31 15:11:36.324 | WARNING | API | [req-2516fc6d] GET /api/rac-placements/NO_SUCH_RAC completed | status=404 | duration=88.2ms
+2026-12-31 15:11:36.325 | INFO | PERFORMANCE | [req-2516fc6d] GET /api/rac-placements/NO_SUCH_RAC | 88.2ms
+2026-12-31 15:11:36.326 | INFO | API | [req-bc557da1] PUT /api/rac-placements/NO_SUCH_RAC started | ip=127.0.0.1
+2026-12-31 15:11:36.330 | WARNING | API | [req-bc557da1] PUT /api/rac-placements/NO_SUCH_RAC completed | status=404 | duration=3.8ms
+2026-12-31 15:11:36.330 | INFO | PERFORMANCE | [req-bc557da1] PUT /api/rac-placements/NO_SUCH_RAC | 3.8ms
+2026-12-31 15:11:36.331 | INFO | API | [req-fac5dd17] POST /api/rac-placements/RAC001/validate started | ip=127.0.0.1
+2026-12-31 15:11:36.341 | INFO | API | [req-fac5dd17] POST /api/rac-placements/RAC001/validate completed | status=200 | duration=10.1ms
+2026-12-31 15:11:36.341 | INFO | PERFORMANCE | [req-fac5dd17] POST /api/rac-placements/RAC001/validate | 10.1ms
+2026-12-31 15:11:36.343 | INFO | API | [req-2b725c29] POST /api/rac-placements/RAC001/validate started | ip=127.0.0.1
+2026-12-31 15:11:36.349 | WARNING | API | [req-2b725c29] POST /api/rac-placements/RAC001/validate completed | status=422 | duration=7.3ms
+2026-12-31 15:11:36.350 | INFO | PERFORMANCE | [req-2b725c29] POST /api/rac-placements/RAC001/validate | 7.3ms
+2026-12-31 15:11:36.351 | INFO | API | [req-22de9666] POST /api/rac-placements/RAC001/validate started | ip=127.0.0.1
+2026-12-31 15:11:36.358 | WARNING | API | [req-22de9666] POST /api/rac-placements/RAC001/validate completed | status=422 | duration=7.5ms
+2026-12-31 15:11:36.358 | INFO | PERFORMANCE | [req-22de9666] POST /api/rac-placements/RAC001/validate | 7.5ms
+2026-12-31 15:11:36.359 | INFO | API | [req-4010c152] POST /api/rac-placements/RAC001/validate started | ip=127.0.0.1
+2026-12-31 15:11:36.367 | WARNING | API | [req-4010c152] POST /api/rac-placements/RAC001/validate completed | status=422 | duration=7.3ms
+2026-12-31 15:11:36.367 | INFO | PERFORMANCE | [req-4010c152] POST /api/rac-placements/RAC001/validate | 7.3ms
+2026-12-31 15:11:36.368 | INFO | API | [req-21ce2969] PUT /api/rac-placements/RAC001 started | ip=127.0.0.1
+2026-12-31 15:11:36.379 | INFO | PERFORMANCE | [req-21ce2969] JSON layout.json | 6.0ms | bytes=144
+2026-12-31 15:11:46.494 | INFO | TWIN | [req-21ce2969] RAC placement saved | rac_id=RAC001 | pos=(-16.46, 0.05, -22.56) | rot_y=180° | zone=Zone D | placed=True
+2026-12-31 15:11:46.497 | INFO | API | [req-21ce2969] PUT /api/rac-placements/RAC001 completed | status=200 | duration=10128.6ms
+2026-12-31 15:11:46.497 | WARNING | PERFORMANCE | [req-21ce2969] PUT /api/rac-placements/RAC001 exceeded threshold (500ms) | 10128.6ms
+2026-12-31 15:11:46.500 | INFO | API | [req-f1e5e8cb] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 15:11:46.501 | INFO | API | [req-db3ab7e1] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 15:11:46.502 | INFO | API | [req-8067ff66] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 15:11:46.503 | INFO | API | [req-1a615cfc] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 15:11:46.723 | INFO | AUTH | [req-f1e5e8cb] Login succeeded | ip=127.0.0.1 | user_id=USR-2ea088d85b | username=pm_admin | role=ADMIN
+2026-12-31 15:11:46.730 | INFO | AUTH | [req-db3ab7e1] Login succeeded | ip=127.0.0.1 | user_id=USR-2ea088d85b | username=pm_admin | role=ADMIN
+2026-12-31 15:11:46.739 | INFO | API | [req-f1e5e8cb] POST /api/auth/login completed | status=200 | duration=239.0ms
+2026-12-31 15:11:46.740 | INFO | PERFORMANCE | [req-f1e5e8cb] POST /api/auth/login | 239.0ms
+2026-12-31 15:11:46.741 | INFO | API | [req-78dca8c3] PUT /api/rac-placements/RAC001 started | ip=127.0.0.1
+2026-12-31 15:11:46.743 | INFO | AUTH | [req-8067ff66] Login succeeded | ip=127.0.0.1 | user_id=USR-2ea088d85b | username=pm_admin | role=ADMIN
+2026-12-31 15:11:46.753 | INFO | API | [req-db3ab7e1] POST /api/auth/login completed | status=200 | duration=251.9ms
+2026-12-31 15:11:46.753 | INFO | PERFORMANCE | [req-db3ab7e1] POST /api/auth/login | 251.9ms
+2026-12-31 15:11:46.754 | INFO | API | [req-b660bc28] PUT /api/rac-placements/RAC001 started | ip=127.0.0.1
+2026-12-31 15:11:46.760 | WARNING | AUTH | [req-78dca8c3] CSRF validation failed | user=pm_admin | PUT /api/rac-placements/RAC001
+2026-12-31 15:11:46.760 | WARNING | API | [req-78dca8c3] PUT /api/rac-placements/RAC001 completed | status=403 | duration=19.5ms
+2026-12-31 15:11:46.761 | INFO | PERFORMANCE | [req-78dca8c3] PUT /api/rac-placements/RAC001 | 19.5ms
+2026-12-31 15:11:46.768 | INFO | API | [req-8067ff66] POST /api/auth/login completed | status=200 | duration=266.7ms
+2026-12-31 15:11:46.768 | INFO | PERFORMANCE | [req-8067ff66] POST /api/auth/login | 266.7ms
+2026-12-31 15:11:46.769 | INFO | API | [req-dd2c7317] PUT /api/rac-placements/RAC001 started | ip=127.0.0.1
+2026-12-31 15:11:46.772 | WARNING | AUTH | [req-b660bc28] CSRF validation failed | user=pm_admin | PUT /api/rac-placements/RAC001
+2026-12-31 15:11:46.773 | WARNING | API | [req-b660bc28] PUT /api/rac-placements/RAC001 completed | status=403 | duration=19.1ms
+2026-12-31 15:11:46.773 | INFO | PERFORMANCE | [req-b660bc28] PUT /api/rac-placements/RAC001 | 19.1ms
+2026-12-31 15:11:46.776 | INFO | AUTH | [req-1a615cfc] Login succeeded | ip=127.0.0.1 | user_id=USR-2ea088d85b | username=pm_admin | role=ADMIN
+2026-12-31 15:11:46.779 | WARNING | AUTH | [req-dd2c7317] CSRF validation failed | user=pm_admin | PUT /api/rac-placements/RAC001
+2026-12-31 15:11:46.780 | WARNING | API | [req-dd2c7317] PUT /api/rac-placements/RAC001 completed | status=403 | duration=9.7ms
+2026-12-31 15:11:46.780 | INFO | PERFORMANCE | [req-dd2c7317] PUT /api/rac-placements/RAC001 | 9.7ms
+2026-12-31 15:11:46.788 | INFO | API | [req-1a615cfc] POST /api/auth/login completed | status=200 | duration=284.9ms
+2026-12-31 15:11:46.788 | INFO | PERFORMANCE | [req-1a615cfc] POST /api/auth/login | 284.9ms
+2026-12-31 15:11:46.789 | INFO | API | [req-e55eaa72] PUT /api/rac-placements/RAC001 started | ip=127.0.0.1
+2026-12-31 15:11:46.795 | WARNING | AUTH | [req-e55eaa72] CSRF validation failed | user=pm_admin | PUT /api/rac-placements/RAC001
+2026-12-31 15:11:46.795 | WARNING | API | [req-e55eaa72] PUT /api/rac-placements/RAC001 completed | status=403 | duration=5.5ms
+2026-12-31 15:11:46.796 | INFO | PERFORMANCE | [req-e55eaa72] PUT /api/rac-placements/RAC001 | 5.5ms
+2026-12-31 15:12:03.226 | INFO | AUTH | User created | actor=test | target_id=USR-3266703c0c | username=pm_admin | role=ADMIN
+2026-12-31 15:12:03.262 | INFO | API | [req-f5eec950] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 15:12:03.263 | INFO | API | [req-5a7e7e68] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 15:12:03.264 | INFO | API | [req-751423b6] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 15:12:03.264 | INFO | API | [req-c8eab3e7] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 15:12:03.470 | INFO | AUTH | [req-5a7e7e68] Login succeeded | ip=127.0.0.1 | user_id=USR-3266703c0c | username=pm_admin | role=ADMIN
+2026-12-31 15:12:03.483 | INFO | API | [req-5a7e7e68] POST /api/auth/login completed | status=200 | duration=220.4ms
+2026-12-31 15:12:03.484 | INFO | PERFORMANCE | [req-5a7e7e68] POST /api/auth/login | 220.4ms
+2026-12-31 15:12:03.486 | INFO | API | [req-d4c8f5e7] PUT /api/rac-placements/RAC001 started | ip=127.0.0.1
+2026-12-31 15:12:03.497 | INFO | AUTH | [req-751423b6] Login succeeded | ip=127.0.0.1 | user_id=USR-3266703c0c | username=pm_admin | role=ADMIN
+2026-12-31 15:12:03.501 | INFO | AUTH | [req-f5eec950] Login succeeded | ip=127.0.0.1 | user_id=USR-3266703c0c | username=pm_admin | role=ADMIN
+2026-12-31 15:12:03.517 | INFO | API | [req-751423b6] POST /api/auth/login completed | status=200 | duration=253.8ms
+2026-12-31 15:12:03.521 | INFO | PERFORMANCE | [req-751423b6] POST /api/auth/login | 253.8ms
+2026-12-31 15:12:03.524 | INFO | API | [req-ee506316] PUT /api/rac-placements/RAC001 started | ip=127.0.0.1
+2026-12-31 15:12:03.531 | INFO | API | [req-f5eec950] POST /api/auth/login completed | status=200 | duration=267.8ms
+2026-12-31 15:12:03.596 | INFO | PERFORMANCE | [req-f5eec950] POST /api/auth/login | 267.8ms
+2026-12-31 15:12:03.611 | INFO | AUTH | [req-c8eab3e7] Login succeeded | ip=127.0.0.1 | user_id=USR-3266703c0c | username=pm_admin | role=ADMIN
+2026-12-31 15:12:03.622 | INFO | API | [req-8fbde5d2] PUT /api/rac-placements/RAC001 started | ip=127.0.0.1
+2026-12-31 15:12:03.637 | INFO | PERFORMANCE | [req-d4c8f5e7] JSON layout.json | 6.6ms | bytes=143
+2026-12-31 15:12:03.640 | INFO | API | [req-c8eab3e7] POST /api/auth/login completed | status=200 | duration=375.6ms
+2026-12-31 15:12:03.640 | INFO | PERFORMANCE | [req-c8eab3e7] POST /api/auth/login | 375.6ms
+2026-12-31 15:12:03.642 | INFO | API | [req-164c3194] PUT /api/rac-placements/RAC001 started | ip=127.0.0.1
+2026-12-31 15:12:03.665 | INFO | PERFORMANCE | [req-ee506316] JSON layout.json | 6.8ms | bytes=144
+2026-12-31 15:12:03.682 | INFO | PERFORMANCE | [req-8fbde5d2] JSON layout.json | 7.4ms | bytes=144
+2026-12-31 15:12:03.702 | INFO | PERFORMANCE | [req-164c3194] JSON layout.json | 7.7ms | bytes=142
+2026-12-31 15:12:14.231 | INFO | TWIN | [req-ee506316] RAC placement saved | rac_id=RAC001 | pos=(-16.46, 0.05, -22.56) | rot_y=180° | zone=Zone D | placed=True
+2026-12-31 15:12:14.232 | INFO | API | [req-ee506316] PUT /api/rac-placements/RAC001 completed | status=200 | duration=10708.9ms
+2026-12-31 15:12:14.233 | WARNING | PERFORMANCE | [req-ee506316] PUT /api/rac-placements/RAC001 exceeded threshold (500ms) | 10708.9ms
+2026-12-31 15:12:14.234 | INFO | TWIN | [req-d4c8f5e7] RAC placement saved | rac_id=RAC001 | pos=(-16.46, 0.05, -22.56) | rot_y=90° | zone=Zone D | placed=True
+2026-12-31 15:12:14.235 | INFO | API | [req-d4c8f5e7] PUT /api/rac-placements/RAC001 completed | status=200 | duration=10748.9ms
+2026-12-31 15:12:14.236 | WARNING | PERFORMANCE | [req-d4c8f5e7] PUT /api/rac-placements/RAC001 exceeded threshold (500ms) | 10748.9ms
+2026-12-31 15:12:14.237 | INFO | TWIN | [req-164c3194] RAC placement saved | rac_id=RAC001 | pos=(-16.46, 0.05, -22.56) | rot_y=0° | zone=Zone D | placed=True
+2026-12-31 15:12:14.238 | INFO | API | [req-164c3194] PUT /api/rac-placements/RAC001 completed | status=200 | duration=10596.9ms
+2026-12-31 15:12:14.239 | WARNING | PERFORMANCE | [req-164c3194] PUT /api/rac-placements/RAC001 exceeded threshold (500ms) | 10596.9ms
+2026-12-31 15:12:14.239 | INFO | TWIN | [req-8fbde5d2] RAC placement saved | rac_id=RAC001 | pos=(-16.46, 0.05, -22.56) | rot_y=270° | zone=Zone D | placed=True
+2026-12-31 15:12:14.240 | INFO | API | [req-8fbde5d2] PUT /api/rac-placements/RAC001 completed | status=200 | duration=10619.0ms
+2026-12-31 15:12:14.241 | WARNING | PERFORMANCE | [req-8fbde5d2] PUT /api/rac-placements/RAC001 exceeded threshold (500ms) | 10619.0ms
+2026-12-31 15:12:14.315 | INFO | API | [req-685023b0] POST /api/auth/login started | ip=127.0.0.1
+2026-12-31 15:12:14.447 | INFO | AUTH | [req-685023b0] Login succeeded | ip=127.0.0.1 | user_id=USR-3266703c0c | username=pm_admin | role=ADMIN
+2026-12-31 15:12:14.455 | INFO | API | [req-685023b0] POST /api/auth/login completed | status=200 | duration=140.2ms
+2026-12-31 15:12:14.455 | INFO | PERFORMANCE | [req-685023b0] POST /api/auth/login | 140.2ms
+2026-12-31 15:12:14.457 | INFO | API | [req-97e97e00] GET /api/twin/scene started | ip=127.0.0.1
+2026-12-31 15:12:14.906 | INFO | API | [req-97e97e00] GET /api/twin/scene completed | status=200 | duration=450.6ms
+2026-12-31 15:12:14.907 | INFO | PERFORMANCE | [req-97e97e00] GET /api/twin/scene | 450.6ms
