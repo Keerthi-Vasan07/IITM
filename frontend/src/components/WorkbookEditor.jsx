@@ -47,6 +47,7 @@ export default function WorkbookEditor({ canEdit }) {
   const revision = useRef(null);
   const [meta, setMeta] = useState(null);
   const [zones, setZones] = useState([]);
+  const [zoneFilter, setZoneFilter] = useState("ALL");
   const [active, setActive] = useState(null);
   const [dirty, setDirty] = useState([]);
   const [status, setStatus] = useState({ kind: "info", text: "Loading workbook…" });
@@ -62,6 +63,7 @@ export default function WorkbookEditor({ canEdit }) {
       const zres = await api.zones();
       const list = Array.isArray(zres?.zones) ? zres.zones : [];
       setZones(list);
+      setZoneFilter((cur) => (cur === "ALL" || list.some((z) => z.id === cur) ? cur : "ALL"));
       return list;
     } catch {
       return [];
@@ -202,7 +204,13 @@ export default function WorkbookEditor({ canEdit }) {
           origRows: o.rowHeights || {}, origCols: o.colWidths || {} });
       });
       const res = await api.saveWorkbook({ sheets, base_revision: revision.current });
-      setStatus({ kind: "ok", text: res.status === "unchanged" ? "No changes to write." : `Saved ${res.changed} change(s) to the workbook · revision ${res.revision}` });
+      const baseMsg = res.status === "unchanged" ? "No changes to write." : `Saved ${res.changed} change(s) to the workbook · revision ${res.revision}`;
+      if (Array.isArray(res.unplaced_racs) && res.unplaced_racs.length > 0) {
+        const names = res.unplaced_racs.map((u) => u.sheet).join(", ");
+        setStatus({ kind: "error", text: `${baseMsg} · ${names} moved to Unplaced RACs — place in 3D Digital Twin to confirm new zone.` });
+      } else {
+        setStatus({ kind: "ok", text: baseMsg });
+      }
       await load(active);
     } catch (e) {
       if (e.status === 409 || e.code === "REVISION_CONFLICT") { setConflict(e.message); setStatus({ kind: "error", text: "Save refused: " + e.message }); }
@@ -283,6 +291,9 @@ export default function WorkbookEditor({ canEdit }) {
 
   const zoneById = new Map(zones.map((z) => [z.id, z]));
   const visibleSheets = (meta ? meta.sheets : []).filter((s) => !s.hidden);
+  const filteredSheets = zoneFilter === "ALL"
+    ? visibleSheets
+    : visibleSheets.filter((s) => s.zone_id === zoneFilter);
   const activeSheet = visibleSheets.find((s) => s.name === active);
   const activeZone = activeSheet?.zone_id ? zoneById.get(activeSheet.zone_id) : null;
   const activeZoneName = activeZone?.name || activeSheet?.zone_name || null;
@@ -310,8 +321,46 @@ export default function WorkbookEditor({ canEdit }) {
       {!canEdit && <div className="notice">Editing is off. Enter the edit token in Settings to save; you can still browse the workbook.</div>}
       {conflict && <div className="notice" role="alert">{conflict} <button className="btn sm" onClick={() => load(active)}>Reload latest (discard my changes)</button></div>}
       {external && !conflict && <div className="notice" role="alert">The workbook changed outside this editor (Excel or another user). <button className="btn sm" onClick={() => load(active)}>Reload latest (discard my changes)</button> or keep editing and save to see whether it conflicts.</div>}
+      <div className="row" role="group" aria-label="Filter worksheets by zone" style={{ flexWrap: "wrap", gap: 4, alignItems: "center" }}>
+        <span className="small muted" style={{ marginRight: 4 }}>Zone filter:</span>
+        <button
+          type="button"
+          className={"btn sm" + (zoneFilter === "ALL" ? " primary" : "")}
+          aria-pressed={zoneFilter === "ALL"}
+          onClick={() => setZoneFilter("ALL")}
+        >
+          ALL ({visibleSheets.length})
+        </button>
+        {zones.map((z) => {
+          const isSel = zoneFilter === z.id;
+          const cnt = visibleSheets.filter((s) => s.zone_id === z.id).length;
+          return (
+            <button
+              key={z.id}
+              type="button"
+              className="btn sm"
+              aria-pressed={isSel}
+              onClick={() => setZoneFilter(z.id)}
+              title={`Show only RAC worksheets in ${z.name} (${z.fill_color})`}
+              style={{
+                backgroundColor: z.fill_color,
+                color: contrastText(z.fill_color),
+                borderColor: isSel ? "#111827" : z.fill_color,
+                boxShadow: isSel ? "0 0 0 2px #111827" : undefined,
+                fontWeight: isSel ? 700 : 500,
+                opacity: isSel || zoneFilter === "ALL" ? 1 : 0.72,
+              }}
+            >
+              {z.name} ({cnt})
+            </button>
+          );
+        })}
+      </div>
       <div className="row" role="tablist" aria-label="Worksheets" style={{ flexWrap: "wrap", gap: 4, alignItems: "center" }}>
-        {visibleSheets.map((s) => {
+        {filteredSheets.length === 0 && (
+          <span className="small muted" style={{ padding: "4px 6px" }}>No RAC worksheets are currently assigned to this zone.</span>
+        )}
+        {filteredSheets.map((s) => {
           const n = s.name;
           const z = s.zone_id ? zoneById.get(s.zone_id) : null;
           const zColor = z?.fill_color || s.zone_color || null;

@@ -1,5 +1,56 @@
 {
-  "machine": {},
+  "machine": {
+    "zone": {
+      "label": "ZONE",
+      "columns": [
+        "ZONE"
+      ],
+      "sheets": [
+        "RAC-01D",
+        "RAC-02D",
+        "RACD",
+        "RAC-36D",
+        "RAC-04",
+        "RAC-27",
+        "RAC-28",
+        "RAC-30",
+        "RAC-32",
+        "RAC-33",
+        "RAC-35",
+        "RAC-36",
+        "RAC-37",
+        "RAC-38",
+        "RAC-39",
+        "RAC-40",
+        "RAC-41",
+        "RAC-42",
+        "RAC-43",
+        "RAC-10",
+        "RAC-21",
+        "RAC-26",
+        "RAC-62",
+        "RAC-63",
+        "RAC-64",
+        "RAC-65",
+        "RAC-66",
+        "RAC-67",
+        "RACK-68",
+        "RAC-69",
+        "RAC-29",
+        "RAC-02",
+        "RAC-03",
+        "RAC-06",
+        "RAC-08",
+        "RAC-11",
+        "RAC-12",
+        "RAC-13",
+        "RAC-24"
+      ],
+      "type": "string",
+      "filled": 9,
+      "sensitive": false
+    }
+  },
   "person": {},
   "catalog": {}
 }

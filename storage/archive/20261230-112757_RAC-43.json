@@ -1,0 +1,145 @@
+{
+ "rac_id": "RAC0023",
+ "sheet": "RAC-43",
+ "archived": "2026-12-30T11:28:01",
+ "machines": [
+  {
+   "id": "MACHINE0345",
+   "number": "M671",
+   "positions": [
+    "P33"
+   ]
+  },
+  {
+   "id": "MACHINE0346",
+   "number": "M670",
+   "positions": [
+    "P32"
+   ]
+  },
+  {
+   "id": "MACHINE0347",
+   "number": "M669",
+   "positions": [
+    "P31"
+   ]
+  },
+  {
+   "id": "MACHINE0348",
+   "number": "M668",
+   "positions": [
+    "P30"
+   ]
+  },
+  {
+   "id": "MACHINE0349",
+   "number": "M667",
+   "positions": [
+    "P29",
+    "P28"
+   ]
+  },
+  {
+   "id": "MACHINE0350",
+   "number": "M666",
+   "positions": [
+    "P27",
+    "P26"
+   ]
+  },
+  {
+   "id": "MACHINE0351",
+   "number": "M665",
+   "positions": [
+    "P25",
+    "P24"
+   ]
+  },
+  {
+   "id": "MACHINE0352",
+   "number": "M664",
+   "positions": [
+    "P23",
+    "P22"
+   ]
+  },
+  {
+   "id": "MACHINE0353",
+   "number": "M663",
+   "positions": [
+    "P21",
+    "P20"
+   ]
+  },
+  {
+   "id": "MACHINE0354",
+   "number": "M662",
+   "positions": [
+    "P19",
+    "P18"
+   ]
+  },
+  {
+   "id": "MACHINE0355",
+   "number": "M661",
+   "positions": [
+    "P17",
+    "P16"
+   ]
+  },
+  {
+   "id": "MACHINE0356",
+   "number": "M660",
+   "positions": [
+    "P15",
+    "P14"
+   ]
+  },
+  {
+   "id": "MACHINE0357",
+   "number": "M659",
+   "positions": [
+    "P13",
+    "P12"
+   ]
+  },
+  {
+   "id": "MACHINE0358",
+   "number": "M658",
+   "positions": [
+    "P11",
+    "P10"
+   ]
+  },
+  {
+   "id": "MACHINE0359",
+   "number": "M657",
+   "positions": [
+    "P9",
+    "P8"
+   ]
+  },
+  {
+   "id": "MACHINE0360",
+   "number": "M656",
+   "positions": [
+    "P7",
+    "P6"
+   ]
+  },
+  {
+   "id": "MACHINE0361",
+   "number": "M655",
+   "positions": [
+    "P5",
+    "P4",
+    "P3",
+    "P2",
+    "P1"
+   ]
+  }
+ ],
+ "total_u": 42,
+ "file": "20261230-112757_RAC-43.xlsx",
+ "layout": null
+}

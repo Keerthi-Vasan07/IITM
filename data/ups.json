@@ -70,5 +70,15 @@
     "id": "UPS0012",
     "ups_name": "[UPS-3/BANK3][UPS-4/BANK4]",
     "source_sheet": "RAC-37"
+  },
+  {
+    "id": "UPS0013",
+    "ups_name": "UPS-5/BANK5-UPS-1/BANK1",
+    "source_sheet": "RAC-29"
+  },
+  {
+    "id": "UPS0014",
+    "ups_name": "[UPS-5/BANK 5][UPS-1/BANK-1]",
+    "source_sheet": "RAC-29"
   }
 ]

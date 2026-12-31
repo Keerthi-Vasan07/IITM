@@ -23,14 +23,80 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import random
 import sqlite3
+import tempfile
 import threading
+import time
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
 from . import config
+from .logging_config import get_logger, log_perf, now_ms
+
+_db_log = get_logger("DATABASE")
+_json_log = get_logger("JSON")
+
+try:
+    import msvcrt  # type: ignore[import-not-found]
+except ImportError:
+    msvcrt = None
+try:
+    import fcntl  # type: ignore[import-not-found]
+except ImportError:
+    fcntl = None
+
+_FILE_LOCKS_GUARD = threading.Lock()
+_FILE_LOCKS: dict[str, threading.RLock] = {}
+_WRITTEN_HASHES: dict[str, str] = {}
+_TRANSIENT_WINERRORS = {5, 32, 33}  # ACCESS_DENIED, SHARING_VIOLATION, LOCK_VIOLATION
+
+
+def _get_file_lock(path: Path) -> threading.RLock:
+    key = os.path.normcase(str(path.resolve()))
+    with _FILE_LOCKS_GUARD:
+        lock = _FILE_LOCKS.get(key)
+        if lock is None:
+            lock = threading.RLock()
+            _FILE_LOCKS[key] = lock
+        return lock
+
+
+@contextmanager
+def _cross_process_lock(lock_path: Path, timeout: float = 10.0):
+    """Advisory cross-process file lock (msvcrt on Windows, fcntl on POSIX)."""
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    deadline = time.monotonic() + timeout
+    fh = open(lock_path, "a+b")
+    locked = False
+    try:
+        while True:
+            try:
+                if msvcrt is not None:
+                    fh.seek(0)
+                    msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+                elif fcntl is not None:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                locked = True
+                break
+            except OSError:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError(f"Timed out acquiring file lock: {lock_path}")
+                time.sleep(0.01 + random.uniform(0, 0.015))
+        yield
+    finally:
+        if locked:
+            try:
+                if msvcrt is not None:
+                    fh.seek(0)
+                    msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+                elif fcntl is not None:
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
+        fh.close()
 
 SCHEMA_VERSION = 1
 DEFAULT_DB_NAME = "iitm.db"
@@ -107,6 +173,7 @@ CREATE TABLE IF NOT EXISTS rack_layouts (
     placed   INTEGER NOT NULL DEFAULT 0,
     zone_id  TEXT
 );
+CREATE INDEX IF NOT EXISTS idx_rack_layouts_zone ON rack_layouts(zone_id);
 
 CREATE TABLE IF NOT EXISTS audit_events (
     id          TEXT PRIMARY KEY,
@@ -146,12 +213,96 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def _atomic_write_json(path: Path, obj) -> None:
+def _atomic_write_json(path: Path, obj, *, max_retries: int = 10) -> bool:
+    """Thread-safe, cross-process-safe atomic JSON write for Windows & POSIX.
+
+    Returns True if the file was written, or False if skipped because its content is unchanged.
+    Raises the underlying OSError/PermissionError after bounded retries if replacement fails.
+    """
+    t0 = now_ms()
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(obj, fh, indent=2, ensure_ascii=False)
-    os.replace(tmp, path)
+    payload = (json.dumps(obj, indent=2, ensure_ascii=False)).encode("utf-8")
+    digest = hashlib.sha1(payload).hexdigest()
+    key = os.path.normcase(str(path.resolve()))
+    lock = _get_file_lock(path)
+    lock_file = path.parent / f".{path.name}.lock"
+
+    with lock:
+        # Fast path: skip if unchanged on disk (avoids temp files & Windows locking contention).
+        if _WRITTEN_HASHES.get(key) == digest and path.exists():
+            _json_log.debug("%s unchanged (cache hash match), write skipped", path.name)
+            return False
+        if path.exists():
+            try:
+                existing_digest = hashlib.sha1(path.read_bytes()).hexdigest()
+                if existing_digest == digest:
+                    _WRITTEN_HASHES[key] = digest
+                    _json_log.debug("%s unchanged (disk hash match), write skipped", path.name)
+                    return False
+            except OSError:
+                pass
+
+        with _cross_process_lock(lock_file):
+            tmp_path: str | None = None
+            try:
+                fd, tmp_path = tempfile.mkstemp(
+                    dir=str(path.parent),
+                    prefix=f".{path.name}.",
+                    suffix=".tmp",
+                )
+                with os.fdopen(fd, "wb") as fh:
+                    fh.write(payload)
+                    fh.flush()
+                    os.fsync(fh.fileno())
+                _json_log.debug("%s temporary file created: %s (%d bytes)", path.name, os.path.basename(tmp_path), len(payload))
+
+                # Bounded retry loop for transient Windows PermissionError / sharing violations.
+                last_exc: Exception | None = None
+                for attempt in range(1, max_retries + 1):
+                    try:
+                        os.replace(tmp_path, path)
+                        tmp_path = None  # replaced successfully; nothing to clean up
+                        break
+                    except PermissionError as exc:
+                        last_exc = exc
+                        winerr = getattr(exc, "winerror", None)
+                        if attempt < max_retries and (winerr is None or winerr in _TRANSIENT_WINERRORS):
+                            delay = min(0.5, 0.02 * (1.7 ** (attempt - 1))) + random.uniform(0, 0.015)
+                            _json_log.warning(
+                                "%s replace retry %d/%d after %s (winerror=%s), sleeping %.3fs",
+                                path.name, attempt, max_retries, type(exc).__name__, winerr, delay,
+                            )
+                            time.sleep(delay)
+                            continue
+                        raise
+                    except OSError as exc:
+                        last_exc = exc
+                        winerr = getattr(exc, "winerror", None)
+                        if attempt < max_retries and winerr in _TRANSIENT_WINERRORS:
+                            delay = min(0.5, 0.02 * (1.7 ** (attempt - 1))) + random.uniform(0, 0.015)
+                            _json_log.warning(
+                                "%s replace retry %d/%d after OSError (winerror=%s), sleeping %.3fs",
+                                path.name, attempt, max_retries, winerr, delay,
+                            )
+                            time.sleep(delay)
+                            continue
+                        raise
+                if tmp_path is not None and last_exc is not None:
+                    raise last_exc
+
+                _WRITTEN_HASHES[key] = digest
+                log_perf(f"JSON {path.name}", now_ms() - t0, f"bytes={len(payload)}")
+                return True
+            except Exception:
+                _json_log.exception("%s atomic write FAILED after %.1fms", path.name, now_ms() - t0)
+                raise
+            finally:
+                if tmp_path and os.path.exists(tmp_path):
+                    try:
+                        os.unlink(tmp_path)
+                    except OSError:
+                        _json_log.warning("Could not remove temporary file %s", tmp_path)
 
 
 class Database:
@@ -633,11 +784,15 @@ class Database:
 
     # ------------------------------------------------------------------ sync to data/*.json snapshot
     def sync_json(self, target_dir: str | Path | None = None) -> str:
-        """Atomically write ``data/*.json`` snapshots from SQLite so the indexed graph reloads cleanly."""
+        """Atomically write changed ``data/*.json`` snapshots from SQLite so the indexed graph reloads cleanly."""
+        t0 = now_ms()
         out = Path(target_dir) if target_dir else self.data_dir
         if not out:
             return self.get_meta("data_version") or ""
         out.mkdir(parents=True, exist_ok=True)
+        _json_log.info("JSON synchronization started -> %s", out.name)
+        written = 0
+        skipped = 0
         with self.tx() as conn:
             for etype, meta in config.ENTITY_FILES.items():
                 rows = conn.execute(
@@ -648,7 +803,11 @@ class Database:
                     rec = json.loads(r["data"])
                     rec.setdefault("id", r["id"])
                     records.append(rec)
-                _atomic_write_json(out / meta["file"], records)
+                if _atomic_write_json(out / meta["file"], records):
+                    written += 1
+                    _json_log.info("%s synchronized | records=%d", meta["file"], len(records))
+                else:
+                    skipped += 1
 
             edges = []
             for idx, r in enumerate(conn.execute("SELECT src, relation, dst, props FROM edges ORDER BY src, relation, dst").fetchall(), start=1):
@@ -661,15 +820,24 @@ class Database:
                 }
                 e.update(props)
                 edges.append(e)
-            _atomic_write_json(out / config.EDGE_FILE, edges)
+            if _atomic_write_json(out / config.EDGE_FILE, edges):
+                written += 1
+                _json_log.info("%s synchronized | records=%d", config.EDGE_FILE, len(edges))
+            else:
+                skipped += 1
 
             attrs: dict[str, dict] = {}
             for r in conn.execute("SELECT entity_type, name, meta FROM attribute_defs ORDER BY entity_type, name").fetchall():
                 attrs.setdefault(r["entity_type"].lower(), {})[r["name"]] = json.loads(r["meta"])
             if attrs:
-                _atomic_write_json(out / "attributes.json", attrs)
+                if _atomic_write_json(out / "attributes.json", attrs):
+                    written += 1
+                else:
+                    skipped += 1
 
-        return self._recompute_version()
+        ver = self._recompute_version()
+        log_perf("JSON sync_json", now_ms() - t0, f"written={written} skipped={skipped}")
+        return ver
 
     # ------------------------------------------------------------------ backup
     def backup(self, backup_dir: str | Path) -> dict:

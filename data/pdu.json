@@ -42,7 +42,7 @@
   {
     "id": "PDU0006",
     "pdu_name": "PDU14-ZG",
-    "source_sheet": "RAC-26D",
+    "source_sheet": "RACK-68",
     "used_sockets": 0,
     "total_sockets": null,
     "remaining_sockets": null
@@ -50,7 +50,7 @@
   {
     "id": "PDU0007",
     "pdu_name": "PDU13-ZG",
-    "source_sheet": "RAC-26D",
+    "source_sheet": "RACK-68",
     "used_sockets": 0,
     "total_sockets": null,
     "remaining_sockets": null
@@ -160,6 +160,14 @@
     "remaining_sockets": null
   },
   {
+    "id": "PDU0021",
+    "pdu_name": "PDU-113/PDU-114",
+    "source_sheet": "RAC-40",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
     "id": "PDU0022",
     "pdu_name": "PDU107/PDU108",
     "source_sheet": "RAC-37",
@@ -187,6 +195,174 @@
     "id": "PDU0025",
     "pdu_name": "PDU-111/PDU-112",
     "source_sheet": "RAC-39",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0026",
+    "pdu_name": "PDU117/PDU118",
+    "source_sheet": "RAC-41",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0027",
+    "pdu_name": "PDU-119/PDU120",
+    "source_sheet": "RAC-42",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0028",
+    "pdu_name": "PDU121/PDU122",
+    "source_sheet": "RAC-43",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0029",
+    "pdu_name": "PDU19-ZG",
+    "source_sheet": "RAC-10",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0030",
+    "pdu_name": "PDU20-ZG",
+    "source_sheet": "RAC-10",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0031",
+    "pdu_name": "PDU17-ZG",
+    "source_sheet": "RAC-21",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0032",
+    "pdu_name": "PDU18-ZG",
+    "source_sheet": "RAC-21",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0033",
+    "pdu_name": "PDU23-ZG",
+    "source_sheet": "RAC-26",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0034",
+    "pdu_name": "PDU22-ZG",
+    "source_sheet": "RAC-26",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0035",
+    "pdu_name": "PDU21-ZG",
+    "source_sheet": "RAC-26",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0036",
+    "pdu_name": "PDU5-ZG",
+    "source_sheet": "RAC-64",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0037",
+    "pdu_name": "PDU6-ZG",
+    "source_sheet": "RAC-64",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0038",
+    "pdu_name": "PDU7-ZG",
+    "source_sheet": "RAC-65",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0039",
+    "pdu_name": "PDU8-ZG",
+    "source_sheet": "RAC-65",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0040",
+    "pdu_name": "PDU9-ZG",
+    "source_sheet": "RAC-66",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0041",
+    "pdu_name": "PDU10-ZG",
+    "source_sheet": "RAC-66",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0042",
+    "pdu_name": "PDU11-ZG",
+    "source_sheet": "RAC-67",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0043",
+    "pdu_name": "PDU12-ZG",
+    "source_sheet": "RAC-67",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0044",
+    "pdu_name": "PDU15-ZG",
+    "source_sheet": "RAC-69",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0045",
+    "pdu_name": "PDU16-ZG",
+    "source_sheet": "RAC-69",
+    "used_sockets": 0,
+    "total_sockets": null,
+    "remaining_sockets": null
+  },
+  {
+    "id": "PDU0046",
+    "pdu_name": "PDU-90(Y3)/PDU-91(Y1)",
+    "source_sheet": "RAC-29",
     "used_sockets": 0,
     "total_sockets": null,
     "remaining_sockets": null

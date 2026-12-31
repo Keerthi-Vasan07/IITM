@@ -10,18 +10,23 @@ import json
 import mimetypes
 import os
 import re
+import time
+import uuid
 from pathlib import Path
 
-from flask import Flask, Response, jsonify, request, send_file, send_from_directory, stream_with_context
+from flask import Flask, Response, g, jsonify, request, send_file, send_from_directory, stream_with_context
+from werkzeug.exceptions import HTTPException
 
 from . import access as access_mod
 from . import bfs_search, config, db_ops, editing, explorer, guided, overview as overview_mod, schema as schema_mod, twin, zones as zones_mod
 from . import export3d, metadata as metadata_mod, racs as racs_mod, reports, sheets as sheets_mod
 from .audit import AuditLog
+from .auth import CSRF_HEADER, SESSION_COOKIE, AuthService, cookie_secure_flag
 from .db import DEFAULT_DB_NAME, Database
 from .events import EventBus
 from .idregistry import Registry
 from .importer import import_excel_to_db
+from .logging_config import get_logger, log_perf, now_ms, request_id_var, setup_logging
 from .sync import SyncWatcher
 from .dataset import DatasetError
 from .engine import execute, validate
@@ -77,6 +82,8 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
     db = Database(db_file, data_dir=data_path)
     if not db.is_populated() and data_path.exists():
         db.bootstrap_from_json(data_path)
+    auth = AuthService(db)
+    auth.provision_admin_from_env()
     wb_path = Path(workbook_path or os.environ.get("IITM_WORKBOOK") or ROOT / "dataset_v1.xlsx")
     bus, audit = EventBus(), AuditLog(storage_path)
     workbook = WorkbookService(wb_path, data_path, storage_path, store, bus=bus, audit=audit)
@@ -89,7 +96,7 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
     static = Path(static_dir or ROOT / "frontend" / "dist").resolve()
     assets_dir = static / "assets"
     app.extensions.update(store=store, storage=storage, layout=layout, workbook=workbook, bus=bus, audit=audit,
-                          watcher=watcher, overrides=overrides, db=db)
+                          watcher=watcher, overrides=overrides, db=db, auth=auth)
     if watch and workbook.available:
         watcher.start()
     elif workbook.available:
@@ -101,47 +108,256 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
     def ds():
         return store.get()
 
+    def _stamp_rac_zones_in_db(sync_workbook=False):
+        """Stamp authoritative 3D zone, zone_id, and placed attributes onto all RAC entities in SQLite + JSON + store.
+
+        When sync_workbook=True, updates the Excel workbook's ZONE column FIRST (since WorkbookService.apply
+        regenerates data/*.json from Excel), then stamps the authoritative 3D zone attributes into SQLite,
+        data/rac.json, and the in-memory store so JSON is never left without ZONE.
+        """
+        racks_db = db.get_rack_layouts()
+        zones_by_id = {z["id"]: z for z in db.list_zones()}
+        zone_by_sheet = {}
+        # Build sheet -> authoritative zone name map first
+        with db.tx() as conn:
+            rows = conn.execute("SELECT id, data FROM entities WHERE entity_type='RAC'").fetchall()
+            for r in rows:
+                rid = r["id"]
+                rec = json.loads(r["data"])
+                rl = racks_db.get(rid) or {}
+                zid = rl.get("zone_id")
+                if not zid:
+                    for z_rec in zones_by_id.values():
+                        if rid in (z_rec.get("rac_ids") or []):
+                            zid = z_rec["id"]
+                            break
+                z = zones_by_id.get(zid) if zid else None
+                sh = rec.get("source_sheet") or rec.get("rac_name")
+                if sh:
+                    zone_by_sheet[sh] = z["name"] if z else None
+
+        # Step 1: update Excel workbook first if requested (this regenerates JSON from Excel).
+        wb_updated = False
+        if sync_workbook and workbook.available and zone_by_sheet:
+            wb_updated = racs_mod.sync_rac_zones_to_workbook(workbook, zone_by_sheet)
+            if wb_updated and data_path.exists():
+                db.bootstrap_from_json(data_path, force=True)
+
+        # Step 2: stamp authoritative 3D zone, zone_id, and placed onto SQLite RAC entities.
+        changed_db = False
+        with db.tx() as conn:
+            rows = conn.execute("SELECT id, data FROM entities WHERE entity_type='RAC'").fetchall()
+            for r in rows:
+                rid = r["id"]
+                rec = json.loads(r["data"])
+                rl = racks_db.get(rid) or {}
+                zid = rl.get("zone_id")
+                if not zid:
+                    for z_rec in zones_by_id.values():
+                        if rid in (z_rec.get("rac_ids") or []):
+                            zid = z_rec["id"]
+                            break
+                z = zones_by_id.get(zid) if zid else None
+                z_name = z["name"] if z else None
+                z_id_val = z["id"] if z else None
+                placed = bool(rl.get("placed", False))
+                if rec.get("zone") != z_name or rec.get("zone_id") != z_id_val or rec.get("placed") != placed:
+                    rec["zone"] = z_name
+                    rec["zone_id"] = z_id_val
+                    rec["placed"] = placed
+                    conn.execute("UPDATE entities SET data=? WHERE id=?", (json.dumps(rec, ensure_ascii=False), rid))
+                    changed_db = True
+
+        # Step 3: write authoritative data/rac.json snapshot only when something actually changed.
+        if changed_db or wb_updated:
+            if data_path.exists():
+                db.sync_json(data_path)
+            store.reload()
+        elif data_path.exists():
+            # Guard against external/workbook regeneration overwriting rac.json without zone keys.
+            try:
+                rac_path = data_path / "rac.json"
+                if rac_path.exists():
+                    sample = json.loads(rac_path.read_text(encoding="utf-8"))
+                    if sample and ("zone" not in sample[0] or "zone_id" not in sample[0] or "placed" not in sample[0]):
+                        db.sync_json(data_path)
+                        store.reload()
+            except Exception:
+                get_logger("APP").exception("Failed checking rac.json zone keys")
+        return zone_by_sheet
+
     def _sync_db():
-        """Keep SQLite synchronized after any WorkbookService mutation."""
+        """Keep SQLite synchronized after any WorkbookService mutation, preserving authoritative 3D RAC zones."""
         if data_path.exists():
             db.bootstrap_from_json(data_path, force=True)
+            _stamp_rac_zones_in_db(sync_workbook=False)
 
-    # ---- editing authorisation: independent SQLite DB is always editable (unless IITM_READ_ONLY=1 or IITM_EDIT_TOKEN)
+    # Stamp authoritative ZONE attributes on startup so rac.json & Advanced Query start in sync.
+    try:
+        if data_path.exists():
+            _stamp_rac_zones_in_db(sync_workbook=False)
+    except Exception:
+        pass
+
+    # ---- editing authorisation: derived from authenticated user's role (ADMIN / EDITOR can edit, VIEWER read-only)
     def edit_state():
         read_only = os.environ.get("IITM_READ_ONLY") == "1"
-        token = os.environ.get("IITM_EDIT_TOKEN", "")
-        supplied = request.headers.get("X-Edit-Token", "")
-        ok = (not read_only) and (not token or (supplied and hmac.compare_digest(token.encode(), supplied.encode())))
-        return dict(enabled=not read_only, requires_token=bool(token), authorised=bool(ok),
-                    read_only=read_only, workbook=workbook.available, db_engine="sqlite", db_path=str(db.path))
+        user = getattr(g, "user", None)
+        can_role = bool(user and user.get("role") in ("ADMIN", "EDITOR"))
+        ok = (not read_only) and can_role
+        return dict(enabled=not read_only, requires_token=False, authorised=bool(ok),
+                    read_only=read_only or (user is not None and not can_role),
+                    role=user.get("role") if user else None,
+                    workbook=workbook.available, db_engine="sqlite", db_path=str(db.path))
 
     def require_edit():
+        user = getattr(g, "user", None)
+        if not user:
+            raise EditError("UNAUTHORIZED", "Authentication required.", 401)
+        if user.get("role") not in ("ADMIN", "EDITOR"):
+            raise EditError("FORBIDDEN", "Your account has read-only (VIEWER) permissions.", 403)
         st = edit_state()
         if not st["authorised"]:
-            raise EditError("EDIT_FORBIDDEN", "Editing is disabled or needs the edit token (Settings).", 403)
+            raise EditError("EDIT_FORBIDDEN", "Editing is disabled on this server.", 403)
+
+    def require_admin():
+        user = getattr(g, "user", None)
+        if not user:
+            raise EditError("UNAUTHORIZED", "Authentication required.", 401)
+        if user.get("role") != "ADMIN":
+            raise EditError("FORBIDDEN", "Administrator permissions are required.", 403)
 
     def err(code, message, status=400, **extra):
         return jsonify(dict(status="error", code=code, message=message, **extra)), status
+
+    setup_logging()
+    _app_log = get_logger("APP")
+    _api_log = get_logger("API")
+    _twin_log = get_logger("TWIN")
+    _wb_log = get_logger("WORKBOOK")
+    _query_log = get_logger("QUERY")
+
+    _PUBLIC_API = {"/api/auth/login", "/api/auth/me", "/api/health"}
+    _VIEWER_POST_OK = {
+        "/api/query/validate", "/api/query/execute", "/api/guided/run",
+        "/api/export", "/api/reports/query", "/api/reports/entity",
+        "/api/auth/logout",
+    }
+    _auth_log = get_logger("AUTH")
+
+    @app.before_request
+    def _req_start():
+        rid = request.headers.get("X-Request-ID") or f"req-{uuid.uuid4().hex[:8]}"
+        g.request_id = rid
+        g.req_t0 = now_ms()
+        g._rid_token = request_id_var.set(rid)
+        g.user = None
+        g.csrf_token = None
+        if not request.path.startswith("/api/"):
+            return None
+        if request.path != "/api/events":
+            _api_log.info("%s %s started | ip=%s", request.method, request.path, request.remote_addr or "-")
+
+        # Resolve session user (if cookie present).
+        raw_tok = request.cookies.get(SESSION_COOKIE)
+        user, csrf_tok = auth.get_session_user(raw_tok)
+        g.user = user
+        g.csrf_token = csrf_tok
+
+        if request.path in _PUBLIC_API or request.method == "OPTIONS":
+            return None
+
+        # Require authentication on every protected API endpoint.
+        if not user:
+            _auth_log.warning("Unauthorized API access | %s %s | ip=%s", request.method, request.path, request.remote_addr or "-")
+            return jsonify(dict(success=False, status="error", code="UNAUTHORIZED",
+                                message="Authentication required.", error="Authentication required.",
+                                request_id=rid)), 401
+
+        # CSRF check on all state-changing requests authenticated via session cookie.
+        if request.method in ("POST", "PUT", "PATCH", "DELETE"):
+            supplied_csrf = request.headers.get(CSRF_HEADER) or ""
+            if not auth.verify_csrf(csrf_tok, supplied_csrf):
+                _auth_log.warning("CSRF validation failed | user=%s | %s %s", user["username"], request.method, request.path)
+                return jsonify(dict(success=False, status="error", code="CSRF_FAILED",
+                                    message="Invalid or missing CSRF token.", error="Invalid or missing CSRF token.",
+                                    request_id=rid)), 403
+
+        # Admin-only endpoints.
+        if request.path.startswith("/api/admin/"):
+            if user["role"] != "ADMIN":
+                _auth_log.warning("Forbidden admin access | user=%s | role=%s | %s %s",
+                                  user["username"], user["role"], request.method, request.path)
+                return jsonify(dict(success=False, status="error", code="FORBIDDEN",
+                                    message="Administrator permissions required.", error="Administrator permissions required.",
+                                    request_id=rid)), 403
+            return None
+
+        # Enforce read-only VIEWER role across mutating endpoints.
+        if request.method in ("POST", "PUT", "PATCH", "DELETE") and request.path not in _VIEWER_POST_OK:
+            if user["role"] not in ("ADMIN", "EDITOR"):
+                _auth_log.warning("Forbidden write attempt | user=%s | role=%s | %s %s",
+                                  user["username"], user["role"], request.method, request.path)
+                return jsonify(dict(success=False, status="error", code="FORBIDDEN",
+                                    message="Your account has read-only (VIEWER) permissions.",
+                                    error="Your account has read-only (VIEWER) permissions.",
+                                    request_id=rid)), 403
+        return None
 
     @app.after_request
     def headers(resp):
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["Referrer-Policy"] = "no-referrer"
+        rid = getattr(g, "request_id", None)
+        if rid:
+            resp.headers["X-Request-ID"] = rid
         if request.path.startswith("/api/"):
             resp.headers["Cache-Control"] = "no-store"
+            if request.path != "/api/events":
+                dur = now_ms() - getattr(g, "req_t0", now_ms())
+                lvl = _api_log.warning if resp.status_code >= 400 else _api_log.info
+                lvl("%s %s completed | status=%d | duration=%.1fms", request.method, request.path, resp.status_code, dur)
+                if resp.status_code < 500:
+                    log_perf(f"{request.method} {request.path}", dur)
+        tok = getattr(g, "_rid_token", None)
+        if tok is not None:
+            try:
+                request_id_var.reset(tok)
+            except ValueError:
+                pass
         return resp
 
     @app.errorhandler(SpecError)
     def on_spec_error(e):
-        return jsonify(dict(status="invalid", issues=e.issues)), 400
+        return jsonify(dict(success=False, status="invalid", error="Invalid request", issues=e.issues,
+                            request_id=getattr(g, "request_id", "-"))), 400
 
     @app.errorhandler(EditError)
     def on_edit_error(e):
-        return jsonify(dict(status="error", code=e.code, message=str(e), issues=e.issues, **e.extra)), e.status
+        return jsonify(dict(success=False, status="error", code=e.code, message=str(e), error=str(e),
+                            issues=e.issues, request_id=getattr(g, "request_id", "-"), **e.extra)), e.status
 
     @app.errorhandler(DatasetError)
     def on_dataset_error(e):
-        return err("DATASET_ERROR", str(e), 500)
+        _app_log.exception("Dataset error on %s %s", request.method, request.path)
+        return jsonify(dict(success=False, status="error", code="DATASET_ERROR", message=str(e),
+                            error="Dataset error", request_id=getattr(g, "request_id", "-"))), 500
+
+    @app.errorhandler(HTTPException)
+    def on_http_error(e):
+        if request.path.startswith("/api/"):
+            return jsonify(dict(success=False, status="error", code=e.name.upper().replace(" ", "_"),
+                                message=e.description, error=e.description,
+                                request_id=getattr(g, "request_id", "-"))), e.code
+        return e
+
+    @app.errorhandler(Exception)
+    def on_unexpected_error(e):
+        rid = getattr(g, "request_id", "-")
+        _api_log.exception("Unhandled exception on %s %s", request.method, request.path)
+        return jsonify(dict(success=False, status="error", code="INTERNAL_ERROR",
+                            error="Internal server error", message="Internal server error",
+                            request_id=rid)), 500
 
     @app.errorhandler(413)
     def too_big(_):
@@ -159,11 +375,131 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
             raise SpecError([dict(code="INVALID_JSON", path="", message="Body must be a JSON object.")])
         return data
 
+    # ------------------------------------------------------------------ auth & admin user management
+    @app.get("/api/auth/me")
+    def auth_me():
+        if not g.user:
+            return jsonify(authenticated=False, user=None, csrf_token=None, needs_setup=not auth.has_admin())
+        return jsonify(authenticated=True, user=g.user, csrf_token=g.csrf_token, needs_setup=False)
+
+    @app.post("/api/auth/login")
+    def auth_login():
+        data = body()
+        username = str(data.get("username") or "")
+        password = str(data.get("password") or "")
+        user, err_msg, code = auth.authenticate(username, password, request.remote_addr or "-")
+        if not user:
+            return jsonify(dict(success=False, status="error", code="LOGIN_FAILED",
+                                message=err_msg, error=err_msg, request_id=getattr(g, "request_id", "-"))), code
+        raw_tok, csrf_tok, expires = auth.create_session(user["id"])
+        resp = jsonify(authenticated=True, user=user, csrf_token=csrf_tok)
+        resp.set_cookie(
+            SESSION_COOKIE,
+            raw_tok,
+            httponly=True,
+            samesite="Lax",
+            secure=cookie_secure_flag(request.is_secure),
+            expires=expires,
+            path="/",
+        )
+        return resp
+
+    @app.post("/api/auth/logout")
+    def auth_logout():
+        raw_tok = request.cookies.get(SESSION_COOKIE)
+        user = getattr(g, "user", None)
+        auth.destroy_session(raw_tok)
+        if user:
+            _auth_log.info("Logout | user_id=%s | username=%s", user["id"], user["username"])
+        resp = jsonify(authenticated=False, status="logged_out")
+        resp.delete_cookie(SESSION_COOKIE, path="/")
+        return resp
+
+    @app.get("/api/admin/users")
+    def admin_users_list():
+        require_admin()
+        return jsonify(users=auth.list_users())
+
+    @app.post("/api/admin/users")
+    def admin_users_create():
+        require_admin()
+        data = body()
+        username = str(data.get("username") or "")
+        password = str(data.get("password") or "")
+        confirm = data.get("confirm_password")
+        role = str(data.get("role") or "VIEWER").strip().upper()
+        if confirm is not None and str(confirm) != password:
+            return err("PASSWORD_MISMATCH", "Passwords do not match.", 422)
+        if role not in ("VIEWER", "EDITOR"):
+            return err("INVALID_ROLE", "New user permission must be VIEWER or EDITOR.", 422)
+        try:
+            user = auth.create_user(username, password, role=role, actor=g.user["username"])
+        except ValueError as exc:
+            msg = str(exc)
+            return err("DUPLICATE_USER" if "already exists" in msg.lower() else "INVALID_USER", msg,
+                       409 if "already exists" in msg.lower() else 422)
+        audit.add("admin", "user.create", f"Created {role} user '{user['username']}'",
+                  dict(type="USER", id=user["id"], display=user["username"]))
+        return jsonify(status="created", user=user), 201
+
+    @app.put("/api/admin/users/<user_id>")
+    def admin_users_update(user_id):
+        require_admin()
+        data = body()
+        role = data.get("role")
+        is_active = data.get("is_active")
+        target = auth.get_user(user_id)
+        if not target:
+            return err("NOT_FOUND", f"User '{user_id}' not found.", 404)
+        # Prevent promoting non-admin to ADMIN via API or changing admin role improperly.
+        if role is not None and str(role).strip().upper() == "ADMIN" and target["role"] != "ADMIN":
+            return err("INVALID_ROLE", "Cannot assign ADMIN permission through user management.", 422)
+        try:
+            updated = auth.update_user(user_id, role=role, is_active=is_active, actor=g.user["username"])
+        except ValueError as exc:
+            return err("INVALID_USER_UPDATE", str(exc), 422)
+        audit.add("admin", "user.update", f"Updated user '{updated['username']}' (role={updated['role']}, active={updated['is_active']})",
+                  dict(type="USER", id=user_id, display=updated["username"]))
+        return jsonify(status="updated", user=updated)
+
+    @app.post("/api/admin/users/<user_id>/reset-password")
+    def admin_users_reset_password(user_id):
+        require_admin()
+        data = body()
+        password = str(data.get("password") or "")
+        confirm = data.get("confirm_password")
+        if confirm is not None and str(confirm) != password:
+            return err("PASSWORD_MISMATCH", "Passwords do not match.", 422)
+        try:
+            updated = auth.reset_password(user_id, password, actor=g.user["username"])
+        except KeyError as exc:
+            return err("NOT_FOUND", str(exc), 404)
+        except ValueError as exc:
+            return err("INVALID_PASSWORD", str(exc), 422)
+        audit.add("admin", "user.reset_password", f"Reset password for user '{updated['username']}'",
+                  dict(type="USER", id=user_id, display=updated["username"]))
+        return jsonify(status="updated", user=updated)
+
+    @app.delete("/api/admin/users/<user_id>")
+    def admin_users_delete(user_id):
+        require_admin()
+        try:
+            removed = auth.delete_user(user_id, actor=g.user["username"])
+        except KeyError as exc:
+            return err("NOT_FOUND", str(exc), 404)
+        except ValueError as exc:
+            return err("INVALID_USER_DELETE", str(exc), 422)
+        audit.add("admin", "user.delete", f"Deleted user '{removed['username']}'",
+                  dict(type="USER", id=user_id, display=removed["username"]))
+        return jsonify(status="deleted", id=user_id)
+
     # ------------------------------------------------------------------ meta
     @app.get("/api/health")
     def health():
+        if not getattr(g, "user", None):
+            return jsonify(status="ok", authenticated=False, auth_required=True, needs_setup=not auth.has_admin())
         d = ds()
-        return jsonify(status="ok", data_version=d.version, contacts_visible=True, editing=edit_state(),
+        return jsonify(status="ok", authenticated=True, data_version=d.version, contacts_visible=True, editing=edit_state(),
                        graph_loads=store.loads, counts={t: len(i) for t, i in d.ids_by_type.items()},
                        missing_files=d.missing_files)
 
@@ -368,6 +704,21 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
             rc["zone_color"] = z.get("fill_color") if z else None
             enriched_racks.append(rc)
         out["racks"] = enriched_racks
+        out["unplaced"] = [
+            dict(
+                id=r["id"],
+                name=r["name"],
+                total_u=r["total_u"],
+                machine_count=len(r.get("machine_ids") or []),
+                used_u=r.get("used_u", 0),
+                zone_id=r.get("zone_id"),
+                zone_name=r.get("zone_name"),
+                zone_color=r.get("zone_color"),
+                provisional_zone=bool(r.get("zone_id")),
+            )
+            for r in enriched_racks
+            if not r["layout"].get("placed")
+        ]
         out["zones"] = zp["zones"]
         out["walls"] = zp["walls"]
         out["default_tile_ft"] = zp["default_tile_ft"]
@@ -429,12 +780,20 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
             zone_updates[rid] = z_info
             if z_info["ambiguous_zones"]:
                 warnings.append(f"RAC {d.display(rid)} overlaps multiple zones ({', '.join(z_info['ambiguous_zones'])}); left unassigned.")
+                _twin_log.warning("RAC %s overlaps multiple zones (%s); left unassigned", d.display(rid), ", ".join(z_info["ambiguous_zones"]))
+            elif placed:
+                _twin_log.info("RAC %s placed at x=%.2f, z=%.2f, rot=%d° | zone=%s (prev=%s)",
+                               d.display(rid), px, pz, prot, z_info["zone_name"] or "Unassigned", z_info["prev_zone_id"] or "none")
+            else:
+                _twin_log.info("RAC %s removed from 3D floor -> Unplaced RACs (prev_zone=%s)",
+                               d.display(rid), z_info["prev_zone_id"] or "none")
             zone_note = (f" → zone '{z_info['zone_name']}'" if z_info["zone_name"]
                          else " → unassigned (outside zones)" if placed and z_info["prev_zone_id"] else "")
             audit.add("digital-twin", "layout.place" if placed else "layout.unplace",
                       f"RAC {d.display(rid)} " + (f"placed at x={px:.2f}, z={pz:.2f}, rotation {prot}°{zone_note}"
                                                   if placed else "removed from the floor"),
                       dict(type="RAC", id=rid, display=d.display(rid)))
+        _stamp_rac_zones_in_db(sync_workbook=True)
         bus.publish("layout_changed", racks=list(saved_racks), zone_updates={
             rid: dict(zone_id=u["zone_id"], zone_name=u["zone_name"], zone_color=u["zone_color"])
             for rid, u in zone_updates.items()
@@ -656,11 +1015,66 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
     def wb_save():
         require_edit()
         data = body()
+        # Capture previous ZONE cell value per RAC worksheet to detect manual ZONE edits.
+        prev_zones_by_sheet = {}
+        if workbook.available and isinstance(data.get("sheets"), list):
+            try:
+                wb_ro, _, _ = sheets_mod._workbooks(workbook)
+                for sh in data["sheets"]:
+                    sn = str(sh.get("name") or "")
+                    if sn in wb_ro.sheetnames and not sn.startswith("_"):
+                        prev_zones_by_sheet[sn] = racs_mod.get_sheet_zone_value(wb_ro[sn])
+            except Exception:
+                pass
         res = sheets_mod.save_changes(workbook, data)
+        unplaced_racs = []
         if res.get("changed"):
+            # Detect any RAC worksheet whose ZONE value was modified by the user.
+            zone_edited_sheets = []
+            try:
+                wb_after, _, _ = sheets_mod._workbooks(workbook)
+                for sn, prev_val in prev_zones_by_sheet.items():
+                    if sn in wb_after.sheetnames:
+                        new_val = racs_mod.get_sheet_zone_value(wb_after[sn])
+                        if (new_val or "").strip().casefold() != (prev_val or "").strip().casefold():
+                            zone_edited_sheets.append(sn)
+            except Exception:
+                pass
             _sync_db()
+            if zone_edited_sheets:
+                zone_updates = {}
+                r_tbl = rac_table()
+                for sn in zone_edited_sheets:
+                    rid = next((k for k, v in r_tbl.items() if v.get("sheet") == sn and v.get("status") == "active"), None)
+                    if not rid:
+                        continue
+                    # Unplace RAC from 3D Digital Twin and clear its zone association.
+                    # Final zone assignment is confirmed only by physical placement in 3D.
+                    layout.save({rid: dict(x=0, z=0, rotation=0, placed=False)}, set(ds().ids_by_type["RAC"]), auto_snap=False)
+                    db.save_rack_layout(rid, 0, 0, 0, False)
+                    db.set_rack_zone(rid, None)
+                    for z_rec in db.list_zones():
+                        cur_ids = list(z_rec.get("rac_ids") or [])
+                        if rid in cur_ids:
+                            z_rec["rac_ids"] = [x for x in cur_ids if x != rid]
+                            db.save_zone(z_rec["id"], z_rec["name"], z_rec)
+                    zone_updates[rid] = dict(zone_id=None, zone_name=None, zone_color=None)
+                    unplaced_racs.append(dict(rac_id=rid, sheet=sn))
+                    audit.add("browser-editor", "rac.zone_unplace",
+                              f"ZONE edited in worksheet '{sn}': moved to Unplaced RACs for 3D placement",
+                              dict(type="RAC", id=rid, display=sn))
+                if unplaced_racs:
+                    _stamp_rac_zones_in_db(sync_workbook=True)
+                    bus.publish("layout_changed", racks=[u["rac_id"] for u in unplaced_racs], zone_updates=zone_updates)
         res["status"] = res.get("status") or "saved"
         res["warnings"] = res.get("warnings", [])
+        if unplaced_racs:
+            res["unplaced_racs"] = unplaced_racs
+            res["warnings"].append(
+                f"{len(unplaced_racs)} RAC(s) moved to Unplaced RACs in the 3D Digital Twin: "
+                + ", ".join(u["sheet"] for u in unplaced_racs)
+                + ". Place each RAC inside the desired zone in 3D to confirm its zone assignment."
+            )
         return jsonify(res)
 
     @app.post("/api/workbook/sheets")
@@ -677,16 +1091,27 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
                                   expected_revision=data.get("base_revision"))
         _sync_db()
         rid = res.get("rac_id")
+        if rid:
+            # Always register a newly created RAC as explicitly unplaced in 3D regardless of provisional zone.
+            known_racks = set(ds().ids_by_type["RAC"])
+            if rid in known_racks:
+                layout.save({rid: dict(x=0, z=0, rotation=0, placed=False)}, known_racks, auto_snap=False)
+            db.save_rack_layout(rid, 0, 0, 0, False, zone_id=zone_id if zone_rec else None)
         if rid and zone_id and zone_rec:
             db.set_rack_zone(rid, zone_id)
             cur_zone = db.get_zone(zone_id) or zone_rec
             rac_ids = list(dict.fromkeys([*(cur_zone.get("rac_ids") or []), rid]))
             cur_zone["rac_ids"] = rac_ids
             db.save_zone(zone_id, cur_zone["name"], cur_zone)
+            _stamp_rac_zones_in_db(sync_workbook=True)
             bus.publish("layout_changed", zone_id=zone_id, rac_id=rid)
             res["zone_id"] = zone_id
             res["zone_name"] = cur_zone["name"]
             res["zone_color"] = cur_zone.get("fill_color")
+        elif rid:
+            _stamp_rac_zones_in_db(sync_workbook=False)
+            bus.publish("layout_changed", rac_id=rid)
+        res["placed"] = False
         return jsonify(res), 201
 
     def rac_for_sheet(name):
@@ -1071,6 +1496,7 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
         saved = db.save_zone(zid, z["name"], z)
         _sync_all_placed_rac_zones()
         saved = db.get_zone(zid) or saved
+        _stamp_rac_zones_in_db(sync_workbook=True)
         audit.add("digital-twin", "zone.create", f"Created floor zone '{saved['name']}' ({saved['metrics']['area_sqft']:g} sq ft, {saved['metrics']['total_tiles']} tiles)",
                   dict(type="ZONE", id=zid, display=saved["name"]))
         bus.publish("layout_changed", zone_id=zid)
@@ -1114,6 +1540,8 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
         if "points" in data or "width_ft" in data or "length_ft" in data:
             _sync_all_placed_rac_zones()
             saved = db.get_zone(zid) or saved
+        if "name" in data or "points" in data or "width_ft" in data or "length_ft" in data:
+            _stamp_rac_zones_in_db(sync_workbook=True)
         audit.add("digital-twin", "zone.update", f"Updated floor zone '{saved['name']}'", dict(type="ZONE", id=zid, display=saved["name"]))
         bus.publish("layout_changed", zone_id=zid)
         return jsonify(status="updated", zone=saved, **zones_mod.build_zones_payload(db))
@@ -1132,6 +1560,7 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
                 affected.add(rid)
         affected_list = sorted(affected)
         reassigned_name = None
+        zone_updates = {}
         if reassign_to:
             if reassign_to == zid:
                 return err("INVALID_ZONE", "Cannot reassign RACs to the zone being deleted.", 422)
@@ -1140,15 +1569,27 @@ def create_app(data_dir=None, storage_dir=None, static_dir=None, workbook_path=N
                 return err("INVALID_ZONE", f"Target zone '{reassign_to}' does not exist.", 422)
             for rid in affected_list:
                 db.set_rack_zone(rid, reassign_to)
+                zone_updates[rid] = dict(zone_id=reassign_to, zone_name=target["name"], zone_color=target.get("fill_color"))
             target["rac_ids"] = list(dict.fromkeys([*(target.get("rac_ids") or []), *affected_list]))
             db.save_zone(reassign_to, target["name"], target)
             reassigned_name = target["name"]
+        else:
+            # No reassignment target: unplace all affected RACs and move them to Unplaced RACs.
+            # Never delete RAC records, worksheets, machines, or electrical relationships.
+            known_racks = set(ds().ids_by_type["RAC"])
+            for rid in affected_list:
+                if rid in known_racks:
+                    layout.save({rid: dict(x=0, z=0, rotation=0, placed=False)}, known_racks, auto_snap=False)
+                db.save_rack_layout(rid, 0, 0, 0, False)
+                db.set_rack_zone(rid, None)
+                zone_updates[rid] = dict(zone_id=None, zone_name=None, zone_color=None)
         db.delete_zone(zid)
-        detail = f"reassigned {len(affected_list)} RAC(s) to '{reassigned_name}'" if reassigned_name else f"detached {len(affected_list)} RAC(s); infrastructure preserved"
+        _stamp_rac_zones_in_db(sync_workbook=True)
+        detail = f"reassigned {len(affected_list)} RAC(s) to '{reassigned_name}'" if reassigned_name else f"unplaced and detached {len(affected_list)} RAC(s); infrastructure preserved"
         audit.add("digital-twin", "zone.delete", f"Deleted floor zone '{cur['name']}' ({detail})",
                   dict(type="ZONE", id=zid, display=cur["name"]))
-        bus.publish("layout_changed", zone_id=zid, reassigned_to=reassign_to)
-        return jsonify(status="deleted", id=zid, affected_racs=affected_list, reassigned_to=reassign_to, **zones_mod.build_zones_payload(db))
+        bus.publish("layout_changed", zone_id=zid, reassigned_to=reassign_to, zone_updates=zone_updates)
+        return jsonify(status="deleted", id=zid, affected_racs=affected_list, unplaced_racs=[] if reassign_to else affected_list, reassigned_to=reassign_to, **zones_mod.build_zones_payload(db))
 
     @app.post("/api/twin/zones/<zid>/assign-rac")
     def zone_assign_rac(zid):

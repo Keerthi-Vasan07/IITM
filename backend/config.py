@@ -101,6 +101,9 @@ FIELD_META = {
     "asset_status": {"label": "Asset status"},
     "date": {"label": "Date"},
     "rac_name": {"label": "RAC name"},
+    "zone": {"label": "ZONE", "note": "Authoritative 3D Digital Twin zone name containing this RAC."},
+    "zone_id": {"label": "Zone ID", "note": "Permanent ID of the 3D Digital Twin zone containing this RAC."},
+    "placed": {"label": "Placed in 3D", "type": "boolean", "note": "Whether the RAC currently has a physical 3D floor placement."},
     "total_u": {"label": "Rack total U", "unit": "U", "type": "number"},
     "used_u": {"label": "Rack used U (stored)", "unit": "U", "type": "number"},
     "remaining_u": {"label": "Rack remaining U (stored)", "unit": "U", "type": "number"},
@@ -128,7 +131,6 @@ KNOWN_UNRECORDED = [
     dict(entity="PDU", field="total_sockets", workbook_column="PDU total sockets",
          present_in_json_but_null=True),
     dict(entity="BATTERY_BANK", field="id", workbook_column="Battery bank ID"),
-    dict(entity="MACHINE", field="zone", workbook_column="(no zone column exists)"),
 ]
 
 # Machine record completeness (used by the computed field `missing_fields`).

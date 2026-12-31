@@ -271,9 +271,10 @@ function clippedGridSegments(pts: [number, number][], tileW_m: number, tileL_m: 
   return verts;
 }
 
-function ZoneFloor({ zone }: { zone: any }) {
+function ZoneFloor({ zone, onPlace }: { zone: any; onPlace?: () => void }) {
   const selected = useTwin((s: any) => s.selectedZoneId === zone.id);
   const drawing = useTwin((s: any) => s.drawing);
+  const carry = useTwin((s: any) => s.carry);
   const pts: [number, number][] = zone.points || [];
 
   const shapeGeo = useMemo(() => {
@@ -306,8 +307,25 @@ function ZoneFloor({ zone }: { zone: any }) {
       <mesh
         geometry={shapeGeo}
         position={[0, 0.015, 0]}
+        onPointerMove={(e: any) => {
+          if (carry) {
+            e.stopPropagation();
+            useTwin.setState({ cursor: [e.point.x, e.point.z] });
+          }
+        }}
+        onPointerUp={(e: any) => {
+          if (carry && onPlace) {
+            e.stopPropagation();
+            onPlace();
+          }
+        }}
         onClick={(e: any) => {
           if (drawing) return;
+          if (carry && onPlace) {
+            e.stopPropagation();
+            onPlace();
+            return;
+          }
           e.stopPropagation();
           useTwin.setState({ selectedZoneId: zone.id });
         }}
@@ -455,12 +473,24 @@ function World() {
   const place = async () => {
     const st = useTwin.getState();
     if ((rig as any).controls) (rig as any).controls.enabled = true;
+    if (!carry) return;
     if (!ghost || !gres?.ok) {
       useTwin.setState({ carry: null });
       return st.say(gres?.why || "Cannot place rack outside the floor or overlapping another rack.", true);
     }
-    try { await api.saveLayout({ [carry.id]: { x: ghost.x, z: ghost.z, rotation: ghost.rotation, placed: true } }); useTwin.setState({ carry: null }); await st.load(); st.say("Rack position saved"); }
-    catch (e: any) { useTwin.setState({ carry: null }); st.say(e.message, true); }
+    try {
+      const res: any = await api.saveLayout({ [carry.id]: { x: ghost.x, z: ghost.z, rotation: ghost.rotation, placed: true } });
+      useTwin.setState({ carry: null });
+      await st.load();
+      const zu = res?.zone_updates?.[carry.id];
+      const msg = zu?.zone_name
+        ? `Placed ${carried?.name || carry.id} in ${zu.zone_name}`
+        : `Placed ${carried?.name || carry.id} (unassigned — outside zones)`;
+      st.say(msg);
+    } catch (e: any) {
+      useTwin.setState({ carry: null });
+      st.say(e.message, true);
+    }
   };
   const border = (x: number, z: number, w: number, d: number) => <mesh position={[x, 0.2, z]} receiveShadow><boxGeometry args={[w, 0.4, d]} /><meshStandardMaterial color="#c9ccd1" roughness={0.8} /></mesh>;
   return (
@@ -488,7 +518,7 @@ function World() {
           if (carry) place();
         }} />
       {room.wall_visible !== false && !(Array.isArray(room.points) && room.points.length >= 3) && <>{border(0, -room.d / 2, room.w, 0.12)}{border(0, room.d / 2, room.w, 0.12)}{border(-room.w / 2, 0, 0.12, room.d)}{border(room.w / 2, 0, 0.12, room.d)}</>}
-      {(scene.zones || []).map((z: any) => <ZoneFloor key={z.id} zone={z} />)}
+      {(scene.zones || []).map((z: any) => <ZoneFloor key={z.id} zone={z} onPlace={place} />)}
       {(scene.walls || []).map((w: any) => <PartitionWall key={w.id} wall={w} />)}
       {drawing && <DrawPreview />}
       {scene.racks.filter((r: any) => r.layout.placed).map((r: any) => <Rack key={r.id} rack={r} />)}
@@ -526,25 +556,97 @@ export default function Scene({ active }: { active: boolean }) {
       ? { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE }
       : { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }
   ), [navMode]);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  const clientToFloor = (clientX: number, clientY: number): [number, number] | null => {
+    const cam = rig.camera;
+    const el = wrapRef.current;
+    if (!cam || !el) return null;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    const ndc = new THREE.Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    const raycaster = new THREE.Raycaster();
+    raycaster.setFromCamera(ndc, cam);
+    const elev = Number(scene?.room?.elevation ?? 0);
+    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -elev);
+    const hit = new THREE.Vector3();
+    if (!raycaster.ray.intersectPlane(plane, hit)) return null;
+    return [hit.x, hit.z];
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    const st = useTwin.getState();
+    const types = Array.from(e.dataTransfer?.types || []);
+    if (!types.includes("application/x-iitm-rac") && !st.carry) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    const pt = clientToFloor(e.clientX, e.clientY);
+    if (pt) useTwin.setState({ cursor: pt });
+  };
+
+  const handleDrop = async (e: React.DragEvent<HTMLDivElement>) => {
+    const st = useTwin.getState();
+    const racId = e.dataTransfer?.getData("application/x-iitm-rac") || st.carry?.id;
+    if (!racId || !st.scene) return;
+    e.preventDefault();
+    const pt = clientToFloor(e.clientX, e.clientY);
+    if (!pt) {
+      useTwin.setState({ carry: null });
+      st.say("Could not map drop location onto the 3D floor.", true);
+      return;
+    }
+    const rotation = st.carry?.id === racId ? (st.carry.rotation || 0) : 0;
+    const others = (st.scene.racks || [])
+      .filter((r: any) => r.layout?.placed && r.id !== racId)
+      .map((r: any) => r.layout);
+    const gres = checkGridPlacement({ x: pt[0], z: pt[1], rotation }, others, st.scene.room, st.scene.zones || []);
+    if (!gres.ok) {
+      useTwin.setState({ carry: null, cursor: null });
+      st.say(gres.why || "Cannot place rack here (outside floor or overlapping another rack).", true);
+      return;
+    }
+    const rackRec = (st.scene.racks || []).find((r: any) => r.id === racId);
+    try {
+      const res: any = await api.saveLayout({
+        [racId]: { x: gres.snapped.x, z: gres.snapped.z, rotation: gres.snapped.rotation, placed: true },
+      });
+      useTwin.setState({ carry: null, cursor: null });
+      await st.load();
+      const zu = res?.zone_updates?.[racId];
+      const msg = zu?.zone_name
+        ? `Placed ${rackRec?.name || racId} in ${zu.zone_name}`
+        : `Placed ${rackRec?.name || racId} (unassigned — outside zones)`;
+      st.say(msg);
+    } catch (err: any) {
+      useTwin.setState({ carry: null, cursor: null });
+      st.say(err.message || "Failed to place RAC.", true);
+    }
+  };
+
   return (
-    <Canvas shadows camera={{ position: [8, 7, 9], fov: 40, near: 0.1, far: 4000 }} gl={{ antialias: true }} frameloop={active ? "always" : "never"}
-      onPointerMissed={() => { const s = useTwin.getState(); if (s.mode === "explore" && !s.carry && s.machineId) useTwin.setState({ machineId: null, highlight: { machineIds: [], pduIds: [], rackIds: [], source: null } }); }}>
-      {scene && <World />}
-      <OrbitControls
-        makeDefault
-        maxPolarAngle={Math.PI / 2.02}
-        enableDamping
-        dampingFactor={0.08}
-        enableZoom
-        zoomSpeed={1.0}
-        enablePan
-        panSpeed={1.0}
-        screenSpacePanning={false}
-        minDistance={0.6}
-        maxDistance={maxDist}
-        mouseButtons={mouseButtons}
-      />
-      <Bridge active={active} maxDist={maxDist} />
-    </Canvas>
+    <div ref={wrapRef} onDragOver={handleDragOver} onDrop={handleDrop} style={{ width: "100%", height: "100%" }}>
+      <Canvas shadows camera={{ position: [8, 7, 9], fov: 40, near: 0.1, far: 4000 }} gl={{ antialias: true }} frameloop={active ? "always" : "never"}
+        onPointerMissed={() => { const s = useTwin.getState(); if (s.mode === "explore" && !s.carry && s.machineId) useTwin.setState({ machineId: null, highlight: { machineIds: [], pduIds: [], rackIds: [], source: null } }); }}>
+        {scene && <World />}
+        <OrbitControls
+          makeDefault
+          maxPolarAngle={Math.PI / 2.02}
+          enableDamping
+          dampingFactor={0.08}
+          enableZoom
+          zoomSpeed={1.0}
+          enablePan
+          panSpeed={1.0}
+          screenSpacePanning={false}
+          minDistance={0.6}
+          maxDistance={maxDist}
+          mouseButtons={mouseButtons}
+        />
+        <Bridge active={active} maxDist={maxDist} />
+      </Canvas>
+    </div>
   );
 }

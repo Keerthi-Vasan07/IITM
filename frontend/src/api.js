@@ -4,16 +4,29 @@ const store = () => { try { return window.sessionStorage; } catch { return null;
 export const getEditToken = () => (store() && store().getItem(EDIT_KEY)) || "";
 export const setEditToken = (t) => store() && (t ? store().setItem(EDIT_KEY, t) : store().removeItem(EDIT_KEY));
 
+let _csrfToken = "";
+export const setCsrfToken = (t) => { _csrfToken = t || ""; };
+export const getCsrfToken = () => _csrfToken;
+
 async function call(method, url, body) {
   const headers = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const et = getEditToken();
   if (et) headers["X-Edit-Token"] = et;
-  const res = await fetch(url, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  if (_csrfToken && method !== "GET" && method !== "HEAD") headers["X-CSRF-Token"] = _csrfToken;
+  const res = await fetch(url, {
+    method,
+    headers,
+    credentials: "same-origin",
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
   let data = null;
   try { data = await res.json(); } catch { /* non-JSON error */ }
   if (!res.ok) {
-    const err = new Error((data && (data.message || (data.issues && data.issues[0] && data.issues[0].message))) || `HTTP ${res.status}`);
+    if (res.status === 401 && url !== "/api/auth/login" && url !== "/api/auth/me") {
+      try { window.dispatchEvent(new CustomEvent("iitm-auth-expired")); } catch { /* ignore */ }
+    }
+    const err = new Error((data && (data.message || data.error || (data.issues && data.issues[0] && data.issues[0].message))) || `HTTP ${res.status}`);
     err.status = res.status; err.payload = data; err.code = data && data.code; throw err;
   }
   return data;
@@ -21,6 +34,15 @@ async function call(method, url, body) {
 const q = (o) => "?" + new URLSearchParams(Object.entries(o).filter(([, v]) => v !== undefined && v !== "")).toString();
 
 export const api = {
+  // ---- authentication & admin user management
+  authMe: () => call("GET", "/api/auth/me"),
+  login: (username, password) => call("POST", "/api/auth/login", { username, password }),
+  logout: () => call("POST", "/api/auth/logout", {}),
+  adminUsers: () => call("GET", "/api/admin/users"),
+  createUser: (body) => call("POST", "/api/admin/users", body),
+  updateUser: (id, body) => call("PUT", `/api/admin/users/${encodeURIComponent(id)}`, body),
+  resetUserPassword: (id, body) => call("POST", `/api/admin/users/${encodeURIComponent(id)}/reset-password`, body),
+  deleteUser: (id) => call("DELETE", `/api/admin/users/${encodeURIComponent(id)}`),
   health: () => call("GET", "/api/health"),
   schema: () => call("GET", "/api/schema"),
   values: (entity, field) => call("GET", "/api/schema/values" + q({ entity, field, limit: 100 })),
@@ -97,7 +119,8 @@ export const api = {
 export async function downloadReport(url, body) {
   const headers = { "Content-Type": "application/json" };
   const et = getEditToken(); if (et) headers["X-Edit-Token"] = et;
-  const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(body) });
+  if (_csrfToken) headers["X-CSRF-Token"] = _csrfToken;
+  const res = await fetch(url, { method: "POST", headers, credentials: "same-origin", body: JSON.stringify(body) });
   if (!res.ok) {
     let msg = `HTTP ${res.status}`;
     try { const d = await res.json(); msg = d.message || (d.issues && d.issues[0] && d.issues[0].message) || msg; } catch { /* not JSON */ }

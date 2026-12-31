@@ -1,0 +1,120 @@
+{
+ "rac_id": "RAC0003",
+ "sheet": "RAC-03D",
+ "archived": "2026-12-30T13:41:45",
+ "machines": [
+  {
+   "id": "MACHINE0025",
+   "number": "M1035",
+   "positions": [
+    "P39",
+    "P38",
+    "P37",
+    "P36"
+   ]
+  },
+  {
+   "id": "MACHINE0026",
+   "number": "M318",
+   "positions": [
+    "P34",
+    "P33"
+   ]
+  },
+  {
+   "id": "MACHINE0027",
+   "number": "M317",
+   "positions": [
+    "P32",
+    "P31"
+   ]
+  },
+  {
+   "id": "MACHINE0028",
+   "number": "M316",
+   "positions": [
+    "P30",
+    "P29"
+   ]
+  },
+  {
+   "id": "MACHINE0029",
+   "number": "M340",
+   "positions": [
+    "P28",
+    "P27"
+   ]
+  },
+  {
+   "id": "MACHINE0030",
+   "number": "M339",
+   "positions": [
+    "P26",
+    "P25"
+   ]
+  },
+  {
+   "id": "MACHINE0031",
+   "number": "M338",
+   "positions": [
+    "P24",
+    "P23"
+   ]
+  },
+  {
+   "id": "MACHINE0032",
+   "number": "M315",
+   "positions": [
+    "P22",
+    "P21",
+    "P20",
+    "P19"
+   ]
+  },
+  {
+   "id": "MACHINE0033",
+   "number": "M314",
+   "positions": [
+    "P17",
+    "P16",
+    "P15",
+    "P14"
+   ]
+  },
+  {
+   "id": "MACHINE0034",
+   "number": "M311",
+   "positions": [
+    "P13",
+    "P12",
+    "P11",
+    "P10"
+   ]
+  },
+  {
+   "id": "MACHINE0035",
+   "number": "M310",
+   "positions": [
+    "P9",
+    "P8",
+    "P7",
+    "P6"
+   ]
+  },
+  {
+   "id": "MACHINE0036",
+   "number": "MR3",
+   "positions": [
+    "P41"
+   ]
+  }
+ ],
+ "total_u": 42,
+ "file": "20261230-134138_RAC-03D.xlsx",
+ "layout": {
+  "x": -26.8224,
+  "z": -8.5344,
+  "rotation": 0,
+  "placed": true
+ }
+}

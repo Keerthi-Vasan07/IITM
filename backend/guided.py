@@ -64,6 +64,7 @@ P_DB = dict(name="db", label="DB", kind="entity", entity="DB")
 P_MCB = dict(name="mcb", label="MCB", kind="entity", entity="MCB")
 P_SOCKET = dict(name="socket", label="Socket", kind="entity", entity="SOCKET")
 P_DEPT = dict(name="department", label="Department", kind="choice", source="department")
+P_ZONE = dict(name="zone", label="Zone", kind="choice", source="zone")
 P_FIELD = dict(name="field", label="Missing information", kind="choice",
                options=[dict(value=f, label=config.FIELD_META.get(f, {}).get("label", f)) for f in config.MACHINE_COMPLETENESS_FIELDS])
 
@@ -327,6 +328,54 @@ def _incomplete(p):
             "order_by": [{"by": "subject.missing_field_count", "dir": "desc"}]}
 
 
+def _zone_racs(p):
+    return {"from": {"entity": "RAC"}, "where": _eq("zone", p["zone"]),
+            "select": [{"alias": S}, {"alias": S, "field": "zone"}, {"alias": S, "field": "total_u"}, {"alias": S, "field": "machine_count"}],
+            "order_by": [{"by": S, "dir": "asc"}]}
+
+
+def _zone_machines(p):
+    return {"from": {"entity": "RAC"}, "where": _eq("zone", p["zone"]), "expand": [M_IN_RAC],
+            "select": [{"alias": S, "field": "zone"}, {"alias": S}, {"alias": "machine"}, {"alias": "machine", "field": "hostname"},
+                       {"alias": "machine", "field": "ip_address"}, {"alias": "machine", "field": "positions"}],
+            "order_by": [{"by": "machine", "dir": "asc"}]}
+
+
+def _zone_machine_counts(p):
+    return {"from": {"entity": "RAC"}, "expand": [M_IN_RAC],
+            "group_by": [{"alias": S, "field": "zone"}],
+            "measures": [{"name": "racs", "fn": "count_distinct", "alias": S},
+                         {"name": "machines", "fn": "count_distinct", "alias": "machine"}]}
+
+
+def _unplaced_racs(p):
+    return {"from": {"entity": "RAC"}, "where": _eq("placed", False),
+            "select": [{"alias": S}, {"alias": S, "field": "zone"}, {"alias": S, "field": "total_u"}, {"alias": S, "field": "machine_count"}],
+            "order_by": [{"by": S, "dir": "asc"}]}
+
+
+def _zone_emails(p):
+    return {"from": {"entity": "RAC"}, "where": _eq("zone", p["zone"]),
+            "expand": [M_IN_RAC, OWNER_OF_M()],
+            "group_by": [{"alias": S, "field": "zone"}],
+            "measures": [{"name": "email_ids", "fn": "count_distinct", "alias": "owner", "field": "email"},
+                         {"name": "emails", "fn": "collect", "alias": "owner", "field": "email"}]}
+
+
+def _zone_ips(p):
+    return {"from": {"entity": "RAC"}, "where": _eq("zone", p["zone"]),
+            "expand": [M_IN_RAC],
+            "select": [{"alias": S, "field": "zone"}, {"alias": S}, {"alias": "machine"}, {"alias": "machine", "field": "ip_address"}],
+            "order_by": [{"by": "machine", "dir": "asc"}]}
+
+
+def _zone_dept_machines(p):
+    return {"from": {"entity": "RAC"}, "where": _eq("zone", p["zone"]),
+            "expand": [M_IN_RAC, _st("ASSOCIATED_WITH", "PERSON", "reverse", alias="owner", **{"from": "machine", "where": _eq("department", p["department"])})],
+            "select": [{"alias": S, "field": "zone"}, {"alias": S}, {"alias": "machine"}, {"alias": "owner"}, {"alias": "owner", "field": "department"}],
+            "order_by": [{"by": "machine", "dir": "asc"}]}
+
+
 P_TOPN = dict(name="top_n", label="How many", kind="number", default=5, min=1, max=100)
 READY = [
     dict(id="most_machines", title="Which person owns the most machines?", category="People", params=[], build=_rank_people_machines),
@@ -345,6 +394,13 @@ READY = [
     dict(id="rac_owners_all", title="People who own machines in a RAC — with their totals across ALL RACs", category="Cross-RAC", params=[P_RAC], build=_rac_owners_all_racs),
     dict(id="top_power", title="Top machines by recorded power rating", category="Power", params=[P_TOPN], build=_top_power),
     dict(id="incomplete", title="Which machines have incomplete records?", category="Data completeness", params=[], build=_incomplete),
+    dict(id="zone_racs", title="List all RACs in a zone", category="Zones", params=[P_ZONE], build=_zone_racs),
+    dict(id="zone_machines", title="List all machines in a zone", category="Zones", params=[P_ZONE], build=_zone_machines),
+    dict(id="zone_machine_counts", title="Count all machines in each zone", category="Zones", params=[], build=_zone_machine_counts),
+    dict(id="unplaced_racs", title="Show all unplaced RACs", category="Zones", params=[], build=_unplaced_racs),
+    dict(id="zone_emails", title="How many email IDs are there in a zone?", category="Zones", params=[P_ZONE], build=_zone_emails),
+    dict(id="zone_ips", title="Show all IP addresses in a zone", category="Zones", params=[P_ZONE], build=_zone_ips),
+    dict(id="zone_dept_machines", title="List machines belonging to a department in a zone", category="Zones", params=[P_ZONE, P_DEPT], build=_zone_dept_machines),
 ]
 
 
@@ -354,10 +410,17 @@ def departments(ds) -> list[str]:
                    if ds.records[p].get("department") not in (None, "")})
 
 
+def zones(ds) -> list[str]:
+    return sorted({str(ds.records[r].get("zone")).strip() for r in ds.ids_by_type["RAC"]
+                   if ds.records[r].get("zone") not in (None, "")})
+
+
 def _param_view(ds, p):
     out = {k: v for k, v in p.items()}
     if p.get("source") == "department":
         out["options"] = [dict(value=d, label=d) for d in departments(ds)]
+    elif p.get("source") == "zone":
+        out["options"] = [dict(value=z, label=z) for z in zones(ds)]
     return out
 
 
@@ -382,7 +445,12 @@ def _check_params(ds, params_def, params):
             else:
                 clean[n] = v
         elif pd["kind"] == "choice":
-            opts = [o["value"] for o in (pd.get("options") or [dict(value=d) for d in departments(ds)])]
+            if pd.get("options"):
+                opts = [o["value"] for o in pd["options"]]
+            elif pd.get("source") == "zone":
+                opts = zones(ds)
+            else:
+                opts = departments(ds)
             if v not in opts:
                 issues.append(dict(code="PARAM_REQUIRED", path=f"/params/{n}", message=f"Choose a value for {pd['label'].lower()}."))
             else:

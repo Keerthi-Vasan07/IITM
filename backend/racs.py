@@ -29,10 +29,13 @@ import generate_json_v2 as gen
 
 from . import config, connections, editing, sheets as sheets_mod
 from .idregistry import Registry, _cf, machine_key, person_key
+from .logging_config import get_logger, log_perf, now_ms
 from .util import natural_key
 from .workbook import EditError, WorkbookService
 
-SLOT_COLUMNS = {"sno", "position", "racidracname", "totalu", "usedu", "remainingu"}
+_wb_log = get_logger("WORKBOOK")
+
+SLOT_COLUMNS = {"sno", "position", "racidracname", "totalu", "usedu", "remainingu", "zone"}
 DEFAULT_HEADERS = [
     "S.NO", "DATE", "MACHINE NUMBER", "Position", "NAME", "DEPARTMENT", "hostname", "IP ADDRESS", "MACHINE NAME",
     "MACHINE MODEL", "U MODEL", "Nodes", "MOBILE NO", "MAIL ID", "Alternate contact", "Network port opened", "OS",
@@ -40,7 +43,7 @@ DEFAULT_HEADERS = [
     "Power in (Watts)", "Coonected PDU", "Connected PDU-2", "Connected socket", "Connected socket-2", "Connected MCB",
     "Connected MCB-2", "Connected DB", "Connected DB-2", "Connected UPS source", "Connected UPS source-2",
     "Connected battery bank", "Connected battery bank-2", "RAC ID / RAC Name", "Total U", "Used U", "Remaining U",
-    "PDU total sockets", "MCB rating", "DB rating", "UPS capacity", "Battery bank ID", "Asset status"]
+    "PDU total sockets", "MCB rating", "DB rating", "UPS capacity", "Battery bank ID", "Asset status", "ZONE"]
 BAD_SHEET_CHARS = re.compile(r"[\[\]:*?/\\]")
 POS_RE = re.compile(r"^\s*P?\s*(\d+)\s*$", re.I)
 ENTITY_COLUMNS = {                       # entity type -> workbook headers that name it
@@ -196,6 +199,82 @@ def _fill_slots(ws, total_u, top=None):
         ws.cell(r, sc).value = str(u)
         ws.cell(r, pc).value = f"P{u}"
         r += 1
+
+
+def get_sheet_zone_value(ws) -> str | None:
+    """Return the trimmed ZONE cell value (row 2) from a RAC worksheet, or None if missing/blank."""
+    zc = col_of(ws, "ZONE", create=False)
+    if not zc:
+        return None
+    v = gen.clean(ws.cell(2, zc).value)
+    return v or None
+
+
+def set_sheet_zone_value(ws, zone_name: str | None) -> bool:
+    """Set the authoritative ZONE value on row 2 of a RAC worksheet WITHOUT modifying headers.
+
+    Strict header preservation rule:
+    - If a ZONE column already exists, update its row 2 data cell only.
+    - If an existing worksheet does NOT have a ZONE column, never add or rename headers.
+    """
+    val = (zone_name or "").strip() or None
+    zc = col_of(ws, "ZONE", create=False)
+    if zc is None:
+        if val is not None:
+            _wb_log.debug("Sheet '%s' has no ZONE column; headers preserved unchanged", ws.title)
+        return False
+    cur = gen.clean(ws.cell(2, zc).value) or None
+    changed = (cur != val)
+    if changed:
+        ws.cell(2, zc).value = val
+    return changed
+
+
+def sync_rac_zones_to_workbook(svc: WorkbookService, zone_by_sheet: dict[str, str | None]) -> bool:
+    """Persist authoritative 3D zone names into existing Excel ZONE columns only (headers immutable)."""
+    if not svc.available or not zone_by_sheet:
+        return False
+    t0 = now_ms()
+    # Fast check against cached workbook to avoid unnecessary writes/transactions.
+    try:
+        wb_ro, _, _ = sheets_mod._workbooks(svc)
+    except Exception:
+        _wb_log.exception("Failed to read workbook while checking ZONE sync")
+        return False
+    needs_update = False
+    for sh_name, zname in zone_by_sheet.items():
+        if sh_name in wb_ro.sheetnames and not sh_name.startswith("_"):
+            ws_ro = wb_ro[sh_name]
+            if col_of(ws_ro, "ZONE", create=False) is None:
+                continue  # preserve existing worksheet headers strictly
+            cur = get_sheet_zone_value(ws_ro)
+            desired = (zname or "").strip() or None
+            if cur != desired:
+                needs_update = True
+                break
+    if not needs_update:
+        _wb_log.debug("Workbook ZONE sync skipped (no changes needed)")
+        return False
+
+    changed_sheets = []
+
+    def mutate(wb):
+        for sh_name, zname in zone_by_sheet.items():
+            if sh_name in wb.sheetnames and not sh_name.startswith("_"):
+                if set_sheet_zone_value(wb[sh_name], zname):
+                    changed_sheets.append(sh_name)
+        return dict(zone_synced_sheets=changed_sheets)
+
+    try:
+        svc.apply(mutate, source="digital-twin", action="rac.zone_sync",
+                  summary_text="Synchronized ZONE attribute from 3D Digital Twin")
+        if changed_sheets:
+            _wb_log.info("Workbook ZONE updated for sheet(s): %s", ", ".join(changed_sheets))
+        log_perf("Workbook ZONE sync", now_ms() - t0, f"sheets={len(changed_sheets)}")
+        return bool(changed_sheets)
+    except Exception:
+        _wb_log.exception("Workbook ZONE sync FAILED")
+        return False
 
 
 # ------------------------------------------------------------------ RAC (worksheet) operations

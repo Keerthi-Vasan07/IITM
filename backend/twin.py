@@ -262,11 +262,8 @@ class LayoutStore:
         return dict(ok=True, problems=[], floor=new)
 
     def _write(self, raw):
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_suffix(".tmp")
-        with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(json.dumps(raw, indent=1))
-        os.replace(tmp, self.path)
+        from .db import _atomic_write_json
+        _atomic_write_json(self.path, raw)
 
     # ---- racks -------------------------------------------------------------------
     def get(self, rac_ids: list[str]) -> dict:

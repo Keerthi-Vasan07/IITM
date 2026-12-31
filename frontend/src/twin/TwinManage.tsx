@@ -225,8 +225,40 @@ export default function TwinManage({ onClose }: { onClose: () => void }) {
             <b>Unplaced RACs ({unplaced.length})</b>
             {unplaced.length === 0 && <div className="small faint">Every RAC has a position. A new worksheet appears here until you place it.</div>}
             {unplaced.map((r: any) => (
-              <div key={r.id} className="row between" style={{ alignItems: "center" }}>
-                <span><b>{r.name}</b> <span className="small faint">{r.total_u} U · {r.machine_ids?.length ?? 0} machine(s)</span></span>
+              <div
+                key={r.id}
+                draggable={can}
+                onDragStart={(e) => {
+                  e.dataTransfer.setData("application/x-iitm-rac", r.id);
+                  e.dataTransfer.setData("text/plain", r.id);
+                  e.dataTransfer.effectAllowed = "move";
+                  useTwin.setState({ mode: "build", carry: { id: r.id, rotation: 0 } });
+                }}
+                onDragEnd={() => {
+                  // Only clear carry if drop did not happen (placed successfully already cleared it)
+                  if (useTwin.getState().carry?.id === r.id) {
+                    useTwin.setState({ carry: null, cursor: null });
+                  }
+                }}
+                title={can ? `Drag ${r.name} onto the 3D floor/zone, or click Place` : undefined}
+                className="row between"
+                style={{
+                  alignItems: "center",
+                  padding: "4px 6px",
+                  borderRadius: 6,
+                  border: "1px dashed #cbd5e1",
+                  background: "#f8fafc",
+                  cursor: can ? "grab" : "default",
+                }}
+              >
+                <span style={{ display: "grid", gap: 1 }}>
+                  <span><b>{r.name}</b> <span className="small faint">{r.total_u} U · {r.machine_ids?.length ?? 0} machine(s)</span></span>
+                  {r.zone_name && (
+                    <span className="small faint" title="Provisional workbook zone; confirmed or overridden when placed in 3D">
+                      Provisional: <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, backgroundColor: r.zone_color || "#64748b", marginRight: 3, verticalAlign: "middle" }} />{r.zone_name}
+                    </span>
+                  )}
+                </span>
                 <button className="btn sm primary" onClick={() => place(r.id)} aria-label={`Place ${r.name} in the arena`}>Place</button>
               </div>))}
           </div>

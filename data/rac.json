@@ -16,28 +16,12 @@
     "source_sheet": "RAC-02D"
   },
   {
-    "id": "RAC0003",
-    "rac_name": "RAC-03D",
-    "total_u": 42,
-    "used_u": 29,
-    "remaining_u": 13,
-    "source_sheet": "RAC-03D"
-  },
-  {
     "id": "RAC0004",
     "rac_name": "RACD",
     "total_u": 42,
     "used_u": 3,
     "remaining_u": 39,
     "source_sheet": "RACD"
-  },
-  {
-    "id": "RAC0005",
-    "rac_name": "RAC-26D",
-    "total_u": 42,
-    "used_u": 0,
-    "remaining_u": 42,
-    "source_sheet": "RAC-26D"
   },
   {
     "id": "RAC0006",
@@ -139,8 +123,8 @@
     "id": "RAC0018",
     "rac_name": "RAC-40",
     "total_u": 42,
-    "used_u": 0,
-    "remaining_u": 42,
+    "used_u": 34,
+    "remaining_u": 8,
     "source_sheet": "RAC-40"
   },
   {
@@ -158,5 +142,189 @@
     "used_u": 28,
     "remaining_u": 14,
     "source_sheet": "RAC-39"
+  },
+  {
+    "id": "RAC0021",
+    "rac_name": "RAC-41",
+    "total_u": 42,
+    "used_u": 28,
+    "remaining_u": 14,
+    "source_sheet": "RAC-41"
+  },
+  {
+    "id": "RAC0022",
+    "rac_name": "RAC-42",
+    "total_u": 42,
+    "used_u": 26,
+    "remaining_u": 16,
+    "source_sheet": "RAC-42"
+  },
+  {
+    "id": "RAC0023",
+    "rac_name": "RAC-43",
+    "total_u": 42,
+    "used_u": 29,
+    "remaining_u": 13,
+    "source_sheet": "RAC-43"
+  },
+  {
+    "id": "RAC0024",
+    "rac_name": "RAC-10",
+    "total_u": 42,
+    "used_u": 28,
+    "remaining_u": 14,
+    "source_sheet": "RAC-10"
+  },
+  {
+    "id": "RAC0025",
+    "rac_name": "RAC-21",
+    "total_u": 42,
+    "used_u": 20,
+    "remaining_u": 22,
+    "source_sheet": "RAC-21"
+  },
+  {
+    "id": "RAC0026",
+    "rac_name": "RAC-26",
+    "total_u": 42,
+    "used_u": 38,
+    "remaining_u": 4,
+    "source_sheet": "RAC-26"
+  },
+  {
+    "id": "RAC0027",
+    "rac_name": "RAC-62",
+    "total_u": 42,
+    "used_u": 19,
+    "remaining_u": 23,
+    "source_sheet": "RAC-62"
+  },
+  {
+    "id": "RAC0028",
+    "rac_name": "RAC-63",
+    "total_u": 42,
+    "used_u": 28,
+    "remaining_u": 14,
+    "source_sheet": "RAC-63"
+  },
+  {
+    "id": "RAC0029",
+    "rac_name": "RAC-64",
+    "total_u": 42,
+    "used_u": 28,
+    "remaining_u": 14,
+    "source_sheet": "RAC-64"
+  },
+  {
+    "id": "RAC0031",
+    "rac_name": "RAC-65",
+    "total_u": 42,
+    "used_u": 27,
+    "remaining_u": 15,
+    "source_sheet": "RAC-65"
+  },
+  {
+    "id": "RAC0032",
+    "rac_name": "RAC-66",
+    "total_u": 42,
+    "used_u": 23,
+    "remaining_u": 19,
+    "source_sheet": "RAC-66"
+  },
+  {
+    "id": "RAC0033",
+    "rac_name": "RAC-67",
+    "total_u": 42,
+    "used_u": 13,
+    "remaining_u": 29,
+    "source_sheet": "RAC-67"
+  },
+  {
+    "id": "RAC0034",
+    "rac_name": "RACK-68",
+    "total_u": 42,
+    "used_u": 24,
+    "remaining_u": 18,
+    "source_sheet": "RACK-68"
+  },
+  {
+    "id": "RAC0035",
+    "rac_name": "RAC-69",
+    "total_u": 42,
+    "used_u": 12,
+    "remaining_u": 30,
+    "source_sheet": "RAC-69"
+  },
+  {
+    "id": "RAC0036",
+    "rac_name": "RAC-29",
+    "total_u": 42,
+    "used_u": 24,
+    "remaining_u": 18,
+    "source_sheet": "RAC-29"
+  },
+  {
+    "id": "RAC0037",
+    "rac_name": "RAC-02",
+    "total_u": 42,
+    "used_u": 22,
+    "remaining_u": 20,
+    "source_sheet": "RAC-02"
+  },
+  {
+    "id": "RAC0038",
+    "rac_name": "RAC-03",
+    "total_u": 42,
+    "used_u": 0,
+    "remaining_u": 42,
+    "source_sheet": "RAC-03"
+  },
+  {
+    "id": "RAC0039",
+    "rac_name": "RAC-06",
+    "total_u": 42,
+    "used_u": 28,
+    "remaining_u": 14,
+    "source_sheet": "RAC-06"
+  },
+  {
+    "id": "RAC0040",
+    "rac_name": "RAC-08",
+    "total_u": 42,
+    "used_u": 36,
+    "remaining_u": 6,
+    "source_sheet": "RAC-08"
+  },
+  {
+    "id": "RAC0041",
+    "rac_name": "RAC-11",
+    "total_u": 42,
+    "used_u": 22,
+    "remaining_u": 20,
+    "source_sheet": "RAC-11"
+  },
+  {
+    "id": "RAC0042",
+    "rac_name": "RAC-12",
+    "total_u": 42,
+    "used_u": 41,
+    "remaining_u": 1,
+    "source_sheet": "RAC-12"
+  },
+  {
+    "id": "RAC0043",
+    "rac_name": "RAC-13",
+    "total_u": 42,
+    "used_u": 16,
+    "remaining_u": 26,
+    "source_sheet": "RAC-13"
+  },
+  {
+    "id": "RAC0044",
+    "rac_name": "RAC-24",
+    "total_u": 42,
+    "used_u": 19,
+    "remaining_u": 23,
+    "source_sheet": "RAC-24"
   }
 ]

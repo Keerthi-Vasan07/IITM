@@ -114,6 +114,27 @@ def build_registry(ds) -> dict[str, dict[str, ComputedField]]:
         "unassigned (no PDU) / assigned (one PDU) / duplicate (several PDUs).", socket_status)
 
     # ---- MACHINE completeness ---------------------------------------------
+    def machine_zone(ds_, eid):
+        racks = ds_.walk(eid, [("INSTALLED_IN", "forward", "RAC")])
+        for r in racks:
+            z = ds_.records[r].get("zone")
+            if z:
+                return z
+        return None
+
+    def machine_zone_id(ds_, eid):
+        racks = ds_.walk(eid, [("INSTALLED_IN", "forward", "RAC")])
+        for r in racks:
+            zid = ds_.records[r].get("zone_id")
+            if zid:
+                return zid
+        return None
+
+    add("MACHINE", "zone", "ZONE", "string", None,
+        "3D Digital Twin zone of the RAC where this machine is installed.", machine_zone)
+    add("MACHINE", "zone_id", "Zone ID", "string", None,
+        "Permanent ID of the 3D Digital Twin zone where this machine is installed.", machine_zone_id)
+
     def missing_fields(ds_, eid):
         rec = ds_.records[eid]
         miss = [f for f in config.MACHINE_COMPLETENESS_FIELDS if is_missing(rec.get(f))
